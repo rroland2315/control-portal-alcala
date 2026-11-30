@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Alcalá — Control Técnico de Canalización | LUX Ingenieros</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .matrix-cell {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .matrix-cell:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 transition-all">
+    <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Cambios guardados</span>
+  </div>
+
+  <!-- Encabezado Ejecutivo -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand & Project Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-[#1D4ED8] flex items-center justify-center font-display font-extrabold text-base tracking-wider shadow-lg shadow-blue-900/40 border border-blue-400/30 shrink-0">
+          LUX
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight uppercase">
+              PROYECTO ALCALÁ — CONTROL DE OBRA Y CANALIZACIÓN
+            </h1>
+            <span class="text-[11px] font-mono-num font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+              21 Niveles · 168 Apartamentos · Sectores Oriente y Poniente
+            </span>
+          </div>
+          <!-- Leyenda Global Fija de Empresas -->
+          <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px]">
+            <span class="text-slate-400 font-medium mr-1">Empresas:</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD]">
+              <span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>LUX INGENIEROS
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-bold bg-[#FFF7ED] text-[#7C2D12] border border-[#FDBA74]">
+              <span class="w-2 h-2 rounded-full bg-[#C2410C]"></span>ENG. ELECTRIC
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-bold bg-[#F0FDFA] text-[#115E59] border border-[#5EEAD4]">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>SEMATS
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-semibold bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]">
+              <span class="w-2 h-2 rounded-full bg-[#64748B]"></span>Pendiente
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="flex flex-wrap items-center gap-2">
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls" class="hidden" />
+        <button id="btnImportExcel" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Importar Excel (.xlsx)
+        </button>
+
+        <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 bg-[#1D4ED8] hover:bg-blue-600 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Exportar Excel Técnico (.xlsx)
+        </button>
+
+        <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+          Exportar CSV
+        </button>
+
+        <button id="btnResetV6" type="button" class="inline-flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-700 text-amber-300 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition" title="Restaurar datos base v6">
+          Restablecer Datos Base v6
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación por 4 Pestañas Claras -->
+    <div class="bg-slate-950/70 border-t border-slate-800/90">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 overflow-x-auto">
+        <nav class="flex items-center gap-1.5 min-w-max" id="mainNavTabs">
+          <button type="button" data-tab="tab1" class="tab-btn active text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg text-slate-300 hover:text-white">
+            1. Resumen Ejecutivo
+          </button>
+          <button type="button" data-tab="tab2" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg text-slate-300 hover:text-white">
+            2. Avance por Nivel (Torre N01–N21)
+          </button>
+          <button type="button" data-tab="tab3" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg text-slate-300 hover:text-white">
+            3. Matriz Visual de Torre (Edición Rápida)
+          </button>
+          <button type="button" data-tab="tab4" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg text-slate-300 hover:text-white">
+            4. Control Detallado y Cronología (168 Aptos)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 1: RESUMEN EJECUTIVO -->
+    <!-- ===================================================================== -->
+    <section id="tab1" class="tab-panel space-y-6">
+      <!-- 4 Tarjetas KPI Principales -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- KPI 1: Avance Ponderado Global -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Avance Ponderado Global</span>
+            <span class="p-2 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] border border-[#93C5FD]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2.5">
+            <span id="kpiGlobalPct" class="text-3xl font-mono-num font-bold text-slate-900">33.21%</span>
+            <span id="kpiGlobalPending" class="text-xs font-mono-num font-semibold text-slate-500">Pendiente: 66.79%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full mt-3 overflow-hidden border border-slate-200/70">
+            <div id="kpiGlobalBar" class="h-full bg-[#1D4ED8] rounded-full transition-all duration-300" style="width: 33.21%;"></div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">Base física: 168 apartamentos (21 niveles × 8 aptos)</p>
+        </div>
+
+        <!-- KPI 2: Canalizado en Losa -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Canalizado en Losa</span>
+            <span id="kpiLosaWeightBadge" class="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD]">Peso 70%</span>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpiLosaCount" class="text-3xl font-mono-num font-bold text-slate-900">70 / 168</span>
+            <span id="kpiLosaCov" class="text-sm font-mono-num font-bold text-[#1D4ED8]">41.7%</span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-600">
+            <span>Aporte al avance global:</span>
+            <strong id="kpiLosaContrib" class="font-mono-num text-slate-900">29.17%</strong>
+          </div>
+          <p id="kpiLosaSplit" class="text-[11px] font-mono-num text-slate-500 mt-1">LUX: 20 · ENG: 20 · SEMATS: 30</p>
+        </div>
+
+        <!-- KPI 3: Canalizado A/C -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Canalizado A/C</span>
+            <span id="kpiAcWeightBadge" class="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#115E59] border border-[#5EEAD4]">Peso 10%</span>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpiAcCount" class="text-3xl font-mono-num font-bold text-slate-900">56 / 168</span>
+            <span id="kpiAcCov" class="text-sm font-mono-num font-bold text-[#0F766E]">33.3%</span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-600">
+            <span>Aporte al avance global:</span>
+            <strong id="kpiAcContrib" class="font-mono-num text-slate-900">3.33%</strong>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Niveles 01 al 07 completados al 100%</p>
+        </div>
+
+        <!-- KPI 4: Divisiones + Cajeado -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Divisiones + Cajeado</span>
+            <span id="kpiDivWeightBadge" class="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#7C2D12] border border-[#FDBA74]">Peso 20%</span>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span id="kpiDivCombinedPct" class="text-3xl font-mono-num font-bold text-slate-900">7.1%</span>
+            <span id="kpiDivContrib" class="text-xs font-mono-num font-bold text-[#C2410C]">Aporte: 0.71%</span>
+          </div>
+          <div class="mt-2 space-y-1 text-[11px] text-slate-600">
+            <div class="flex justify-between">
+              <span>3. Div. Entre Aptos:</span>
+              <strong id="kpiDivEntreDetail" class="font-mono-num text-slate-900">24 / 168 (14.3%)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span>4. Div. Internas:</span>
+              <strong id="kpiDivIntDetail" class="font-mono-num text-slate-900">0 / 168 (0.0%)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ponderación Editable + Gráfico Segmentado por Nivel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Panel de Ponderaciones Editables -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm font-extrabold text-slate-900">Ponderación Física por Etapa (%)</h2>
+                <p class="text-xs text-slate-500">Editable en vivo • Recalcula toda la torre automáticamente</p>
+              </div>
+              <span id="weightSumBadge" class="text-xs font-mono-num font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                Suma: 100%
+              </span>
+            </div>
+
+            <div id="weightWarningBanner" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+              ⚠️ La suma de las 4 etapas debe ser exactamente 100% para mantener la integridad del cálculo.
+            </div>
+
+            <div class="space-y-2.5 mt-4">
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-sm bg-[#1D4ED8] shrink-0"></span>
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">1. Canalizado en Losa (sin A/C)</span>
+                    <span id="stage1Meta" class="text-[11px] font-mono-num text-slate-500">70/168 aptos · Aporte: 29.17%</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="weightLosa" min="0" max="100" step="1" value="70" class="w-16 text-right font-mono-num font-bold text-sm bg-white border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-[#1D4ED8]" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-sm bg-[#0F766E] shrink-0"></span>
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">2. Canalizado de A/C</span>
+                    <span id="stage2Meta" class="text-[11px] font-mono-num text-slate-500">56/168 aptos · Aporte: 3.33%</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="weightAc" min="0" max="100" step="1" value="10" class="w-16 text-right font-mono-num font-bold text-sm bg-white border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-[#1D4ED8]" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-sm bg-[#C2410C] shrink-0"></span>
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">3. Div. Entre Aptos (inc. cajeado)</span>
+                    <span id="stage3Meta" class="text-[11px] font-mono-num text-slate-500">24/168 aptos · Aporte: 0.71%</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="weightDivEntre" min="0" max="100" step="1" value="5" class="w-16 text-right font-mono-num font-bold text-sm bg-white border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-[#1D4ED8]" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-sm bg-violet-600 shrink-0"></span>
+                  <div>
+                    <span class="text-xs font-bold text-slate-800 block">4. Div. Internas (inc. cajeado)</span>
+                    <span id="stage4Meta" class="text-[11px] font-mono-num text-slate-500">0/168 aptos · Aporte: 0.00%</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="weightDivInt" min="0" max="100" step="1" value="15" class="w-16 text-right font-mono-num font-bold text-sm bg-white border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-[#1D4ED8]" />
+                  <span class="text-xs font-bold text-slate-500">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-mono-num text-slate-500">Estándar v6: 70 / 10 / 5 / 15</span>
+            <button type="button" id="btnRestoreWeights" class="text-xs font-bold text-[#1D4ED8] hover:underline">
+              Restaurar 70/10/5/15
+            </button>
+          </div>
+        </div>
+
+        <!-- Gráfico Interactivo Segmentado por Nivel (Niveles 01 al 21) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Avance Ponderado por Nivel (N01 – N21)</h2>
+              <p class="text-xs text-slate-500">Barras segmentadas por aporte de etapa y línea de referencia global</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]"></span>Losa</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#0F766E]"></span>A/C</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#C2410C]"></span>Div. Aptos</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-violet-600"></span>Div. Int.</span>
+            </div>
+          </div>
+          <div id="levelChartContainer" class="w-full overflow-x-auto pt-2"></div>
+        </div>
+      </div>
+
+      <!-- Tabla de Rendimiento Operativo y Productividad por Empresa -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Rendimiento Operativo y Productividad por Empresa</h2>
+            <p class="text-xs text-slate-500">Volumen físico ejecutado por etapa, aporte porcentual al proyecto y ritmo promedio en días</p>
+          </div>
+          <span class="text-[11px] font-mono-num font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+            Control 100% Físico y Cronológico
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-slate-200 text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-4 font-bold">Empresa Ejecutora</th>
+                <th class="py-3 px-3 font-bold text-center">Aptos Asignados Losa</th>
+                <th class="py-3 px-3 font-bold text-center">1. Losa Ejec.</th>
+                <th class="py-3 px-3 font-bold text-center">2. A/C Ejec.</th>
+                <th class="py-3 px-3 font-bold text-center">3. Div. Aptos</th>
+                <th class="py-3 px-3 font-bold text-center">4. Div. Int.</th>
+                <th class="py-3 px-3 font-bold text-right">% Aporte al Proyecto</th>
+                <th class="py-3 px-3 font-bold text-center">Prom. Días Losa</th>
+                <th class="py-3 px-4 font-bold text-center">Prom. Días Div. Int.</th>
+              </tr>
+            </thead>
+            <tbody id="contractorSummaryBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 2: AVANCE POR NIVEL (TORRE N01–N21) -->
+    <!-- ===================================================================== -->
+    <section id="tab2" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Elevación y Avance por Nivel — Torre Completa (N01–N21)</h2>
+            <p class="text-xs text-slate-500">8 apartamentos por nivel · Sector Oriente (APT 1, 2, 7, 8) y Sector Poniente (APT 3, 4, 5, 6)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="tab2FilterStatus" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-700">
+              <option value="ALL">Todos los niveles (21)</option>
+              <option value="ACTIVE">En Ejecución / Completados (&gt; 0%)</option>
+              <option value="PENDING">Pendientes (0%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-slate-200 text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold">Nivel</th>
+                <th class="py-3 px-3 font-bold text-center">1. Losa</th>
+                <th class="py-3 px-3 font-bold text-center">2. A/C</th>
+                <th class="py-3 px-3 font-bold text-center">3. Div. Aptos</th>
+                <th class="py-3 px-3 font-bold text-center">4. Div. Int.</th>
+                <th class="py-3 px-3 font-bold">Distribución Losa por Empresa y Pendientes</th>
+                <th class="py-3 px-3 font-bold text-right">% Ponderado Nivel</th>
+                <th class="py-3 px-3 font-bold text-center">Estado Operativo</th>
+                <th class="py-3 px-3 font-bold text-center">Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="levelTableBody" class="divide-y divide-slate-200"></tbody>
+            <tfoot id="levelTableFoot" class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 3: MATRIZ VISUAL DE TORRE (EDICIÓN RÁPIDA) -->
+    <!-- ===================================================================== -->
+    <section id="tab3" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Matriz Visual de Torre — Edición Rápida por Celda</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Haz clic en cualquier apartamento para ciclar la empresa ejecutora (<span class="font-bold text-[#1D4ED8]">LUX INGENIEROS</span> → <span class="font-bold text-[#C2410C]">ENG. ELECTRIC</span> → <span class="font-bold text-[#0F766E]">SEMATS</span> → <span class="font-bold text-[#64748B]">Pendiente</span>).
+            </p>
+          </div>
+          <!-- Selector de Etapa Activa -->
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200" id="matrixStageSelector">
+            <button type="button" data-stage="losa" class="matrix-stage-btn bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+              1. Canalizado en Losa
+            </button>
+            <button type="button" data-stage="ac" class="matrix-stage-btn text-slate-600 hover:text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">
+              2. Canalizado A/C
+            </button>
+            <button type="button" data-stage="divEntre" class="matrix-stage-btn text-slate-600 hover:text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">
+              3. Div. Entre Aptos
+            </button>
+            <button type="button" data-stage="divInt" class="matrix-stage-btn text-slate-600 hover:text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">
+              4. Div. Internas
+            </button>
+            <button type="button" data-stage="consolidated" class="matrix-stage-btn text-slate-600 hover:text-slate-900 text-xs font-bold px-3 py-2 rounded-lg">
+              Vista Consolidada (4 Etapas)
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Resumen de Etapa + Asignación Rápida por Nivel/Sector -->
+        <div class="mt-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span id="matrixStageTitle" class="font-extrabold text-slate-900">1. Canalizado en Losa</span>
+            <span id="matrixStageCounter" class="font-mono-num px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD] font-bold">70 / 168 Completados (41.67%)</span>
+          </div>
+
+          <div id="bulkAssignControls" class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-slate-600">Asignación rápida:</span>
+            <select id="bulkMatrixLevel" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono-num font-semibold text-slate-800"></select>
+            <select id="bulkMatrixSector" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold text-slate-800">
+              <option value="ALL">Todo el Nivel (8 aptos)</option>
+              <option value="Sector Oriente">Sector Oriente (1, 2, 7, 8)</option>
+              <option value="Sector Poniente">Sector Poniente (3, 4, 5, 6)</option>
+            </select>
+            <select id="bulkMatrixContractor" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold text-slate-800">
+              <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+              <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+              <option value="SEMATS">SEMATS</option>
+              <option value="">Pendiente</option>
+            </select>
+            <button type="button" id="btnApplyBulkMatrix" class="bg-[#1D4ED8] hover:bg-blue-600 text-white font-bold px-3.5 py-1.5 rounded-lg transition">
+              Aplicar
+            </button>
+          </div>
+        </div>
+
+        <!-- Matrix Table -->
+        <div class="mt-4 overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full border-collapse text-xs text-center">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th rowspan="2" class="py-2.5 px-3 border-r border-slate-700 font-extrabold w-24">Nivel</th>
+                <th colspan="4" class="py-2 px-2 border-r-2 border-slate-600 bg-slate-800 text-blue-200 font-extrabold tracking-wide">
+                  SECTOR ORIENTE (APT 1, 2, 7, 8)
+                </th>
+                <th colspan="4" class="py-2 px-2 border-r border-slate-700 bg-slate-800 text-teal-200 font-extrabold tracking-wide">
+                  SECTOR PONIENTE (APT 3, 4, 5, 6)
+                </th>
+                <th rowspan="2" class="py-2.5 px-3 font-extrabold w-24">Avance Nivel</th>
+              </tr>
+              <tr class="bg-slate-800/90 text-slate-200 text-[11px] font-mono-num">
+                <th class="py-2 px-2 border-r border-slate-700">APT 1</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 2</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 7</th>
+                <th class="py-2 px-2 border-r-2 border-slate-600">APT 8</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 3</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 4</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 5</th>
+                <th class="py-2 px-2 border-r border-slate-700">APT 6</th>
+              </tr>
+            </thead>
+            <tbody id="matrixGridBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 4: CONTROL DETALLADO Y CRONOLOGÍA (168 APTOS) -->
+    <!-- ===================================================================== -->
+    <section id="tab4" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Control Detallado y Cronología por Apartamento (168 Aptos)</h2>
+            <p class="text-xs text-slate-500">Trazabilidad completa: contratista base, ejecutor y fechas (inicio, fin, días) por etapa y notas técnicas</p>
+          </div>
+          <div id="tab4FilteredCount" class="text-xs font-mono-num font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">
+            Mostrando 168 de 168 apartamentos
+          </div>
+        </div>
+
+        <!-- Filtros Avanzados -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mt-4">
+          <select id="filterLevel" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800">
+            <option value="ALL">Todos los Niveles (01–21)</option>
+          </select>
+
+          <select id="filterSector" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800">
+            <option value="ALL">Todos los Sectores</option>
+            <option value="Sector Oriente">Sector Oriente (1,2,7,8)</option>
+            <option value="Sector Poniente">Sector Poniente (3,4,5,6)</option>
+          </select>
+
+          <select id="filterContractor" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800">
+            <option value="ALL">Todas las Empresas</option>
+            <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+            <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+            <option value="SEMATS">SEMATS</option>
+            <option value="PENDING">Sin Asignar / Pendiente</option>
+          </select>
+
+          <select id="filterStage" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800">
+            <option value="ALL">Todas las Etapas</option>
+            <option value="losa">Etapa 1: Losa</option>
+            <option value="ac">Etapa 2: Canalizado A/C</option>
+            <option value="divApt">Etapa 3: Div. Entre Aptos</option>
+            <option value="divInt">Etapa 4: Div. Internas</option>
+          </select>
+
+          <select id="filterStatus" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800">
+            <option value="ALL">Todos los Estados</option>
+            <option value="COMPLETED">Completado (en etapa)</option>
+            <option value="PENDING">Pendiente (en etapa)</option>
+          </select>
+
+          <input type="text" id="filterSearch" placeholder="Buscar ej. N09-APT5, Oriente..." class="text-xs font-medium bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-[#1D4ED8]" />
+        </div>
+
+        <!-- Tabla Técnica Detallada -->
+        <div class="mt-4 overflow-x-auto border border-slate-200 rounded-xl max-h-[650px]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 z-10">
+              <tr class="bg-slate-900 text-slate-200 text-[10px] uppercase tracking-wider">
+                <th class="py-2.5 px-3 font-bold">Nivel / Apto</th>
+                <th class="py-2.5 px-2 font-bold">Sector</th>
+                <th class="py-2.5 px-2 font-bold">Contratista Base Losa</th>
+                <th class="py-2.5 px-2 font-bold">1. Losa (Ejec. / Fechas / Días)</th>
+                <th class="py-2.5 px-2 font-bold">2. Canalizado A/C</th>
+                <th class="py-2.5 px-2 font-bold">3. Div. Entre Aptos</th>
+                <th class="py-2.5 px-2 font-bold">4. Div. Internas</th>
+                <th class="py-2.5 px-2 font-bold text-right">% Ponderado</th>
+                <th class="py-2.5 px-2 font-bold">Notas Técnicas de Ejecución</th>
+                <th class="py-2.5 px-3 font-bold text-center">Editar</th>
+              </tr>
+            </thead>
+            <tbody id="aptosDetailBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE EDICIÓN COMPLETA POR APARTAMENTO -->
+  <!-- ===================================================================== -->
+  <div id="editAptoModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full shadow-2xl overflow-hidden my-8">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="modalAptoTitle" class="text-base font-extrabold font-mono-num">Editar N01-APT1</h3>
+          <p id="modalAptoSubtitle" class="text-xs text-slate-400">Nivel 01 • Sector Oriente</p>
+        </div>
+        <button type="button" id="btnCloseEditModal" class="text-slate-300 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">
+          Cerrar ✕
+        </button>
+      </div>
+
+      <form id="editAptoForm" class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="editAptoId" />
+
+        <!-- Contratista Base Losa -->
+        <div class="p-3 rounded-xl bg-slate-100/80 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="font-bold text-slate-800">Contratista Base Asignado en Losa:</span>
+          <select id="editBaseCont" class="sm:w-56 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold text-slate-800">
+            <option value="Sin Asignar">Sin Asignar</option>
+            <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+            <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+            <option value="SEMATS">SEMATS</option>
+          </select>
+        </div>
+
+        <!-- Etapa 1: Losa -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">1. Canalizado en Losa (sin A/C)</span>
+            <span class="text-[11px] font-mono-num font-bold text-[#1D4ED8]">Peso: <span class="modal-w-losa">70%</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Empresa Ejecutora</label>
+              <select id="editLosaEjec" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="-">Pendiente (-)</option>
+                <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+                <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+                <option value="SEMATS">SEMATS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+              <input type="date" id="editLosaIni" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Fin</label>
+              <input type="date" id="editLosaFin" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Etapa 2: Canalizado A/C -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">2. Canalizado de A/C</span>
+            <span class="text-[11px] font-mono-num font-bold text-[#0F766E]">Peso: <span class="modal-w-ac">10%</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Empresa Ejecutora</label>
+              <select id="editAcEjec" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="-">Pendiente (-)</option>
+                <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+                <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+                <option value="SEMATS">SEMATS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+              <input type="date" id="editAcIni" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Fin</label>
+              <input type="date" id="editAcFin" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Etapa 3: Div. Entre Aptos -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">3. Div. Entre Aptos (inc. cajeado)</span>
+            <span class="text-[11px] font-mono-num font-bold text-[#C2410C]">Peso: <span class="modal-w-diventre">5%</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Empresa Ejecutora</label>
+              <select id="editDivAptEjec" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="-">Pendiente (-)</option>
+                <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+                <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+                <option value="SEMATS">SEMATS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+              <input type="date" id="editDivAptIni" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Fin</label>
+              <input type="date" id="editDivAptFin" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Etapa 4: Div. Internas -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">4. Div. Internas (inc. cajeado)</span>
+            <span class="text-[11px] font-mono-num font-bold text-violet-700">Peso: <span class="modal-w-divint">15%</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Empresa Ejecutora</label>
+              <select id="editDivIntEjec" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold">
+                <option value="-">Pendiente (-)</option>
+                <option value="LUX INGENIEROS">LUX INGENIEROS</option>
+                <option value="ENG. ELECTRIC">ENG. ELECTRIC</option>
+                <option value="SEMATS">SEMATS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+              <input type="date" id="editDivIntIni" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Fecha Fin</label>
+              <input type="date" id="editDivIntFin" class="w-full font-mono-num bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas Técnicas de Ejecución -->
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Notas Técnicas de Ejecución en Obra</label>
+          <input type="text" id="editNotaTecnica" placeholder="Ej. A/C y Div. Entre Aptos ejecutados por LUX; revisión de cajeado completada..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button" id="btnCancelEditModal" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#1D4ED8] hover:bg-blue-600 text-white font-bold shadow-sm">
+            Guardar Registro Técnico
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & EXACT SEED DATA FROM EXCEL v6 (100% OPERATIVE, ZERO COSTS)
+    // =========================================================================
+    const STORAGE_KEY = 'proyecto_alcala_control_tecnico_v6_clean';
+    const ORIENTE_APTOS = [1, 2, 7, 8];
+    const PONIENTE_APTOS = [3, 4, 5, 6];
+    const MATRIX_COLUMN_ORDER = [1, 2, 7, 8, 3, 4, 5, 6];
+    const CONTRACTORS = ['LUX INGENIEROS', 'ENG. ELECTRIC', 'SEMATS'];
+
+    const DEFAULT_WEIGHTS = {
+      losa: 70,
+      ac: 10,
+      divAptos: 5,
+      divInternas: 15
+    };
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function calcDaysInclusive(ini, fin) {
+      if (!ini) return 0;
+      if (ini && !fin) return 1;
+      const s = new Date(ini + 'T00:00:00');
+      const e = new Date(fin + 'T00:00:00');
+      if (isNaN(s.getTime()) || isNaN(e.getTime())) return 0;
+      const diff = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
+      return diff > 0 ? diff : 1;
+    }
+
+    function generateTechnicalNote(apto) {
+      if (apto.notaManual && apto.notaManual.trim()) return apto.notaManual.trim();
+      const notes = [];
+      const base = apto.losa.ejec && apto.losa.ejec !== '-' ? apto.losa.ejec : '';
+      if (base && base !== 'LUX INGENIEROS') {
+        const luxSupport = [];
+        if (apto.ac.ejec === 'LUX INGENIEROS') luxSupport.push('A/C');
+        if (apto.divApt.ejec === 'LUX INGENIEROS') luxSupport.push('Div. Entre Aptos');
+        if (apto.divInt.ejec === 'LUX INGENIEROS') luxSupport.push('Div. Internas');
+        if (luxSupport.length > 0) {
+          notes.push(`${luxSupport.join(' y ')} ejecutado por LUX`);
+        }
+      }
+      if (apto.losa.ejec === 'SEMATS' && apto.losa.ini === '2026-11-26' && !apto.losa.fin) {
+        notes.push('Losa iniciada 26/11/2026');
+      }
+      return notes.join(' · ');
+    }
+
+    function buildSeedV6State() {
+      const apartments = [];
+
+      const levelSchedule = {
+        1: { ini: '2026-09-07', fin: '2026-09-10', dias: 4 },
+        2: { ini: '2026-09-18', fin: '2026-09-22', dias: 5 },
+        3: { ini: '', fin: '', dias: 0 },
+        4: { ini: '', fin: '', dias: 0 },
+        5: { ini: '', fin: '', dias: 0 },
+        6: { ini: '', fin: '', dias: 0 },
+        7: { ini: '', fin: '', dias: 0 },
+        8: { ini: '', fin: '', dias: 0 }
+      };
+
+      for (let nivel = 1; nivel <= 21; nivel++) {
+        const nivelLabel = `Nivel ${pad2(nivel)}`;
+        for (const aptoNum of MATRIX_COLUMN_ORDER) {
+          const isOriente = ORIENTE_APTOS.includes(aptoNum);
+          const sector = isOriente ? 'Sector Oriente' : 'Sector Poniente';
+          const apto = `APT ${aptoNum}`;
+          const id = `N${pad2(nivel)}-APT${aptoNum}`;
+
+          let baseCont = 'Sin Asignar';
+          let losa = { ejec: '-', est: 'Pendiente', ini: '', fin: '', dias: 0 };
+          let ac = { ejec: '-', est: 'Pendiente', ini: '', fin: '', dias: 0 };
+          let divApt = { ejec: '-', est: 'Pendiente', ini: '', fin: '', dias: 0 };
+          let divInt = { ejec: '-', est: 'Pendiente', ini: '', fin: '', dias: 0 };
+
+          if (nivel === 1) {
+            baseCont = 'LUX INGENIEROS';
+            losa = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: levelSchedule[1].ini, fin: levelSchedule[1].fin, dias: levelSchedule[1].dias };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: levelSchedule[1].ini, fin: levelSchedule[1].fin, dias: levelSchedule[1].dias };
+            divApt = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 2) {
+            baseCont = isOriente ? 'ENG. ELECTRIC' : 'SEMATS';
+            losa = { ejec: baseCont, est: 'Completado', ini: levelSchedule[2].ini, fin: levelSchedule[2].fin, dias: levelSchedule[2].dias };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: levelSchedule[2].ini, fin: levelSchedule[2].fin, dias: levelSchedule[2].dias };
+            divApt = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 3) {
+            baseCont = isOriente ? 'ENG. ELECTRIC' : 'SEMATS';
+            losa = { ejec: baseCont, est: 'Completado', ini: '', fin: '', dias: 0 };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+            divApt = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 4) {
+            baseCont = isOriente ? 'SEMATS' : 'LUX INGENIEROS';
+            losa = { ejec: baseCont, est: 'Completado', ini: '', fin: '', dias: 0 };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 5) {
+            baseCont = 'ENG. ELECTRIC';
+            losa = { ejec: 'ENG. ELECTRIC', est: 'Completado', ini: '', fin: '', dias: 0 };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 6) {
+            baseCont = 'SEMATS';
+            losa = { ejec: 'SEMATS', est: 'Completado', ini: '', fin: '', dias: 0 };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 7) {
+            baseCont = 'LUX INGENIEROS';
+            losa = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+            ac = { ejec: 'LUX INGENIEROS', est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 8) {
+            baseCont = isOriente ? 'ENG. ELECTRIC' : 'SEMATS';
+            losa = { ejec: baseCont, est: 'Completado', ini: '', fin: '', dias: 0 };
+          } else if (nivel === 9) {
+            if (aptoNum !== 7 && aptoNum !== 4) {
+              baseCont = 'SEMATS';
+              if (aptoNum === 5) {
+                losa = { ejec: 'SEMATS', est: 'Completado', ini: '2026-11-26', fin: '', dias: 1 };
+              } else {
+                losa = { ejec: 'SEMATS', est: 'Completado', ini: '', fin: '', dias: 0 };
+              }
+            }
+          }
+
+          apartments.push({
+            id,
+            nivel,
+            nivelLabel,
+            sector,
+            apto,
+            aptoNum,
+            baseCont,
+            losa,
+            ac,
+            divApt,
+            divInt,
+            notaManual: ''
+          });
+        }
+      }
+
+      return {
+        weights: { ...DEFAULT_WEIGHTS },
+        apartments
+      };
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    let appState = null;
+    let activeTab = 'tab1';
+    let activeMatrixStage = 'losa';
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          appState = buildSeedV6State();
+          saveAppState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.apartments) || parsed.apartments.length !== 168) {
+          appState = buildSeedV6State();
+          saveAppState();
+          return;
+        }
+        appState = {
+          weights: { ...DEFAULT_WEIGHTS, ...(parsed.weights || {}) },
+          apartments: parsed.apartments
+        };
+      } catch (e) {
+        appState = buildSeedV6State();
+      }
+    }
+
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      icon.className = 'w-2.5 h-2.5 rounded-full ' + (type === 'warn' ? 'bg-amber-400' : 'bg-emerald-400');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // BADGES & HIGH-CONTRAST CORPORATE PALETTE HELPERS
+    // =========================================================================
+    function getCompanyBadgeHtml(company, shortLabel = false) {
+      if (!company || company === '-' || company === 'Sin Asignar') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]">Pendiente</span>`;
+      }
+      if (company === 'LUX INGENIEROS') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>${shortLabel ? 'LUX' : 'LUX INGENIEROS'}
+        </span>`;
+      }
+      if (company === 'ENG. ELECTRIC') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#FFF7ED] text-[#7C2D12] border border-[#FDBA74]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C]"></span>${shortLabel ? 'ENG' : 'ENG. ELECTRIC'}
+        </span>`;
+      }
+      if (company === 'SEMATS') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#F0FDFA] text-[#115E59] border border-[#5EEAD4]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>SEMATS
+        </span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300">${company}</span>`;
+    }
+
+    function formatPct(val, decimals = 2) {
+      return Number(val || 0).toFixed(decimals) + '%';
+    }
+
+    // =========================================================================
+    // CORE METRICS ENGINE (100% PHYSICAL & CHRONOLOGICAL)
+    // =========================================================================
+    function computeAptoWeightedPct(apto) {
+      const w = appState.weights;
+      const pLosa = apto.losa.est === 'Completado' ? Number(w.losa) : 0;
+      const pAc = apto.ac.est === 'Completado' ? Number(w.ac) : 0;
+      const pDivApt = apto.divApt.est === 'Completado' ? Number(w.divAptos) : 0;
+      const pDivInt = apto.divInt.est === 'Completado' ? Number(w.divInternas) : 0;
+      return pLosa + pAc + pDivApt + pDivInt;
+    }
+
+    function computeProjectAnalytics() {
+      const totalAptos = 168;
+      const w = appState.weights;
+
+      let countLosa = 0;
+      let countAc = 0;
+      let countDivApt = 0;
+      let countDivInt = 0;
+
+      const companyMetrics = {
+        'LUX INGENIEROS': {
+          name: 'LUX INGENIEROS',
+          assignedLosa: 0,
+          losa: 0,
+          ac: 0,
+          divApt: 0,
+          divInt: 0,
+          losaDaysSum: 0,
+          losaDaysCount: 0,
+          divIntDaysSum: 0,
+          divIntDaysCount: 0
+        },
+        'ENG. ELECTRIC': {
+          name: 'ENG. ELECTRIC',
+          assignedLosa: 0,
+          losa: 0,
+          ac: 0,
+          divApt: 0,
+          divInt: 0,
+          losaDaysSum: 0,
+          losaDaysCount: 0,
+          divIntDaysSum: 0,
+          divIntDaysCount: 0
+        },
+        'SEMATS': {
+          name: 'SEMATS',
+          assignedLosa: 0,
+          losa: 0,
+          ac: 0,
+          divApt: 0,
+          divInt: 0,
+          losaDaysSum: 0,
+          losaDaysCount: 0,
+          divIntDaysSum: 0,
+          divIntDaysCount: 0
+        }
+      };
+
+      const levelsSummary = [];
+      for (let lvl = 1; lvl <= 21; lvl++) {
+        levelsSummary.push({
+          nivel: lvl,
+          nivelLabel: `Nivel ${pad2(lvl)}`,
+          losa: 0,
+          ac: 0,
+          divApt: 0,
+          divInt: 0,
+          pendingLosa: 0,
+          losaByCompany: { 'LUX INGENIEROS': 0, 'ENG. ELECTRIC': 0, 'SEMATS': 0 },
+          segLosa: 0,
+          segAc: 0,
+          segDivApt: 0,
+          segDivInt: 0,
+          weightedPct: 0,
+          status: 'Pendiente'
+        });
+      }
+
+      const enrichedAptos = appState.apartments.map(apto => {
+        const weightedPct = computeAptoWeightedPct(apto);
+        const lvlObj = levelsSummary[apto.nivel - 1];
+
+        if (companyMetrics[apto.baseCont]) {
+          companyMetrics[apto.baseCont].assignedLosa++;
+        }
+
+        if (apto.losa.est === 'Completado') {
+          countLosa++;
+          lvlObj.losa++;
+          if (companyMetrics[apto.losa.ejec]) {
+            companyMetrics[apto.losa.ejec].losa++;
+            if (apto.losa.dias > 0) {
+              companyMetrics[apto.losa.ejec].losaDaysSum += apto.losa.dias;
+              companyMetrics[apto.losa.ejec].losaDaysCount++;
+            }
+          }
+          if (lvlObj.losaByCompany[apto.losa.ejec] !== undefined) {
+            lvlObj.losaByCompany[apto.losa.ejec]++;
+          }
+        } else {
+          lvlObj.pendingLosa++;
+        }
+
+        if (apto.ac.est === 'Completado') {
+          countAc++;
+          lvlObj.ac++;
+          if (companyMetrics[apto.ac.ejec]) {
+            companyMetrics[apto.ac.ejec].ac++;
+          }
+        }
+
+        if (apto.divApt.est === 'Completado') {
+          countDivApt++;
+          lvlObj.divApt++;
+          if (companyMetrics[apto.divApt.ejec]) {
+            companyMetrics[apto.divApt.ejec].divApt++;
+          }
+        }
+
+        if (apto.divInt.est === 'Completado') {
+          countDivInt++;
+          lvlObj.divInt++;
+          if (companyMetrics[apto.divInt.ejec]) {
+            companyMetrics[apto.divInt.ejec].divInt++;
+            if (apto.divInt.dias > 0) {
+              companyMetrics[apto.divInt.ejec].divIntDaysSum += apto.divInt.dias;
+              companyMetrics[apto.divInt.ejec].divIntDaysCount++;
+            }
+          }
+        }
+
+        return {
+          ...apto,
+          weightedPct,
+          notaTecnica: generateTechnicalNote(apto)
+        };
+      });
+
+      for (const lvlObj of levelsSummary) {
+        lvlObj.segLosa = (lvlObj.losa / 8) * Number(w.losa);
+        lvlObj.segAc = (lvlObj.ac / 8) * Number(w.ac);
+        lvlObj.segDivApt = (lvlObj.divApt / 8) * Number(w.divAptos);
+        lvlObj.segDivInt = (lvlObj.divInt / 8) * Number(w.divInternas);
+        lvlObj.weightedPct = lvlObj.segLosa + lvlObj.segAc + lvlObj.segDivApt + lvlObj.segDivInt;
+
+        if (lvlObj.weightedPct >= 99.99) {
+          lvlObj.status = 'Completado';
+        } else if (lvlObj.weightedPct > 0) {
+          lvlObj.status = 'En Ejecución';
+        } else {
+          lvlObj.status = 'Pendiente';
+        }
+      }
+
+      const covLosa = (countLosa / totalAptos) * 100;
+      const covAc = (countAc / totalAptos) * 100;
+      const covDivApt = (countDivApt / totalAptos) * 100;
+      const covDivInt = (countDivInt / totalAptos) * 100;
+
+      const contribLosa = (countLosa / totalAptos) * Number(w.losa);
+      const contribAc = (countAc / totalAptos) * Number(w.ac);
+      const contribDivApt = (countDivApt / totalAptos) * Number(w.divAptos);
+      const contribDivInt = (countDivInt / totalAptos) * Number(w.divInternas);
+
+      const globalWeightedPct = contribLosa + contribAc + contribDivApt + contribDivInt;
+
+      // Divisiones combinadas (Entre Aptos + Internas)
+      const divWeightTotal = Number(w.divAptos) + Number(w.divInternas);
+      const divContribTotal = contribDivApt + contribDivInt;
+      const divCombinedCov = divWeightTotal > 0 ? (divContribTotal / divWeightTotal) * 100 : 0;
+
+      for (const cKey of CONTRACTORS) {
+        const cm = companyMetrics[cKey];
+        cm.projectContribution =
+          ((cm.losa / totalAptos) * Number(w.losa)) +
+          ((cm.ac / totalAptos) * Number(w.ac)) +
+          ((cm.divApt / totalAptos) * Number(w.divAptos)) +
+          ((cm.divInt / totalAptos) * Number(w.divInternas));
+        cm.avgLosaDays = cm.losaDaysCount > 0 ? cm.losaDaysSum / cm.losaDaysCount : null;
+        cm.avgDivIntDays = cm.divIntDaysCount > 0 ? cm.divIntDaysSum / cm.divIntDaysCount : null;
+      }
+
+      return {
+        totalAptos,
+        countLosa,
+        countAc,
+        countDivApt,
+        countDivInt,
+        covLosa,
+        covAc,
+        covDivApt,
+        covDivInt,
+        contribLosa,
+        contribAc,
+        contribDivApt,
+        contribDivInt,
+        globalWeightedPct,
+        divWeightTotal,
+        divContribTotal,
+        divCombinedCov,
+        companyMetrics,
+        levelsSummary,
+        enrichedAptos
+      };
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      const data = computeProjectAnalytics();
+      renderTab1Executive(data);
+      renderTab2Levels(data);
+      renderTab3Matrix(data);
+      renderTab4Details(data);
+    }
+
+    function renderTab1Executive(data) {
+      const w = appState.weights;
+      const weightSum = Number(w.losa) + Number(w.ac) + Number(w.divAptos) + Number(w.divInternas);
+
+      // KPI 1: Global
+      document.getElementById('kpiGlobalPct').textContent = formatPct(data.globalWeightedPct, 2);
+      document.getElementById('kpiGlobalPending').textContent = `Pendiente: ${formatPct(Math.max(0, 100 - data.globalWeightedPct), 2)}`;
+      document.getElementById('kpiGlobalBar').style.width = `${Math.min(100, data.globalWeightedPct)}%`;
+
+      // KPI 2: Losa
+      document.getElementById('kpiLosaWeightBadge').textContent = `Peso ${w.losa}%`;
+      document.getElementById('kpiLosaCount').textContent = `${data.countLosa} / 168`;
+      document.getElementById('kpiLosaCov').textContent = formatPct(data.covLosa, 1);
+      document.getElementById('kpiLosaContrib').textContent = formatPct(data.contribLosa, 2);
+      document.getElementById('kpiLosaSplit').textContent =
+        `LUX: ${data.companyMetrics['LUX INGENIEROS'].losa} · ENG: ${data.companyMetrics['ENG. ELECTRIC'].losa} · SEMATS: ${data.companyMetrics['SEMATS'].losa}`;
+
+      // KPI 3: A/C
+      document.getElementById('kpiAcWeightBadge').textContent = `Peso ${w.ac}%`;
+      document.getElementById('kpiAcCount').textContent = `${data.countAc} / 168`;
+      document.getElementById('kpiAcCov').textContent = formatPct(data.covAc, 1);
+      document.getElementById('kpiAcContrib').textContent = formatPct(data.contribAc, 2);
+
+      // KPI 4: Divisiones + Cajeado
+      document.getElementById('kpiDivWeightBadge').textContent = `Peso ${data.divWeightTotal}%`;
+      document.getElementById('kpiDivCombinedPct').textContent = formatPct(data.divCombinedCov, 1);
+      document.getElementById('kpiDivContrib').textContent = `Aporte: ${formatPct(data.divContribTotal, 2)}`;
+      document.getElementById('kpiDivEntreDetail').textContent = `${data.countDivApt} / 168 (${formatPct(data.covDivApt, 1)})`;
+      document.getElementById('kpiDivIntDetail').textContent = `${data.countDivInt} / 168 (${formatPct(data.covDivInt, 1)})`;
+
+      // Ponderación editable
+      document.getElementById('weightLosa').value = w.losa;
+      document.getElementById('weightAc').value = w.ac;
+      document.getElementById('weightDivEntre').value = w.divAptos;
+      document.getElementById('weightDivInt').value = w.divInternas;
+
+      document.getElementById('stage1Meta').textContent = `${data.countLosa}/168 aptos · Aporte: ${formatPct(data.contribLosa, 2)}`;
+      document.getElementById('stage2Meta').textContent = `${data.countAc}/168 aptos · Aporte: ${formatPct(data.contribAc, 2)}`;
+      document.getElementById('stage3Meta').textContent = `${data.countDivApt}/168 aptos · Aporte: ${formatPct(data.contribDivApt, 2)}`;
+      document.getElementById('stage4Meta').textContent = `${data.countDivInt}/168 aptos · Aporte: ${formatPct(data.contribDivInt, 2)}`;
+
+      const sumBadge = document.getElementById('weightSumBadge');
+      const warnBanner = document.getElementById('weightWarningBanner');
+      sumBadge.textContent = `Suma: ${weightSum}%`;
+      if (Math.abs(weightSum - 100) < 0.001) {
+        sumBadge.className = 'text-xs font-mono-num font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        warnBanner.classList.add('hidden');
+      } else {
+        sumBadge.className = 'text-xs font-mono-num font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+        warnBanner.classList.remove('hidden');
+      }
+
+      // Gráfico de barras segmentadas por nivel con línea de referencia global
+      const chartContainer = document.getElementById('levelChartContainer');
+      const refLineBottom = Math.min(100, Math.max(0, data.globalWeightedPct));
+
+      const barsHtml = data.levelsSummary.map(l => {
+        const totalPct = Math.min(100, Math.max(0, l.weightedPct));
+        const hLosa = Math.max(0, l.segLosa);
+        const hAc = Math.max(0, l.segAc);
+        const hDivApt = Math.max(0, l.segDivApt);
+        const hDivInt = Math.max(0, l.segDivInt);
+
+        return `
+          <div class="flex flex-col items-center flex-1 min-w-[26px] group" title="${l.nivelLabel}: ${formatPct(l.weightedPct, 1)} (Losa ${l.segLosa.toFixed(1)}% + A/C ${l.segAc.toFixed(1)}% + Div.Apt ${l.segDivApt.toFixed(1)}% + Div.Int ${l.segDivInt.toFixed(1)}%)">
+            <span class="text-[9px] font-mono-num font-bold text-slate-600 mb-1">
+              ${totalPct > 0 ? totalPct.toFixed(totalPct % 1 === 0 ? 0 : 1) + '%' : ''}
+            </span>
+            <div class="w-full max-w-[22px] h-44 bg-slate-100 rounded-t-md flex flex-col justify-end overflow-hidden border border-slate-200/80 relative">
+              <div class="w-full bg-violet-600 transition-all duration-300" style="height: ${hDivInt}%;"></div>
+              <div class="w-full bg-[#C2410C] transition-all duration-300" style="height: ${hDivApt}%;"></div>
+              <div class="w-full bg-[#0F766E] transition-all duration-300" style="height: ${hAc}%;"></div>
+              <div class="w-full bg-[#1D4ED8] transition-all duration-300" style="height: ${hLosa}%;"></div>
+            </div>
+            <span class="text-[10px] font-mono-num font-bold text-slate-600 mt-1.5">N${pad2(l.nivel)}</span>
+          </div>
+        `;
+      }).join('');
+
+      chartContainer.innerHTML = `
+        <div class="relative min-w-[620px] pt-3 pb-1">
+          <div class="flex items-end justify-between gap-1 relative">
+            ${barsHtml}
+            <!-- Línea de referencia global -->
+            <div class="absolute left-0 right-0 border-t-2 border-dashed border-slate-900/60 pointer-events-none flex justify-end" style="bottom: calc(22px + ${(refLineBottom / 100) * 176}px);">
+              <span class="text-[9px] font-mono-num font-bold bg-slate-900 text-white px-1.5 py-0.5 rounded -mt-4 shadow-xs">
+                Prom. Global ${formatPct(data.globalWeightedPct, 1)}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Tabla de Rendimiento Operativo y Productividad por Empresa
+      const tbody = document.getElementById('contractorSummaryBody');
+      let rowsHtml = '';
+
+      for (const cKey of CONTRACTORS) {
+        const cm = data.companyMetrics[cKey];
+        rowsHtml += `
+          <tr class="hover:bg-slate-50/90">
+            <td class="py-3 px-4">${getCompanyBadgeHtml(cm.name)}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-bold text-slate-700">${cm.assignedLosa}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-bold text-slate-900">${cm.losa}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-bold text-slate-900">${cm.ac}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-bold text-slate-900">${cm.divApt}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-bold text-slate-900">${cm.divInt}</td>
+            <td class="py-3 px-3 text-right font-mono-num font-extrabold text-[#1D4ED8]">${formatPct(cm.projectContribution, 2)}</td>
+            <td class="py-3 px-3 text-center font-mono-num font-semibold text-slate-600">${cm.avgLosaDays !== null ? cm.avgLosaDays.toFixed(1) + ' días' : '—'}</td>
+            <td class="py-3 px-4 text-center font-mono-num font-semibold text-slate-600">${cm.avgDivIntDays !== null ? cm.avgDivIntDays.toFixed(1) + ' días' : '—'}</td>
+          </tr>
+        `;
+      }
+
+      rowsHtml += `
+        <tr class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300">
+          <td class="py-3 px-4">TOTAL CONSOLIDADO (168 APTOS)</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countLosa} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countLosa} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countAc} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countDivApt} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countDivInt} / 168</td>
+          <td class="py-3 px-3 text-right font-mono-num text-[#1D4ED8]">${formatPct(data.globalWeightedPct, 2)}</td>
+          <td class="py-3 px-3 text-center font-mono-num">—</td>
+          <td class="py-3 px-4 text-center font-mono-num">—</td>
+        </tr>
+      `;
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function renderTab2Levels(data) {
+      const filterStatus = document.getElementById('tab2FilterStatus').value;
+      const tbody = document.getElementById('levelTableBody');
+      const tfoot = document.getElementById('levelTableFoot');
+
+      const filteredLevels = data.levelsSummary.filter(l => {
+        if (filterStatus === 'ACTIVE') return l.weightedPct > 0;
+        if (filterStatus === 'PENDING') return l.weightedPct === 0;
+        return true;
+      });
+
+      tbody.innerHTML = filteredLevels.map(l => {
+        const distBadges = [];
+        if (l.losaByCompany['LUX INGENIEROS'] > 0) {
+          distBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono-num font-bold text-[10px] bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD]">LUX: ${l.losaByCompany['LUX INGENIEROS']}</span>`);
+        }
+        if (l.losaByCompany['ENG. ELECTRIC'] > 0) {
+          distBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono-num font-bold text-[10px] bg-[#FFF7ED] text-[#7C2D12] border border-[#FDBA74]">ENG: ${l.losaByCompany['ENG. ELECTRIC']}</span>`);
+        }
+        if (l.losaByCompany['SEMATS'] > 0) {
+          distBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono-num font-bold text-[10px] bg-[#F0FDFA] text-[#115E59] border border-[#5EEAD4]">SEMATS: ${l.losaByCompany['SEMATS']}</span>`);
+        }
+        if (l.pendingLosa > 0) {
+          distBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono-num font-semibold text-[10px] bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]">Pend: ${l.pendingLosa}</span>`);
+        }
+
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]">Pendiente</span>`;
+        if (l.status === 'Completado') {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Completado</span>`;
+        } else if (l.status === 'En Ejecución') {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#93C5FD]">En Ejecución</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono-num font-bold text-slate-900">${l.nivelLabel}</td>
+            <td class="py-2.5 px-3 text-center font-mono-num font-semibold">${l.losa} / 8</td>
+            <td class="py-2.5 px-3 text-center font-mono-num font-semibold">${l.ac} / 8</td>
+            <td class="py-2.5 px-3 text-center font-mono-num font-semibold">${l.divApt} / 8</td>
+            <td class="py-2.5 px-3 text-center font-mono-num font-semibold">${l.divInt} / 8</td>
+            <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1">${distBadges.join(' ')}</div></td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="inline-flex items-center gap-2">
+                <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden hidden sm:block">
+                  <div class="h-full bg-[#1D4ED8]" style="width:${l.weightedPct}%"></div>
+                </div>
+                <span class="font-mono-num font-bold text-slate-900">${formatPct(l.weightedPct, 1)}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" data-jump-level="${l.nivel}" class="jump-level-btn text-[11px] font-bold text-[#1D4ED8] hover:text-blue-900 bg-[#EFF6FF] hover:bg-blue-100 border border-[#93C5FD] px-2.5 py-1 rounded-lg transition">
+                Ver 8 Aptos
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3 px-3 font-mono-num">TOTAL TORRE (21 NIVELES)</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countLosa} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countAc} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countDivApt} / 168</td>
+          <td class="py-3 px-3 text-center font-mono-num">${data.countDivInt} / 168</td>
+          <td class="py-3 px-3 text-xs font-mono-num text-slate-600">LUX: ${data.companyMetrics['LUX INGENIEROS'].losa} · ENG: ${data.companyMetrics['ENG. ELECTRIC'].losa} · SEMATS: ${data.companyMetrics['SEMATS'].losa} · Pend: ${168 - data.countLosa}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-[#1D4ED8]">${formatPct(data.globalWeightedPct, 2)}</td>
+          <td class="py-3 px-3 text-center">—</td>
+          <td class="py-3 px-3 text-center">—</td>
+        </tr>
+      `;
+
+      tbody.querySelectorAll('.jump-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('filterLevel').value = btn.dataset.jumpLevel;
+          switchMainTab('tab4');
+          renderAll();
+        });
+      });
+    }
+
+    function getMiniCompanyDotClass(ejec) {
+      if (ejec === 'LUX INGENIEROS') return 'bg-[#1D4ED8]';
+      if (ejec === 'ENG. ELECTRIC') return 'bg-[#C2410C]';
+      if (ejec === 'SEMATS') return 'bg-[#0F766E]';
+      return 'bg-slate-200';
+    }
+
+    function renderTab3Matrix(data) {
+      const stageConfig = {
+        losa: { title: '1. Canalizado en Losa (sin A/C)', key: 'losa', count: data.countLosa, cov: data.covLosa },
+        ac: { title: '2. Canalizado A/C', key: 'ac', count: data.countAc, cov: data.covAc },
+        divEntre: { title: '3. Div. Entre Aptos (inc. cajeado)', key: 'divApt', count: data.countDivApt, cov: data.covDivApt },
+        divInt: { title: '4. Div. Internas (inc. cajeado)', key: 'divInt', count: data.countDivInt, cov: data.covDivInt },
+        consolidated: { title: 'Vista Consolidada (4 Etapas por Apartamento)', key: 'consolidated', count: data.countLosa, cov: data.globalWeightedPct }
+      };
+
+      const st = stageConfig[activeMatrixStage];
+      document.getElementById('matrixStageTitle').textContent = st.title;
+      document.getElementById('matrixStageCounter').textContent =
+        activeMatrixStage === 'consolidated'
+          ? `Avance Ponderado Global: ${formatPct(data.globalWeightedPct, 2)}`
+          : `${st.count} / 168 Completados (${formatPct(st.cov, 2)})`;
+
+      // Hide bulk assign controls when in consolidated view
+      document.getElementById('bulkAssignControls').classList.toggle('hidden', activeMatrixStage === 'consolidated');
+
+      document.querySelectorAll('.matrix-stage-btn').forEach(btn => {
+        const isAct = btn.dataset.stage === activeMatrixStage;
+        btn.className = isAct
+          ? 'matrix-stage-btn bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm'
+          : 'matrix-stage-btn text-slate-600 hover:text-slate-900 text-xs font-bold px-3 py-2 rounded-lg';
+      });
+
+      const aptoLookup = {};
+      for (const a of data.enrichedAptos) {
+        aptoLookup[`${a.nivel}_${a.aptoNum}`] = a;
+      }
+
+      const tbody = document.getElementById('matrixGridBody');
+      let rowsHtml = '';
+
+      for (let lvl = 1; lvl <= 21; lvl++) {
+        const lvlSummary = data.levelsSummary[lvl - 1];
+        let cellsHtml = '';
+
+        for (let idx = 0; idx < MATRIX_COLUMN_ORDER.length; idx++) {
+          const aptoNum = MATRIX_COLUMN_ORDER[idx];
+          const apto = aptoLookup[`${lvl}_${aptoNum}`];
+          const isDivider = idx === 3; // border separating Sector Oriente and Sector Poniente
+
+          if (activeMatrixStage === 'consolidated') {
+            cellsHtml += `
+              <td class="p-1.5 border-r ${isDivider ? 'border-r-2 border-slate-400' : 'border-slate-200'}">
+                <button type="button" data-edit-id="${apto.id}" class="matrix-cell w-full py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex flex-col items-center gap-1" title="${apto.id} (${apto.sector}): ${formatPct(apto.weightedPct, 0)} — Clic para editar">
+                  <div class="grid grid-cols-4 gap-0.5 w-full">
+                    <span class="h-2 rounded-xs ${getMiniCompanyDotClass(apto.losa.ejec)}" title="Losa: ${apto.losa.ejec}"></span>
+                    <span class="h-2 rounded-xs ${getMiniCompanyDotClass(apto.ac.ejec)}" title="A/C: ${apto.ac.ejec}"></span>
+                    <span class="h-2 rounded-xs ${getMiniCompanyDotClass(apto.divApt.ejec)}" title="Div. Aptos: ${apto.divApt.ejec}"></span>
+                    <span class="h-2 rounded-xs ${getMiniCompanyDotClass(apto.divInt.ejec)}" title="Div. Int: ${apto.divInt.ejec}"></span>
+                  </div>
+                  <span class="text-[10px] font-mono-num font-bold text-slate-700">${apto.weightedPct.toFixed(0)}%</span>
+                </button>
+              </td>
+            `;
+          } else {
+            const stageObj = apto[st.key];
+            const ejec = stageObj.ejec || '-';
+
+            let cellStyle = 'bg-[#F8FAFC] hover:bg-slate-100 text-[#64748B] border-[#E2E8F0]';
+            let label = 'Pend.';
+            if (ejec === 'LUX INGENIEROS') {
+              cellStyle = 'bg-[#EFF6FF] hover:bg-blue-100 text-[#1E3A8A] border-[#93C5FD]';
+              label = 'LUX';
+            } else if (ejec === 'ENG. ELECTRIC') {
+              cellStyle = 'bg-[#FFF7ED] hover:bg-orange-100 text-[#7C2D12] border-[#FDBA74]';
+              label = 'ENG';
+            } else if (ejec === 'SEMATS') {
+              cellStyle = 'bg-[#F0FDFA] hover:bg-teal-100 text-[#115E59] border-[#5EEAD4]';
+              label = 'SEMATS';
+            }
+
+            cellsHtml += `
+              <td class="p-1.5 border-r ${isDivider ? 'border-r-2 border-slate-400' : 'border-slate-200'}">
+                <button type="button" data-id="${apto.id}" class="matrix-cell w-full py-1.5 px-1 rounded-lg border text-[11px] font-bold ${cellStyle}" title="${apto.id} (${apto.sector}) · Clic para cambiar empresa">
+                  ${label}
+                </button>
+              </td>
+            `;
+          }
+        }
+
+        rowsHtml += `
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-2 px-2 font-mono-num font-bold text-slate-900 bg-slate-50 border-r border-slate-300">Nivel ${pad2(lvl)}</td>
+            ${cellsHtml}
+            <td class="py-2 px-2 font-mono-num font-bold text-slate-800 bg-slate-50">${formatPct(lvlSummary.weightedPct, 1)}</td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
+
+      if (activeMatrixStage === 'consolidated') {
+        tbody.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => openEditAptoModal(btn.dataset.editId));
+        });
+      } else {
+        const cycleOrder = ['LUX INGENIEROS', 'ENG. ELECTRIC', 'SEMATS', '-'];
+        tbody.querySelectorAll('.matrix-cell').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const apto = appState.apartments.find(a => a.id === id);
+            if (!apto) return;
+            const stageObj = apto[st.key];
+            const cur = stageObj.ejec || '-';
+            const idx = cycleOrder.indexOf(cur);
+            const nextVal = idx === -1 ? 'LUX INGENIEROS' : cycleOrder[(idx + 1) % cycleOrder.length];
+
+            stageObj.ejec = nextVal;
+            stageObj.est = nextVal !== '-' ? 'Completado' : 'Pendiente';
+            if (st.key === 'losa' && nextVal !== '-' && apto.baseCont === 'Sin Asignar') {
+              apto.baseCont = nextVal;
+            }
+
+            saveAppState();
+            renderAll();
+            showToast(`${apto.id}: ${nextVal === '-' ? 'Pendiente' : nextVal}`);
+          });
+        });
+      }
+    }
+
+    function formatStageCellHtml(stageObj) {
+      if (!stageObj || stageObj.est !== 'Completado' || !stageObj.ejec || stageObj.ejec === '-') {
+        return getCompanyBadgeHtml('-', true);
+      }
+      const badge = getCompanyBadgeHtml(stageObj.ejec, true);
+      if (stageObj.ini || stageObj.fin) {
+        const rangeText = stageObj.fin ? `${stageObj.ini} → ${stageObj.fin}` : `Ini: ${stageObj.ini}`;
+        const daysText = stageObj.dias > 0 ? ` (${stageObj.dias}d)` : '';
+        return `
+          <div>
+            ${badge}
+            <div class="text-[10px] font-mono-num text-slate-500 mt-0.5">${rangeText}${daysText}</div>
+          </div>
+        `;
+      }
+      return badge;
+    }
+
+    function renderTab4Details(data) {
+      const fLevel = document.getElementById('filterLevel').value;
+      const fSector = document.getElementById('filterSector').value;
+      const fContractor = document.getElementById('filterContractor').value;
+      const fStage = document.getElementById('filterStage').value;
+      const fStatus = document.getElementById('filterStatus').value;
+      const fSearch = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+      const filtered = data.enrichedAptos.filter(a => {
+        if (fLevel !== 'ALL' && String(a.nivel) !== fLevel) return false;
+        if (fSector !== 'ALL' && a.sector !== fSector) return false;
+
+        if (fContractor !== 'ALL') {
+          if (fContractor === 'PENDING') {
+            if (a.losa.est === 'Completado' || a.ac.est === 'Completado' || a.divApt.est === 'Completado' || a.divInt.est === 'Completado') {
+              return false;
+            }
+          } else {
+            if (fStage === 'ALL') {
+              const hasCompany =
+                a.losa.ejec === fContractor ||
+                a.ac.ejec === fContractor ||
+                a.divApt.ejec === fContractor ||
+                a.divInt.ejec === fContractor;
+              if (!hasCompany) return false;
+            } else {
+              if (a[fStage].ejec !== fContractor) return false;
+            }
+          }
+        }
+
+        if (fStatus !== 'ALL') {
+          const targetStageObj = fStage === 'ALL' ? a.losa : a[fStage];
+          if (fStatus === 'COMPLETED' && targetStageObj.est !== 'Completado') return false;
+          if (fStatus === 'PENDING' && targetStageObj.est === 'Completado') return false;
+        }
+
+        if (fSearch) {
+          const hay = `${a.id} ${a.nivelLabel} ${a.sector} ${a.apto} ${a.baseCont} ${a.losa.ejec} ${a.ac.ejec} ${a.divApt.ejec} ${a.divInt.ejec} ${a.notaTecnica}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+
+        return true;
+      });
+
+      document.getElementById('tab4FilteredCount').textContent = `Mostrando ${filtered.length} de 168 apartamentos`;
+
+      const tbody = document.getElementById('aptosDetailBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500 font-semibold">No hay apartamentos que coincidan con los filtros seleccionados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const sectorBadge = a.sector === 'Sector Oriente'
+          ? `<span class="text-[11px] font-semibold text-[#1E3A8A]">Oriente</span>`
+          : `<span class="text-[11px] font-semibold text-[#115E59]">Poniente</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono-num font-bold text-slate-900 whitespace-nowrap">${a.id}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${sectorBadge}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${getCompanyBadgeHtml(a.baseCont, true)}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${formatStageCellHtml(a.losa)}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${formatStageCellHtml(a.ac)}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${formatStageCellHtml(a.divApt)}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${formatStageCellHtml(a.divInt)}</td>
+            <td class="py-2.5 px-2 text-right font-mono-num font-bold text-slate-900 whitespace-nowrap">${formatPct(a.weightedPct, 1)}</td>
+            <td class="py-2.5 px-2 text-[11px] text-slate-600 max-w-[230px] truncate" title="${a.notaTecnica || 'Sin notas'}">${a.notaTecnica || '—'}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">
+              <button type="button" data-edit-id="${a.id}" class="open-edit-modal-btn text-[11px] font-bold bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1 rounded-lg transition">
+                Editar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.open-edit-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => openEditAptoModal(btn.dataset.editId));
+      });
+    }
+
+    // =========================================================================
+    // MODAL EDITING
+    // =========================================================================
+    function openEditAptoModal(id) {
+      const apto = appState.apartments.find(a => a.id === id);
+      if (!apto) return;
+
+      document.getElementById('editAptoId').value = apto.id;
+      document.getElementById('modalAptoTitle').textContent = `Editar ${apto.id}`;
+      document.getElementById('modalAptoSubtitle').textContent = `${apto.nivelLabel} • ${apto.sector} (${apto.apto})`;
+
+      document.querySelectorAll('.modal-w-losa').forEach(el => el.textContent = appState.weights.losa + '%');
+      document.querySelectorAll('.modal-w-ac').forEach(el => el.textContent = appState.weights.ac + '%');
+      document.querySelectorAll('.modal-w-diventre').forEach(el => el.textContent = appState.weights.divAptos + '%');
+      document.querySelectorAll('.modal-w-divint').forEach(el => el.textContent = appState.weights.divInternas + '%');
+
+      document.getElementById('editBaseCont').value = apto.baseCont || 'Sin Asignar';
+
+      document.getElementById('editLosaEjec').value = apto.losa.ejec || '-';
+      document.getElementById('editLosaIni').value = apto.losa.ini || '';
+      document.getElementById('editLosaFin').value = apto.losa.fin || '';
+
+      document.getElementById('editAcEjec').value = apto.ac.ejec || '-';
+      document.getElementById('editAcIni').value = apto.ac.ini || '';
+      document.getElementById('editAcFin').value = apto.ac.fin || '';
+
+      document.getElementById('editDivAptEjec').value = apto.divApt.ejec || '-';
+      document.getElementById('editDivAptIni').value = apto.divApt.ini || '';
+      document.getElementById('editDivAptFin').value = apto.divApt.fin || '';
+
+      document.getElementById('editDivIntEjec').value = apto.divInt.ejec || '-';
+      document.getElementById('editDivIntIni').value = apto.divInt.ini || '';
+      document.getElementById('editDivIntFin').value = apto.divInt.fin || '';
+
+      document.getElementById('editNotaTecnica').value = apto.notaManual || '';
+
+      const modal = document.getElementById('editAptoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditAptoModal() {
+      const modal = document.getElementById('editAptoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btnCloseEditModal').addEventListener('click', closeEditAptoModal);
+    document.getElementById('btnCancelEditModal').addEventListener('click', closeEditAptoModal);
+
+    document.getElementById('editAptoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editAptoId').value;
+      const apto = appState.apartments.find(a => a.id === id);
+      if (!apto) return;
+
+      apto.baseCont = document.getElementById('editBaseCont').value;
+
+      const losaEjec = document.getElementById('editLosaEjec').value;
+      const losaIni = document.getElementById('editLosaIni').value;
+      const losaFin = document.getElementById('editLosaFin').value;
+      apto.losa = {
+        ejec: losaEjec,
+        est: losaEjec !== '-' ? 'Completado' : 'Pendiente',
+        ini: losaIni,
+        fin: losaFin,
+        dias: calcDaysInclusive(losaIni, losaFin)
+      };
+
+      const acEjec = document.getElementById('editAcEjec').value;
+      const acIni = document.getElementById('editAcIni').value;
+      const acFin = document.getElementById('editAcFin').value;
+      apto.ac = {
+        ejec: acEjec,
+        est: acEjec !== '-' ? 'Completado' : 'Pendiente',
+        ini: acIni,
+        fin: acFin,
+        dias: calcDaysInclusive(acIni, acFin)
+      };
+
+      const divAptEjec = document.getElementById('editDivAptEjec').value;
+      const divAptIni = document.getElementById('editDivAptIni').value;
+      const divAptFin = document.getElementById('editDivAptFin').value;
+      apto.divApt = {
+        ejec: divAptEjec,
+        est: divAptEjec !== '-' ? 'Completado' : 'Pendiente',
+        ini: divAptIni,
+        fin: divAptFin,
+        dias: calcDaysInclusive(divAptIni, divAptFin)
+      };
+
+      const divIntEjec = document.getElementById('editDivIntEjec').value;
+      const divIntIni = document.getElementById('editDivIntIni').value;
+      const divIntFin = document.getElementById('editDivIntFin').value;
+      apto.divInt = {
+        ejec: divIntEjec,
+        est: divIntEjec !== '-' ? 'Completado' : 'Pendiente',
+        ini: divIntIni,
+        fin: divIntFin,
+        dias: calcDaysInclusive(divIntIni, divIntFin)
+      };
+
+      apto.notaManual = document.getElementById('editNotaTecnica').value.trim();
+
+      saveAppState();
+      closeEditAptoModal();
+      renderAll();
+      showToast(`Registro técnico ${apto.id} guardado`);
+    });
+
+    // =========================================================================
+    // NAVIGATION & EVENT LISTENERS
+    // =========================================================================
+    function switchMainTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== tabId);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+    });
+
+    (function populateLevelSelects() {
+      const bulkLvl = document.getElementById('bulkMatrixLevel');
+      const filtLvl = document.getElementById('filterLevel');
+      for (let lvl = 1; lvl <= 21; lvl++) {
+        const opt1 = document.createElement('option');
+        opt1.value = String(lvl);
+        opt1.textContent = `Nivel ${pad2(lvl)}`;
+        if (lvl === 9) opt1.selected = true;
+        bulkLvl.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = String(lvl);
+        opt2.textContent = `Nivel ${pad2(lvl)}`;
+        filtLvl.appendChild(opt2);
+      }
+    })();
+
+    // Weight inputs
+    ['weightLosa', 'weightAc', 'weightDivEntre', 'weightDivInt'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        appState.weights.losa = Number(document.getElementById('weightLosa').value || 0);
+        appState.weights.ac = Number(document.getElementById('weightAc').value || 0);
+        appState.weights.divAptos = Number(document.getElementById('weightDivEntre').value || 0);
+        appState.weights.divInternas = Number(document.getElementById('weightDivInt').value || 0);
+        saveAppState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnRestoreWeights').addEventListener('click', () => {
+      appState.weights = { ...DEFAULT_WEIGHTS };
+      saveAppState();
+      renderAll();
+      showToast('Ponderaciones restauradas a 70 / 10 / 5 / 15');
+    });
+
+    // Matrix Stage Selector & Bulk Assign
+    document.querySelectorAll('.matrix-stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMatrixStage = btn.dataset.stage;
+        renderTab3Matrix(computeProjectAnalytics());
+      });
+    });
+
+    document.getElementById('btnApplyBulkMatrix').addEventListener('click', () => {
+      if (activeMatrixStage === 'consolidated') return;
+      const targetLvl = Number(document.getElementById('bulkMatrixLevel').value);
+      const targetSector = document.getElementById('bulkMatrixSector').value;
+      const targetContractor = document.getElementById('bulkMatrixContractor').value || '-';
+
+      const stageKeyMap = {
+        losa: 'losa',
+        ac: 'ac',
+        divEntre: 'divApt',
+        divInt: 'divInt'
+      };
+      const key = stageKeyMap[activeMatrixStage];
+      let updated = 0;
+
+      for (const a of appState.apartments) {
+        if (a.nivel === targetLvl && (targetSector === 'ALL' || a.sector === targetSector)) {
+          a[key].ejec = targetContractor;
+          a[key].est = targetContractor !== '-' ? 'Completado' : 'Pendiente';
+          if (key === 'losa' && targetContractor !== '-' && a.baseCont === 'Sin Asignar') {
+            a.baseCont = targetContractor;
+          }
+          updated++;
+        }
+      }
+
+      saveAppState();
+      renderAll();
+      showToast(`Nivel ${pad2(targetLvl)} (${updated} aptos) actualizado`);
+    });
+
+    // Filters
+    document.getElementById('tab2FilterStatus').addEventListener('change', () => renderAll());
+    ['filterLevel', 'filterSector', 'filterContractor', 'filterStage', 'filterStatus'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => renderTab4Details(computeProjectAnalytics()));
+    });
+    document.getElementById('filterSearch').addEventListener('input', () => renderTab4Details(computeProjectAnalytics()));
+
+    // =========================================================================
+    // EXCEL IMPORT / TECHNICAL EXPORT (NO COSTS OR DISCOUNTS)
+    // =========================================================================
+    function normalizeCompany(raw) {
+      if (!raw) return '-';
+      const s = String(raw).trim().toUpperCase();
+      if (!s || s === '-' || s === 'PENDIENTE' || s === '0' || s === 'SIN ASIGNAR') return '-';
+      if (s.includes('LUX')) return 'LUX INGENIEROS';
+      if (s.includes('ENG')) return 'ENG. ELECTRIC';
+      if (s.includes('SEMAT')) return 'SEMATS';
+      return String(raw).trim();
+    }
+
+    function excelDateToISO(val) {
+      if (!val) return '';
+      if (typeof val === 'string') {
+        const t = val.trim();
+        if (/^\d{4}-\d{2}-\d{2}/.test(t)) return t.slice(0, 10);
+        return '';
+      }
+      if (typeof val === 'number' && val > 20000) {
+        const utcDays = Math.floor(val - 25569);
+        const d = new Date(utcDays * 86400 * 1000);
+        if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+      }
+      return '';
+    }
+
+    document.getElementById('btnImportExcel').addEventListener('click', () => {
+      document.getElementById('excelFileInput').value = '';
+      document.getElementById('excelFileInput').click();
+    });
+
+    document.getElementById('excelFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('Librería Excel no disponible sin conexión', 'warn');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          let synced = 0;
+
+          const wsCtrl = wb.Sheets['Control_Apartamentos'];
+          if (wsCtrl) {
+            const rows = XLSX.utils.sheet_to_json(wsCtrl, { header: 1 });
+            for (const row of rows) {
+              if (!row || !row[0]) continue;
+              const rawId = String(row[0]).trim().toUpperCase().replace('-A0', '-APT').replace('-A', '-APT');
+              const target = appState.apartments.find(a => a.id === rawId);
+              if (target) {
+                const losaEj = normalizeCompany(row[4]);
+                const losaIni = excelDateToISO(row[5]);
+                const losaFin = excelDateToISO(row[6]);
+                target.losa = {
+                  ejec: losaEj,
+                  est: losaEj !== '-' ? 'Completado' : 'Pendiente',
+                  ini: losaIni,
+                  fin: losaFin,
+                  dias: calcDaysInclusive(losaIni, losaFin)
+                };
+                if (losaEj !== '-') target.baseCont = losaEj;
+
+                const acEj = normalizeCompany(row[9]);
+                const acIni = excelDateToISO(row[10]);
+                const acFin = excelDateToISO(row[11]);
+                target.ac = {
+                  ejec: acEj,
+                  est: acEj !== '-' ? 'Completado' : 'Pendiente',
+                  ini: acIni,
+                  fin: acFin,
+                  dias: calcDaysInclusive(acIni, acFin)
+                };
+
+                const divAptEj = normalizeCompany(row[13]);
+                const divAptIni = excelDateToISO(row[14]);
+                const divAptFin = excelDateToISO(row[15]);
+                target.divApt = {
+                  ejec: divAptEj,
+                  est: divAptEj !== '-' ? 'Completado' : 'Pendiente',
+                  ini: divAptIni,
+                  fin: divAptFin,
+                  dias: calcDaysInclusive(divAptIni, divAptFin)
+                };
+
+                const divIntEj = normalizeCompany(row[17]);
+                const divIntIni = excelDateToISO(row[18]);
+                const divIntFin = excelDateToISO(row[19]);
+                target.divInt = {
+                  ejec: divIntEj,
+                  est: divIntEj !== '-' ? 'Completado' : 'Pendiente',
+                  ini: divIntIni,
+                  fin: divIntFin,
+                  dias: calcDaysInclusive(divIntIni, divIntFin)
+                };
+
+                synced++;
+              }
+            }
+          } else {
+            const stageSheets = [
+              ['1_Canalizado_Losa', 'losa'],
+              ['2_Canalizado_AC', 'ac'],
+              ['3_Div_Entre_Aptos', 'divApt'],
+              ['4_Div_Internas', 'divInt']
+            ];
+            for (const [sName, key] of stageSheets) {
+              const ws = wb.Sheets[sName];
+              if (!ws) continue;
+              const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+              for (const row of rows) {
+                if (!row || !row[0]) continue;
+                const m = String(row[0]).match(/Nivel\s*0?(\d+)/i);
+                if (m) {
+                  const lvl = Number(m[1]);
+                  MATRIX_COLUMN_ORDER.forEach((aptoNum, idx) => {
+                    const target = appState.apartments.find(a => a.nivel === lvl && a.aptoNum === aptoNum);
+                    if (target) {
+                      const ej = normalizeCompany(row[idx + 1]);
+                      target[key].ejec = ej;
+                      target[key].est = ej !== '-' ? 'Completado' : 'Pendiente';
+                      if (key === 'losa' && ej !== '-') target.baseCont = ej;
+                      synced++;
+                    }
+                  });
+                }
+              }
+            }
+          }
+
+          saveAppState();
+          renderAll();
+          showToast(`Excel importado (${synced} registros técnicos actualizados)`);
+        } catch (err) {
+          console.error(err);
+          showToast('Error al procesar el archivo Excel', 'warn');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById('btnExportExcel').addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') {
+        showToast('Librería Excel no disponible sin conexión', 'warn');
+        return;
+      }
+      const data = computeProjectAnalytics();
+      const wb = XLSX.utils.book_new();
+
+      // Hoja 1: Resumen_Ejecutivo
+      const summaryRows = [
+        ['PROYECTO ALCALÁ — CONTROL TÉCNICO DE OBRA Y CANALIZACIÓN'],
+        ['LUX INGENIEROS • 21 Niveles · 168 Apartamentos · Sectores Oriente y Poniente'],
+        [],
+        ['ETAPA DE CANALIZACIÓN', 'PONDERACIÓN (%)', 'APTOS COMPLETADOS', 'TOTAL APTOS', '% COBERTURA', '% APORTE GLOBAL'],
+        ['1. Canalizado en Losa (sin A/C)', appState.weights.losa / 100, data.countLosa, 168, data.covLosa / 100, data.contribLosa / 100],
+        ['2. Canalizado de A/C', appState.weights.ac / 100, data.countAc, 168, data.covAc / 100, data.contribAc / 100],
+        ['3. Div. Entre Aptos (inc. cajeado)', appState.weights.divAptos / 100, data.countDivApt, 168, data.covDivApt / 100, data.contribDivApt / 100],
+        ['4. Div. Internas (inc. cajeado)', appState.weights.divInternas / 100, data.countDivInt, 168, data.covDivInt / 100, data.contribDivInt / 100],
+        ['AVANCE PONDERADO GLOBAL', 1, '', 168, '', data.globalWeightedPct / 100],
+        [],
+        ['RENDIMIENTO OPERATIVO POR EMPRESA', 'APTOS ASIGNADOS LOSA', '1. LOSA EJEC.', '2. A/C EJEC.', '3. DIV. APTOS', '4. DIV. INT.', '% APORTE PROYECTO', 'PROM. DÍAS LOSA', 'PROM. DÍAS DIV. INT.']
+      ];
+
+      for (const cKey of CONTRACTORS) {
+        const cm = data.companyMetrics[cKey];
+        summaryRows.push([
+          cm.name,
+          cm.assignedLosa,
+          cm.losa,
+          cm.ac,
+          cm.divApt,
+          cm.divInt,
+          Number((cm.projectContribution / 100).toFixed(4)),
+          cm.avgLosaDays !== null ? Number(cm.avgLosaDays.toFixed(1)) : '',
+          cm.avgDivIntDays !== null ? Number(cm.avgDivIntDays.toFixed(1)) : ''
+        ]);
+      }
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'Resumen_Ejecutivo');
+
+      // Hoja 2: Avance_Por_Nivel
+      const lvlRows = [
+        ['Nivel', '1. Losa (de 8)', '2. A/C (de 8)', '3. Div. Aptos (de 8)', '4. Div. Int. (de 8)', 'LUX Losa', 'ENG. ELECTRIC Losa', 'SEMATS Losa', 'Pendientes Losa', '% Ponderado Nivel', 'Estado Operativo']
+      ];
+      for (const l of data.levelsSummary) {
+        lvlRows.push([
+          l.nivelLabel,
+          l.losa,
+          l.ac,
+          l.divApt,
+          l.divInt,
+          l.losaByCompany['LUX INGENIEROS'],
+          l.losaByCompany['ENG. ELECTRIC'],
+          l.losaByCompany['SEMATS'],
+          l.pendingLosa,
+          Number((l.weightedPct / 100).toFixed(4)),
+          l.status
+        ]);
+      }
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(lvlRows), 'Avance_Por_Nivel');
+
+      // Hoja 3: Control_Apartamentos (100% Técnico y Cronológico)
+      const aptoRows = [
+        [
+          'Cód. Apto', 'Nivel', 'Sector', 'Apartamento', 'Contratista Base Losa',
+          '1. Losa Ejecutor', 'Losa Estado', 'Losa Inicio', 'Losa Fin', 'Losa Días',
+          '2. A/C Ejecutor', 'A/C Estado', 'A/C Inicio', 'A/C Fin', 'A/C Días',
+          '3. Div. Entre Aptos Ejecutor', 'Div. Aptos Estado', 'Div. Aptos Inicio', 'Div. Aptos Fin', 'Div. Aptos Días',
+          '4. Div. Internas Ejecutor', 'Div. Int. Estado', 'Div. Int. Inicio', 'Div. Int. Fin', 'Div. Int. Días',
+          '% Avance Ponderado', 'Notas Técnicas de Ejecución'
+        ]
+      ];
+      for (const a of data.enrichedAptos) {
+        aptoRows.push([
+          a.id, a.nivelLabel, a.sector, a.apto, a.baseCont,
+          a.losa.ejec, a.losa.est, a.losa.ini, a.losa.fin, a.losa.dias || '',
+          a.ac.ejec, a.ac.est, a.ac.ini, a.ac.fin, a.ac.dias || '',
+          a.divApt.ejec, a.divApt.est, a.divApt.ini, a.divApt.fin, a.divApt.dias || '',
+          a.divInt.ejec, a.divInt.est, a.divInt.ini, a.divInt.fin, a.divInt.dias || '',
+          Number((a.weightedPct / 100).toFixed(4)),
+          a.notaTecnica
+        ]);
+      }
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aptoRows), 'Control_Apartamentos');
+
+      const today = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `Proyecto_Alcala_Control_Tecnico_${today}.xlsx`);
+      showToast('Excel técnico (.xlsx) descargado');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const data = computeProjectAnalytics();
+      const headers = [
+        'Cod_Apto', 'Nivel', 'Sector', 'Apartamento', 'Contratista_Base_Losa',
+        'Losa_Ejecutor', 'Losa_Estado', 'Losa_Inicio', 'Losa_Fin', 'Losa_Dias',
+        'AC_Ejecutor', 'AC_Estado', 'AC_Inicio', 'AC_Fin',
+        'Div_Aptos_Ejecutor', 'Div_Aptos_Estado',
+        'Div_Internas_Ejecutor', 'Div_Internas_Estado',
+        'Avance_Ponderado_Pct', 'Notas_Tecnicas'
+      ];
+      const lines = [headers.join(',')];
+      for (const a of data.enrichedAptos) {
+        lines.push([
+          a.id,
+          `"${a.nivelLabel}"`,
+          `"${a.sector}"`,
+          `"${a.apto}"`,
+          `"${a.baseCont}"`,
+          `"${a.losa.ejec}"`,
+          `"${a.losa.est}"`,
+          a.losa.ini,
+          a.losa.fin,
+          a.losa.dias || 0,
+          `"${a.ac.ejec}"`,
+          `"${a.ac.est}"`,
+          a.ac.ini,
+          a.ac.fin,
+          `"${a.divApt.ejec}"`,
+          `"${a.divApt.est}"`,
+          `"${a.divInt.ejec}"`,
+          `"${a.divInt.est}"`,
+          a.weightedPct.toFixed(2),
+          `"${(a.notaTecnica || '').replace(/"/g, '""')}"`
+        ].join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Proyecto_Alcala_Control_Tecnico_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Reporte técnico CSV descargado');
+    });
+
+    document.getElementById('btnResetV6').addEventListener('click', () => {
+      appState = buildSeedV6State();
+      saveAppState();
+      renderAll();
+      showToast('Datos base v6 restablecidos');
+    });
+
+    // =========================================================================
+    // INITIALIZE APPLICATION
+    // =========================================================================
+    loadAppState();
+    renderAll();
+  </script>
+</body>
+</html>
