@@ -1518,7 +1518,7 @@
               <div class="apto-chips">${renderSectorChips(poniente)}</div>
             </div>
             <div style="text-align:right;">
-              <button class="btn btn-light" style="padding:5px 8px; font-size:11px;" onclick="openEditModal('${aptsLv[0].id}')">Editar</button>
+              <button class="btn btn-light" style="padding:5px 8px; font-size:11px;" onclick="openLevelPickerModal(${lvNum})">Editar</button>
             </div>
           </div>
         `;
@@ -1632,10 +1632,111 @@
       }).join('');
     }
 
-    function openEditModal(aptoId) {
+    function openLevelPickerModal(lvNum) {
+      const aptsLv = state.apartamentos.filter(a => a.nivel === lvNum);
+      if (!aptsLv.length) return;
+      editingAptoId = null;
+
+      const lvLabel = `Nivel ${lvNum.toString().padStart(2, '0')}`;
+      document.getElementById('modalTitle').textContent = `${lvLabel} · Seleccionar Apartamento`;
+      document.getElementById('modalSubtitle').textContent = 'Elige el apartamento y asigna quién lo ejecutará por etapa';
+
+      const stageOptions = `
+        <option value="losa">1. Canalizado en Losa (sin A/C)</option>
+        <option value="ac">2. Canalizado de A/C</option>
+        <option value="divApt">3. Div. Entre Aptos + Cajeado</option>
+        <option value="divInt">4. Div. Internas + Cajeado</option>
+      `;
+
+      const empSelectOpts = COMPANIES.map(c =>
+        `<option value="${c}">${c === '-' ? 'Pendiente (-)' : c}</option>`
+      ).join('');
+
+      const aptButtonsHtml = aptsLv.map(ap => {
+        const lEmp = isDone(ap.losa) ? ap.losa.ejec : '-';
+        const aEmp = isDone(ap.ac) ? ap.ac.ejec : '-';
+        const daEmp = isDone(ap.divApt) ? ap.divApt.ejec : '-';
+        const diEmp = isDone(ap.divInt) ? ap.divInt.ejec : '-';
+        return `
+          <div style="border:1px solid var(--line); border-radius:10px; padding:10px; background:#F8FAFC; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;">${ap.apto}</strong>
+              <span style="font-size:10.5px; color:var(--muted);">${ap.sector.replace('Sector ', '')}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10.5px;">
+              <div>Losa: <span class="badge-emp ${empClass(lEmp)}" style="padding:1px 6px; font-size:10px;">${shortEmp(lEmp)}</span></div>
+              <div>A/C: <span class="badge-emp ${empClass(aEmp)}" style="padding:1px 6px; font-size:10px;">${shortEmp(aEmp)}</span></div>
+              <div>Div.Apt: <span class="badge-emp ${empClass(daEmp)}" style="padding:1px 6px; font-size:10px;">${shortEmp(daEmp)}</span></div>
+              <div>Div.Int: <span class="badge-emp ${empClass(diEmp)}" style="padding:1px 6px; font-size:10px;">${shortEmp(diEmp)}</span></div>
+            </div>
+            <button class="btn btn-light" style="width:100%; justify-content:center; padding:5px 8px; font-size:11px; margin-top:2px;" onclick="openEditModal('${ap.id}', ${lvNum})">
+              Editar Fechas y Etapas
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="stage-edit-card" style="background:#EFF6FF; border-color:#93C5FD; margin-bottom:14px;">
+          <div style="font-weight:700; font-size:13px; color:#1E3A8A; margin-bottom:8px;">Asignación Rápida de Ejecutor en ${lvLabel}</div>
+          <div class="stage-edit-grid">
+            <div>
+              <label class="field-lbl">Apartamento</label>
+              <select id="quickAptoSelect" style="width:100%;">
+                ${aptsLv.map(a => `<option value="${a.id}">${a.apto} (${a.sector.replace('Sector ', '')})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Etapa</label>
+              <select id="quickStageSelect" style="width:100%;">${stageOptions}</select>
+            </div>
+            <div>
+              <label class="field-lbl">Ejecutor</label>
+              <select id="quickEmpSelect" style="width:100%;">${empSelectOpts}</select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="applyQuickLevelAssignment(${lvNum})">Asignar</button>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px;">Apartamentos del ${lvLabel} (8 unidades)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+          ${aptButtonsHtml}
+        </div>
+      `;
+
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function applyQuickLevelAssignment(lvNum) {
+      const aptoId = document.getElementById('quickAptoSelect').value;
+      const stageKey = document.getElementById('quickStageSelect').value;
+      const emp = document.getElementById('quickEmpSelect').value;
+      const ap = state.apartamentos.find(a => a.id === aptoId);
+      if (!ap) return;
+
+      if (emp === '-') {
+        ap[stageKey].ejec = '-';
+        ap[stageKey].est = 'Pendiente';
+      } else {
+        ap[stageKey].ejec = emp;
+        ap[stageKey].est = 'Completado';
+      }
+
+      saveState();
+      renderAll();
+      openLevelPickerModal(lvNum);
+      showToast(`${ap.nivelLabel} ${ap.apto} → ${emp === '-' ? 'Pendiente' : emp}`);
+    }
+
+    function openEditModal(aptoId, returnToLevel = null) {
       const ap = state.apartamentos.find(a => a.id === aptoId);
       if (!ap) return;
       editingAptoId = aptoId;
+
+      const backBtnHtml = returnToLevel
+        ? `<button class="btn btn-light" style="padding:4px 9px; font-size:11px; margin-bottom:10px;" onclick="openLevelPickerModal(${returnToLevel})">← Volver a apartamentos del Nivel ${returnToLevel.toString().padStart(2, '0')}</button>`
+        : '';
 
       document.getElementById('modalTitle').textContent = `${ap.nivelLabel} · ${ap.apto}`;
       document.getElementById('modalSubtitle').textContent = `${ap.sector} · ID ${ap.id}`;
@@ -1651,7 +1752,7 @@
         `<option value="${c}" ${c === selected ? 'selected' : ''}>${c === '-' ? 'Pendiente (-)' : c}</option>`
       ).join('');
 
-      document.getElementById('modalBody').innerHTML = stages.map(st => {
+      document.getElementById('modalBody').innerHTML = backBtnHtml + stages.map(st => {
         const obj = ap[st.key];
         const currentEmp = isDone(obj) ? obj.ejec : '-';
         return `
