@@ -1,0 +1,6401 @@
+{
+  "weights": {
+    "losa": 0.7,
+    "ac": 0.1,
+    "divAptos": 0.05,
+    "divInternas": 0.15
+  },
+  "tarifario": {
+    "losa": 145,
+    "ac": 35,
+    "divAptos": 110,
+    "divInternas": 160,
+    "total": 450
+  },
+  "apartamentos": [
+    {
+      "id": "N01-APT1",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT2",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT7",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT8",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT3",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT4",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT5",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N01-APT6",
+      "nivel": 1,
+      "nivelLabel": "Nivel 01",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-07",
+        "fin": "2026-09-10",
+        "dias": 4
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": ""
+    },
+    {
+      "id": "N02-APT1",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT2",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT7",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT8",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT3",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT4",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT5",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N02-APT6",
+      "nivel": 2,
+      "nivelLabel": "Nivel 02",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "2026-09-18",
+        "fin": "2026-09-22",
+        "dias": 5
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT1",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT2",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT7",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT8",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT3",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT4",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT5",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N03-APT6",
+      "nivel": 3,
+      "nivelLabel": "Nivel 03",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "Est. 01",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C, Div.Aptos)"
+    },
+    {
+      "id": "N04-APT1",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N04-APT2",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N04-APT7",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N04-APT8",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N04-APT3",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N04-APT4",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N04-APT5",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N04-APT6",
+      "nivel": 4,
+      "nivelLabel": "Nivel 04",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N05-APT1",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT2",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT7",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT8",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT3",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT4",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT5",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N05-APT6",
+      "nivel": 5,
+      "nivelLabel": "Nivel 05",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT1",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT2",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT7",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT8",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT3",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT4",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT5",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N06-APT6",
+      "nivel": 6,
+      "nivelLabel": "Nivel 06",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
+    },
+    {
+      "id": "N07-APT1",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT2",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT7",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT8",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT3",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT4",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT5",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N07-APT6",
+      "nivel": 7,
+      "nivelLabel": "Nivel 07",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "LUX INGENIEROS",
+      "losa": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT1",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT2",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT7",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT8",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT3",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT4",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT5",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N08-APT6",
+      "nivel": 8,
+      "nivelLabel": "Nivel 08",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT1",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT2",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT7",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT8",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT3",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT4",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT5",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-11-26",
+        "fin": "",
+        "dias": 1
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N09-APT6",
+      "nivel": 9,
+      "nivelLabel": "Nivel 09",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT1",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT2",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT7",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT8",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "SEMATS",
+      "losa": {
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT3",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT4",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT5",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N10-APT6",
+      "nivel": 10,
+      "nivelLabel": "Nivel 10",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT1",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT2",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT7",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT8",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "ENG. ELECTRIC",
+      "losa": {
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT3",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT4",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT5",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N11-APT6",
+      "nivel": 11,
+      "nivelLabel": "Nivel 11",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT1",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT2",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT7",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT8",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT3",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT4",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT5",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N12-APT6",
+      "nivel": 12,
+      "nivelLabel": "Nivel 12",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT1",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "PACHECO",
+      "losa": {
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT2",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT7",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT8",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "PACHECO",
+      "losa": {
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT3",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT4",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT5",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N13-APT6",
+      "nivel": 13,
+      "nivelLabel": "Nivel 13",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT1",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT2",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT7",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT8",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT3",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT4",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT5",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N14-APT6",
+      "nivel": 14,
+      "nivelLabel": "Nivel 14",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT1",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT2",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT7",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT8",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT3",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT4",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT5",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N15-APT6",
+      "nivel": 15,
+      "nivelLabel": "Nivel 15",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT1",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT2",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT7",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT8",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT3",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT4",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT5",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N16-APT6",
+      "nivel": 16,
+      "nivelLabel": "Nivel 16",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT1",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT2",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT7",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT8",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT3",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT4",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT5",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N17-APT6",
+      "nivel": 17,
+      "nivelLabel": "Nivel 17",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT1",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT2",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT7",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT8",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT3",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT4",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT5",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N18-APT6",
+      "nivel": 18,
+      "nivelLabel": "Nivel 18",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT1",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT2",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT7",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT8",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT3",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT4",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT5",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N19-APT6",
+      "nivel": 19,
+      "nivelLabel": "Nivel 19",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT1",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT2",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT7",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT8",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT3",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT4",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT5",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N20-APT6",
+      "nivel": 20,
+      "nivelLabel": "Nivel 20",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT1",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Oriente",
+      "apto": "APT 1",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT2",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Oriente",
+      "apto": "APT 2",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT7",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Oriente",
+      "apto": "APT 7",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT8",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Oriente",
+      "apto": "APT 8",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT3",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Poniente",
+      "apto": "APT 3",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT4",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Poniente",
+      "apto": "APT 4",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT5",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Poniente",
+      "apto": "APT 5",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    },
+    {
+      "id": "N21-APT6",
+      "nivel": 21,
+      "nivelLabel": "Nivel 21",
+      "sector": "Sector Poniente",
+      "apto": "APT 6",
+      "baseCont": "Sin Asignar",
+      "losa": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "ac": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divApt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "divInt": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": "",
+        "dias": 0
+      },
+      "estimacion": "",
+      "alerta": ""
+    }
+  ]
+}
