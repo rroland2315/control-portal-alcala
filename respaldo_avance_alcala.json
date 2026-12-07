@@ -3669,7 +3669,7 @@
       "apto": "APT 1",
       "baseCont": "PACHECO",
       "losa": {
-        "ejec": "ENG. ELECTRIC",
+        "ejec": "PACHECO",
         "est": "Completado",
         "ini": "",
         "fin": "",
@@ -3783,7 +3783,7 @@
       "apto": "APT 8",
       "baseCont": "PACHECO",
       "losa": {
-        "ejec": "ENG. ELECTRIC",
+        "ejec": "PACHECO",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
