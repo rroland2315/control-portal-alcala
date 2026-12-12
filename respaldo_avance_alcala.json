@@ -2795,11 +2795,11 @@
       "apto": "APT 2",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-12-08",
+        "fin": "2026-12-09",
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -2833,11 +2833,11 @@
       "apto": "APT 7",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-12-08",
+        "fin": "2026-12-08",
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -2909,10 +2909,10 @@
       "apto": "APT 3",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-09",
+        "fin": "2026-12-09",
         "dias": 0
       },
       "ac": {
@@ -3023,10 +3023,10 @@
       "apto": "APT 6",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-09",
+        "fin": "2026-12-09",
         "dias": 0
       },
       "ac": {
@@ -3100,7 +3100,7 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "",
         "fin": "",
         "dias": 4
@@ -3138,7 +3138,7 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "",
         "fin": "",
         "dias": 4
@@ -3215,9 +3215,9 @@
       "losa": {
         "ejec": "-",
         "est": "Pendiente",
-        "ini": "",
+        "ini": "2026-12-12",
         "fin": "",
-        "dias": 0
+        "dias": 2
       },
       "ac": {
         "ejec": "-",
@@ -3327,8 +3327,8 @@
       "apto": "APT 6",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
+        "ejec": "ENG. ELECTRIC",
+        "est": "Completado",
         "ini": "",
         "fin": "",
         "dias": 0
@@ -3784,7 +3784,7 @@
       "baseCont": "PACHECO",
       "losa": {
         "ejec": "PACHECO",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "",
         "fin": "",
         "dias": 0
@@ -3898,7 +3898,7 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "PACHECO",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-06",
         "fin": "2026-12-08",
         "dias": 2
