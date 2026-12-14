@@ -2910,10 +2910,10 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
-        "ini": "2026-12-09",
-        "fin": "2026-12-09",
-        "dias": 0
+        "est": "Completado",
+        "ini": "2026-12-10",
+        "fin": "2026-12-12",
+        "dias": 2
       },
       "ac": {
         "ejec": "-",
@@ -2985,11 +2985,11 @@
       "apto": "APT 5",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-12",
+        "fin": "2026-12-14",
+        "dias": 2
       },
       "ac": {
         "ejec": "-",
@@ -3024,10 +3024,10 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
-        "ini": "2026-12-09",
-        "fin": "2026-12-09",
-        "dias": 0
+        "est": "Completado",
+        "ini": "2026-12-10",
+        "fin": "2026-12-12",
+        "dias": 2
       },
       "ac": {
         "ejec": "-",
