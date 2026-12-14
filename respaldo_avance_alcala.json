@@ -2947,10 +2947,10 @@
       "apto": "APT 4",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-14",
+        "fin": "2026-12-15",
         "dias": 0
       },
       "ac": {
@@ -2986,7 +2986,7 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-12",
         "fin": "2026-12-14",
         "dias": 2
@@ -3670,10 +3670,10 @@
       "baseCont": "PACHECO",
       "losa": {
         "ejec": "PACHECO",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-09",
-        "fin": "",
-        "dias": 0
+        "fin": "2026-12-14",
+        "dias": 4
       },
       "ac": {
         "ejec": "-",
@@ -3707,11 +3707,11 @@
       "apto": "APT 2",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "2026-12-11",
+        "fin": "2026-12-16",
+        "dias": 4
       },
       "ac": {
         "ejec": "-",
@@ -3745,11 +3745,11 @@
       "apto": "APT 7",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "2026-12-14",
+        "fin": "2026-12-18",
+        "dias": 4
       },
       "ac": {
         "ejec": "-",
