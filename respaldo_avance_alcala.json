@@ -2872,7 +2872,7 @@
       "baseCont": "SEMATS",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-07",
         "fin": "2026-12-09",
         "dias": 2
