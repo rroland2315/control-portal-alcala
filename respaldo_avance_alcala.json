@@ -2948,10 +2948,10 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-14",
         "fin": "2026-12-15",
-        "dias": 0
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -3213,11 +3213,11 @@
       "apto": "APT 3",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "2026-12-12",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-15",
         "fin": "",
-        "dias": 2
+        "dias": 4
       },
       "ac": {
         "ejec": "-",
@@ -3251,11 +3251,11 @@
       "apto": "APT 4",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-14",
         "fin": "",
-        "dias": 0
+        "dias": 4
       },
       "ac": {
         "ejec": "-",
@@ -3365,11 +3365,11 @@
       "apto": "APT 1",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-12-15",
+        "fin": "2026-12-15",
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -3708,9 +3708,9 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "PACHECO",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-11",
-        "fin": "2026-12-16",
+        "fin": "2026-12-15",
         "dias": 4
       },
       "ac": {
@@ -3748,7 +3748,7 @@
         "ejec": "PACHECO",
         "est": "En Ejecución",
         "ini": "2026-12-14",
-        "fin": "2026-12-18",
+        "fin": "2026-12-16",
         "dias": 4
       },
       "ac": {
@@ -3821,9 +3821,9 @@
       "apto": "APT 3",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "2026-12-15",
         "fin": "",
         "dias": 0
       },
