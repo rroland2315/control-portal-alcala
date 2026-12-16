@@ -3403,9 +3403,9 @@
       "apto": "APT 2",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-16",
         "fin": "",
         "dias": 0
       },
@@ -3441,9 +3441,9 @@
       "apto": "APT 7",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-16",
         "fin": "",
         "dias": 0
       },
@@ -3479,9 +3479,9 @@
       "apto": "APT 8",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-16",
         "fin": "",
         "dias": 0
       },
