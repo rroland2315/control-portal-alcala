@@ -3452,10 +3452,10 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-16",
-        "fin": "",
-        "dias": 0
+        "fin": "2026-12-17",
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -3490,10 +3490,10 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-16",
-        "fin": "",
-        "dias": 0
+        "fin": "2026-12-16",
+        "dias": 1
       },
       "ac": {
         "ejec": "-",
@@ -3527,10 +3527,10 @@
       "apto": "APT 3",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-17",
+        "fin": "2026-12-18",
         "dias": 0
       },
       "ac": {
@@ -7532,17 +7532,17 @@
         "num": 4,
         "x": 120,
         "y": 176,
-        "w": 179,
-        "h": 133,
+        "w": 199,
+        "h": 132,
         "eje": "2–3.5",
         "tipo": "Tipo A1"
       },
       {
         "id": "APT_3",
         "num": 3,
-        "x": 299,
+        "x": 322,
         "y": 176,
-        "w": 179,
+        "w": 152,
         "h": 133,
         "eje": "3.5–5",
         "tipo": "Tipo B1"
@@ -7572,17 +7572,17 @@
         "num": 5,
         "x": 120,
         "y": 330,
-        "w": 179,
-        "h": 133,
+        "w": 200,
+        "h": 129,
         "eje": "2–3.5",
         "tipo": "Tipo A1"
       },
       {
         "id": "APT_6",
         "num": 6,
-        "x": 299,
+        "x": 326,
         "y": 330,
-        "w": 179,
+        "w": 152,
         "h": 133,
         "eje": "3.5–5",
         "tipo": "Tipo B1"
@@ -7592,7 +7592,7 @@
         "num": 7,
         "x": 557,
         "y": 330,
-        "w": 178,
+        "w": 157,
         "h": 133,
         "eje": "6–7.5",
         "tipo": "Tipo B1"
@@ -7600,9 +7600,9 @@
       {
         "id": "APT_8",
         "num": 8,
-        "x": 735,
+        "x": 716,
         "y": 330,
-        "w": 179,
+        "w": 201,
         "h": 133,
         "eje": "7.5–9",
         "tipo": "Tipo A1"
