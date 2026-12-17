@@ -1,4 +1,14 @@
 {
+  "texts": {
+    "bannerTitle": "AVANCE FÍSICO DE CANALIZADO",
+    "bannerBadge": "100% = Canalizado Completo",
+    "stage1": "1. Canalizado en Losa (luces, tomas, señales débiles y datos)",
+    "stage2": "2. Canalizado de A/C",
+    "stage3": "3. Divisiones Externas de Apartamentos",
+    "stage4": "4. Divisiones Internas de Apartamentos",
+    "kpiGlobal": "Avance Ponderado Global",
+    "kpiDivs": "3 y 4. Divisiones + Cajeado"
+  },
   "weights": {
     "losa": 0.7,
     "ac": 0.1,
@@ -6397,5 +6407,1226 @@
       "estimacion": "",
       "alerta": ""
     }
-  ]
+  ],
+  "pasillos": [
+    {
+      "nivel": 1,
+      "label": "Nivel 01",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 2,
+      "label": "Nivel 02",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 3,
+      "label": "Nivel 03",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 4,
+      "label": "Nivel 04",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 5,
+      "label": "Nivel 05",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 6,
+      "label": "Nivel 06",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 7,
+      "label": "Nivel 07",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 8,
+      "label": "Nivel 08",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 9,
+      "label": "Nivel 09",
+      "ducto": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "LUX INGENIEROS",
+        "est": "Completado",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 10,
+      "label": "Nivel 10",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 11,
+      "label": "Nivel 11",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 12,
+      "label": "Nivel 12",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 13,
+      "label": "Nivel 13",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 14,
+      "label": "Nivel 14",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 15,
+      "label": "Nivel 15",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 16,
+      "label": "Nivel 16",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 17,
+      "label": "Nivel 17",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 18,
+      "label": "Nivel 18",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 19,
+      "label": "Nivel 19",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 20,
+      "label": "Nivel 20",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    },
+    {
+      "nivel": 21,
+      "label": "Nivel 21",
+      "ducto": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "telefonia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "iluminacion": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "tomacorrientes": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      },
+      "emergencia": {
+        "ejec": "-",
+        "est": "Pendiente",
+        "ini": "",
+        "fin": ""
+      }
+    }
+  ],
+  "extraZones": {
+    "1": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "2": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "3": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "4": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "5": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "6": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "7": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      }
+    },
+    "8": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Completado"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Pendiente"
+      }
+    },
+    "9": {
+      "norte": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Completado",
+        "tomas": "Completado",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Completado",
+        "emergencia": "Completado",
+        "tomas": "Completado",
+        "aires": "Pendiente"
+      }
+    },
+    "10": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "11": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "12": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "13": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "14": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "15": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "16": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "17": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "18": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "19": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "20": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    },
+    "21": {
+      "norte": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "elevadores": {
+        "luminarias": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      },
+      "sur": {
+        "luces": "Pendiente",
+        "emergencia": "Pendiente",
+        "tomas": "Pendiente",
+        "aires": "Pendiente"
+      }
+    }
+  },
+  "mapZonesConfig": {
+    "apts": [
+      {
+        "id": "APT_4",
+        "num": 4,
+        "x": 120,
+        "y": 176,
+        "w": 179,
+        "h": 133,
+        "eje": "2–3.5",
+        "tipo": "Tipo A1"
+      },
+      {
+        "id": "APT_3",
+        "num": 3,
+        "x": 299,
+        "y": 176,
+        "w": 179,
+        "h": 133,
+        "eje": "3.5–5",
+        "tipo": "Tipo B1"
+      },
+      {
+        "id": "APT_2",
+        "num": 2,
+        "x": 557,
+        "y": 176,
+        "w": 157,
+        "h": 133,
+        "eje": "6–7.5",
+        "tipo": "Tipo B1"
+      },
+      {
+        "id": "APT_1",
+        "num": 1,
+        "x": 716,
+        "y": 176,
+        "w": 201,
+        "h": 133,
+        "eje": "7.5–9",
+        "tipo": "Tipo A1"
+      },
+      {
+        "id": "APT_5",
+        "num": 5,
+        "x": 120,
+        "y": 330,
+        "w": 179,
+        "h": 133,
+        "eje": "2–3.5",
+        "tipo": "Tipo A1"
+      },
+      {
+        "id": "APT_6",
+        "num": 6,
+        "x": 299,
+        "y": 330,
+        "w": 179,
+        "h": 133,
+        "eje": "3.5–5",
+        "tipo": "Tipo B1"
+      },
+      {
+        "id": "APT_7",
+        "num": 7,
+        "x": 557,
+        "y": 330,
+        "w": 178,
+        "h": 133,
+        "eje": "6–7.5",
+        "tipo": "Tipo B1"
+      },
+      {
+        "id": "APT_8",
+        "num": 8,
+        "x": 735,
+        "y": 330,
+        "w": 179,
+        "h": 133,
+        "eje": "7.5–9",
+        "tipo": "Tipo A1"
+      }
+    ],
+    "special": {
+      "pasillo": {
+        "x": 120,
+        "y": 309,
+        "w": 794,
+        "h": 21
+      },
+      "norte": {
+        "x": 478,
+        "y": 147,
+        "w": 78,
+        "h": 164
+      },
+      "sur": {
+        "x": 478,
+        "y": 330,
+        "w": 80,
+        "h": 151
+      }
+    }
+  }
 }
