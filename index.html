@@ -1457,6 +1457,7 @@
                 <th class="num">% Norte</th>
                 <th>Sector Sur · Trabajo y Estado</th>
                 <th class="num">% Sur</th>
+                <th class="ctr admin-only">Acción</th>
               </tr>
             </thead>
             <tbody id="pasillosSectoresBody"></tbody>
@@ -1640,6 +1641,24 @@
     </div>
   </div>
 
+  <!-- MODAL EDITAR SECTORES NORTE Y SUR POR NIVEL -->
+  <div class="modal-backdrop" id="sectoresModal" onclick="if(event.target===this) closeSectoresModal()">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <div id="sectoresModalTitle" style="font-size:15px; font-weight:700;">Editar Sectores Norte y Sur</div>
+          <div id="sectoresModalSubtitle" style="font-size:12px; color:#94A3B8;">Asigna ejecutor, estado y fecha de inicio por rubro</div>
+        </div>
+        <button class="btn" onclick="closeSectoresModal()">✕</button>
+      </div>
+      <div class="modal-body" id="sectoresModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-light" onclick="closeSectoresModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveSectoresModal()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL EDITAR PASILLO POR NIVEL -->
   <div class="modal-backdrop" id="pasilloModal" onclick="if(event.target===this) closePasilloModal()">
     <div class="modal" style="max-width:620px;">
@@ -1738,12 +1757,30 @@
       return state.extraZones;
     }
 
+    function normalizeRubroObj(val) {
+      if (val && typeof val === 'object') {
+        return {
+          ejec: val.ejec || '-',
+          est: val.est || 'Pendiente',
+          ini: val.ini || '',
+          fin: val.fin || ''
+        };
+      }
+      const isDoneStr = val === 'Completado';
+      return {
+        ejec: isDoneStr ? 'LUX INGENIEROS' : '-',
+        est: isDoneStr ? 'Completado' : 'Pendiente',
+        ini: '',
+        fin: ''
+      };
+    }
+
     function getExtraZonePct(lvNum, zoneKey) {
       const ez = getExtraZones();
       const zDef = EXTRA_ZONES_DEF[zoneKey];
       const zRow = (ez[lvNum] && ez[lvNum][zoneKey]) ? ez[lvNum][zoneKey] : {};
       const total = zDef.rubros.length;
-      const done = zDef.rubros.filter(r => zRow[r.key] === 'Completado').length;
+      const done = zDef.rubros.filter(r => normalizeRubroObj(zRow[r.key]).est === 'Completado').length;
       return { done, total, pct: Math.round((done / total) * 100) };
     }
 
@@ -1752,8 +1789,13 @@
       const ez = getExtraZones();
       if (!ez[lvNum]) ez[lvNum] = buildDefaultExtraZones()[lvNum];
       if (!ez[lvNum][zoneKey]) ez[lvNum][zoneKey] = {};
-      const curr = ez[lvNum][zoneKey][rubroKey] === 'Completado' ? 'Pendiente' : 'Completado';
-      ez[lvNum][zoneKey][rubroKey] = curr;
+      const obj = normalizeRubroObj(ez[lvNum][zoneKey][rubroKey]);
+      const isDoneNow = obj.est === 'Completado';
+      obj.est = isDoneNow ? 'Pendiente' : 'Completado';
+      if (!isDoneNow && (!obj.ejec || obj.ejec === '-')) {
+        obj.ejec = 'LUX INGENIEROS';
+      }
+      ez[lvNum][zoneKey][rubroKey] = obj;
       if (typeof saveState === 'function') saveState();
       renderBuildingMap();
     }
@@ -2831,7 +2873,7 @@ document.addEventListener('keydown', function(e) {
           <tr>
             <td style="font-weight:800; white-space:nowrap;">${row.label}</td>
             <td>${chipsHtml}</td>
-            <td class="num" style="font-weight:800; color:#0F766E;">${pctLv}% <span style="font-size:10px; color:var(--muted);">(${doneInLv}/${PASILLO_STAGES.length})</span></td>
+            <td class="num" style="font-weight:800; color:#0F766E;">${pctLv}%</td>
             <td class="ctr admin-only"><button class="btn btn-light" style="padding:4px 8px; font-size:11px;" onclick="openPasilloModal(${row.nivel})">Editar</button></td>
           </tr>
         `;
@@ -2841,7 +2883,7 @@ document.addEventListener('keydown', function(e) {
         <tr class="total-row">
           <td>TOTAL PASILLO CENTRAL (N01–N21)</td>
           <td>Ducto: ${counts.ducto}/21 · Telefonía: ${counts.telefonia}/21 · Ilum.+LED: ${counts.iluminacion}/21 · Tomas: ${counts.tomacorrientes}/21 · Emerg.: ${counts.emergencia}/21</td>
-          <td class="num">${pctGlobalPasillo.toFixed(1)}% <span style="font-size:10px;">(${doneSlots}/${totalSlots})</span></td>
+          <td class="num">${pctGlobalPasillo.toFixed(1)}%</td>
           <td class="ctr admin-only">-</td>
         </tr>
       `;
@@ -2854,12 +2896,16 @@ document.addEventListener('keydown', function(e) {
           const zDef = EXTRA_ZONES_DEF[zKey];
           const zRow = (ezData[lvNum] && ezData[lvNum][zKey]) ? ezData[lvNum][zKey] : {};
           return zDef.rubros.map(r => {
-            const done = zRow[r.key] === 'Completado';
-            const bg = done ? '#DCFCE7' : '#F1F5F9';
-            const col = done ? '#166534' : '#64748B';
-            const bdr = done ? '#86EFAC' : '#CBD5E1';
+            const obj = normalizeRubroObj(zRow[r.key]);
+            const isD = obj.est === 'Completado';
+            const isP = obj.est === 'En Ejecución';
+            const bg = isD ? '#DCFCE7' : (isP ? '#FEF3C7' : '#F1F5F9');
+            const col = isD ? '#166534' : (isP ? '#92400E' : '#64748B');
+            const bdr = isD ? '#86EFAC' : (isP ? '#FCD34D' : '#CBD5E1');
+            const empTag = (isD || isP) && obj.ejec && obj.ejec !== '-' ? ` · ${shortEmp(obj.ejec)}` : '';
+            const iniTag = obj.ini ? ` | Inicio: ${obj.ini}` : '';
             const clickAttr = admin ? `onclick="toggleExtraZoneRubro(${lvNum}, '${zKey}', '${r.key}'); renderPasillos();"` : '';
-            return `<span ${clickAttr} style="display:inline-block; padding:2px 6px; margin:2px 3px 2px 0; border-radius:6px; border:1px solid ${bdr}; background:${bg}; color:${col}; font-size:10.5px; font-weight:700; ${admin ? 'cursor:pointer;' : ''}">${done ? '✓ ' : ''}${r.short}</span>`;
+            return `<span ${clickAttr} title="${r.label}${empTag}${iniTag}" style="display:inline-block; padding:2px 6px; margin:2px 3px 2px 0; border-radius:6px; border:1px solid ${bdr}; background:${bg}; color:${col}; font-size:10.5px; font-weight:700; ${admin ? 'cursor:pointer;' : ''}">${isD ? '✓ ' : (isP ? '◐ ' : '')}${r.short}${empTag}</span>`;
           }).join('');
         };
         secBody.innerHTML = Array.from({ length: 21 }, (_, idx) => {
@@ -2870,9 +2916,10 @@ document.addEventListener('keydown', function(e) {
             <tr>
               <td style="font-weight:800; white-space:nowrap;">Nivel ${lvNum.toString().padStart(2, '0')}</td>
               <td>${renderRubroChips(lvNum, 'norte')}</td>
-              <td class="num" style="font-weight:800; color:#3730A3;">${nInfo.pct}% <span style="font-size:10px; color:var(--muted);">(${nInfo.done}/${nInfo.total})</span></td>
+              <td class="num" style="font-weight:800; color:#3730A3;">${nInfo.pct}%</td>
               <td>${renderRubroChips(lvNum, 'sur')}</td>
-              <td class="num" style="font-weight:800; color:#5B21B6;">${sInfo.pct}% <span style="font-size:10px; color:var(--muted);">(${sInfo.done}/${sInfo.total})</span></td>
+              <td class="num" style="font-weight:800; color:#5B21B6;">${sInfo.pct}%</td>
+              <td class="ctr admin-only"><button class="btn btn-light" style="padding:4px 8px; font-size:11px;" onclick="openSectoresModal(${lvNum})">Editar</button></td>
             </tr>
           `;
         }).join('');
@@ -2925,7 +2972,7 @@ document.addEventListener('keydown', function(e) {
         const total = totalLevels * zDef.rubros.length;
         for (let lv = 1; lv <= totalLevels; lv++) {
           const zRow = (ezAll[lv] && ezAll[lv][zoneKey]) ? ezAll[lv][zoneKey] : {};
-          zDef.rubros.forEach(r => { if (zRow[r.key] === 'Completado') done++; });
+          zDef.rubros.forEach(r => { if (normalizeRubroObj(zRow[r.key]).est === 'Completado') done++; });
         }
         return { done, total, pct: (done / total) * 100 };
       };
@@ -3050,6 +3097,93 @@ document.addEventListener('keydown', function(e) {
     function closePasilloModal() {
       document.getElementById('pasilloModal').classList.remove('open');
       editingPasilloNivel = null;
+    }
+
+    let editingSectoresNivel = null;
+
+    function openSectoresModal(lvNum) {
+      if (!isAdmin()) return;
+      editingSectoresNivel = lvNum;
+      const ez = getExtraZones();
+      if (!ez[lvNum]) ez[lvNum] = buildDefaultExtraZones()[lvNum];
+      const lbl = `Nivel ${lvNum.toString().padStart(2, '0')}`;
+      document.getElementById('sectoresModalTitle').textContent = `Sectores Norte y Sur · ${lbl}`;
+      document.getElementById('sectoresModalSubtitle').textContent = 'Actualiza ejecutor, estado, fecha de inicio y fecha fin por rubro';
+
+      const buildZoneHtml = (zKey) => {
+        const zDef = EXTRA_ZONES_DEF[zKey];
+        const zRow = ez[lvNum][zKey] || {};
+        const cards = zDef.rubros.map(r => {
+          const obj = normalizeRubroObj(zRow[r.key]);
+          const empOptions = COMPANIES.map(c => `<option value="${c}" ${c === obj.ejec ? 'selected' : ''}>${c === '-' ? 'Pendiente (-)' : c}</option>`).join('');
+          return `
+            <div class="stage-edit-card">
+              <div style="font-weight:700; font-size:13px; color:var(--ink);">${r.label}</div>
+              <div class="stage-edit-grid">
+                <div>
+                  <label class="field-lbl">Ejecutor</label>
+                  <select id="sed_${zKey}_${r.key}_ejec" style="width:100%;">${empOptions}</select>
+                </div>
+                <div>
+                  <label class="field-lbl">Estado</label>
+                  <select id="sed_${zKey}_${r.key}_est" style="width:100%;">
+                    <option value="Pendiente" ${obj.est === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                    <option value="En Ejecución" ${obj.est === 'En Ejecución' ? 'selected' : ''}>En Ejecución</option>
+                    <option value="Completado" ${obj.est === 'Completado' ? 'selected' : ''}>Completado</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl">Fecha Inicio</label>
+                  <input type="date" id="sed_${zKey}_${r.key}_ini" value="${obj.ini || ''}" style="width:100%;" />
+                </div>
+                <div>
+                  <label class="field-lbl">Fecha Fin</label>
+                  <input type="date" id="sed_${zKey}_${r.key}_fin" value="${obj.fin || ''}" style="width:100%;" />
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="font-size:12.5px; font-weight:800; color:${zDef.color}; text-transform:uppercase; margin-bottom:8px;">${zDef.title}</div>
+            ${cards}
+          </div>
+        `;
+      };
+
+      document.getElementById('sectoresModalBody').innerHTML = buildZoneHtml('norte') + buildZoneHtml('sur');
+      document.getElementById('sectoresModal').classList.add('open');
+    }
+
+    function closeSectoresModal() {
+      document.getElementById('sectoresModal').classList.remove('open');
+      editingSectoresNivel = null;
+    }
+
+    function saveSectoresModal() {
+      if (!isAdmin() || !editingSectoresNivel) return;
+      const lvNum = editingSectoresNivel;
+      const ez = getExtraZones();
+      if (!ez[lvNum]) ez[lvNum] = buildDefaultExtraZones()[lvNum];
+      ['norte', 'sur'].forEach(zKey => {
+        if (!ez[lvNum][zKey]) ez[lvNum][zKey] = {};
+        EXTRA_ZONES_DEF[zKey].rubros.forEach(r => {
+          const ejec = document.getElementById(`sed_${zKey}_${r.key}_ejec`).value;
+          const estSel = document.getElementById(`sed_${zKey}_${r.key}_est`).value;
+          ez[lvNum][zKey][r.key] = {
+            ejec: ejec,
+            est: (!ejec || ejec === '-') ? 'Pendiente' : (estSel === 'Pendiente' ? 'Completado' : estSel),
+            ini: document.getElementById(`sed_${zKey}_${r.key}_ini`).value,
+            fin: document.getElementById(`sed_${zKey}_${r.key}_fin`).value
+          };
+        });
+      });
+      saveState();
+      closeSectoresModal();
+      renderPasillos();
+      renderBuildingMap();
+      showToast(`Guardados Sectores Norte y Sur · Nivel ${lvNum.toString().padStart(2, '0')}`);
     }
 
     function savePasilloModal() {
