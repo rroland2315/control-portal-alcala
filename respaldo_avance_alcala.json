@@ -6719,15 +6719,15 @@
       "nivel": 10,
       "label": "Nivel 10",
       "ducto": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "LUX INGENIEROS",
+        "est": "En Ejecución",
+        "ini": "2026-12-16",
         "fin": ""
       },
       "telefonia": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "LUX INGENIEROS",
+        "est": "En Ejecución",
+        "ini": "2026-12-16",
         "fin": ""
       },
       "iluminacion": {
