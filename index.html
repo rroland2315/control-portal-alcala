@@ -87,7 +87,7 @@
     <section id="view-resumen" class="view active"><div class="section-intro"><div><small>SUPERVISIÓN DE OBRA</small><h1>Resumen ejecutivo</h1><p>Seguimiento físico de canalización eléctrica</p></div><strong>21 niveles · 168 apartamentos</strong></div>
       <div class="kpi-grid" id="kpiGrid"></div>
       <section class="panel" id="workPanel">
-        <header><div><h2>Trabajos en ejecución</h2><div id="workCount" aria-live="polite"></div></div>
+        <header><div><h2>Trabajos en ejecución en apartamentos</h2><div id="workCount" aria-live="polite"></div></div>
         <select id="workStage" aria-label="Filtrar trabajos por etapa" onchange="renderWork()">
           <option value="">Todas las etapas</option><option value="losa">Losa</option><option value="ac">Aire acondicionado</option>
           <option value="divApt">Divisiones externas</option><option value="divInt">Divisiones internas</option>
@@ -96,7 +96,7 @@
         <div id="workRows" tabindex="0" aria-label="Actividades por nivel"></div>
       </section>
       <section class="panel" id="hallPanel">
-        <header><div><h2>Pasillos en ejecución</h2><strong id="hallCount" aria-live="polite"></strong></div>
+        <header><div><h2>Trabajos en pasillos</h2><strong id="hallCount" aria-live="polite"></strong></div>
         <div class="hallTools"><select aria-label="Filtrar pasillos" id="hallFilter" onchange="hallSummary()"><option value="">Todos los sectores</option><option value="norte">Norte</option><option value="sur">Sur</option><option value="central">Central</option></select>
         <button class="btn btn-light" onclick="switchTab('pasillos');document.getElementById('view-pasillos').scrollIntoView()">Ver pasillos →</button></div></header>
         <p>Selecciona el sector para verlo en el plano. Las barras muestran el avance de cada rubro. Los totales cuentan solo rubros terminados.</p>
