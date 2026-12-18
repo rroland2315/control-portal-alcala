@@ -3227,7 +3227,12 @@
         "est": "En Ejecución",
         "ini": "2026-12-15",
         "fin": "",
-        "dias": 4
+        "dias": 4,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        }
       },
       "ac": {
         "ejec": "-",
@@ -3417,7 +3422,12 @@
         "est": "En Ejecución",
         "ini": "2026-12-16",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        }
       },
       "ac": {
         "ejec": "-",
@@ -3531,7 +3541,12 @@
         "est": "En Ejecución",
         "ini": "2026-12-17",
         "fin": "2026-12-18",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        }
       },
       "ac": {
         "ejec": "-",
@@ -6722,31 +6737,36 @@
         "ejec": "LUX INGENIEROS",
         "est": "En Ejecución",
         "ini": "2026-12-16",
-        "fin": ""
+        "fin": "",
+        "pct": 40
       },
       "telefonia": {
         "ejec": "LUX INGENIEROS",
         "est": "En Ejecución",
         "ini": "2026-12-16",
-        "fin": ""
+        "fin": "",
+        "pct": 20
       },
       "iluminacion": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
-        "fin": ""
+        "fin": "",
+        "pct": 0
       },
       "tomacorrientes": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
-        "fin": ""
+        "fin": "",
+        "pct": 0
       },
       "emergencia": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
-        "fin": ""
+        "fin": "",
+        "pct": 0
       }
     },
     {
