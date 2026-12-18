@@ -13,6 +13,21 @@
   <link rel="apple-touch-icon" href="icon.svg" />
   <title>V3.4 · Portal Alcalá · LUX Ingenieros · Control de canalizado</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .campo{display:grid;grid-template-columns:auto 1fr;overflow:hidden;margin-bottom:16px;border:1px solid #d8e3ec;border-radius:13px;background:white;box-shadow:0 2px 5px #10253e08}
+    .campo h2{display:flex;align-items:center;gap:11px;background:#123554;color:white;padding:14px 22px;font-size:15px;letter-spacing:-.2px}
+    .campo svg{color:#80d4ff;flex:none}
+    .campo ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:15px 0;list-style:none}
+    .campo li{display:flex;align-items:center;gap:12px;padding:0 clamp(14px,2vw,34px)}
+    .campo li+li{border-left:1px solid #dce5ee}
+    .campo i{font:700 13px/1 system-ui;display:grid;place-items:center;flex:none;width:38px;height:38px;background:#e8f1ff;color:#194e9d;border-radius:50%}
+    .campo li:nth-child(2) i{background:#e9eff6;color:#244663}
+    .campo li:last-child i{background:#def5ef;color:#09685d}
+    .campo b{display:block;font-size:15px;line-height:1.3;letter-spacing:-.2px;color:#102942;margin-bottom:3px}
+    .campo span{font-size:12.5px;line-height:1.35;color:#4a6075}
+    @media(max-width:1120px){.campo{grid-template-columns:1fr}.campo h2{padding:9px 16px;font-size:14px}.campo svg{width:21px;height:21px}.campo li{padding:0 14px;gap:9px}}
+    @media(max-width:780px){.campo ul{grid-template-columns:1fr;padding:0 15px}.campo li{padding:10px 0}.campo li+li{border:0;border-top:1px solid #e5edf4}.campo i{width:34px;height:34px;font-size:12px}.campo b{font-size:14px;margin-bottom:1px}}
+  </style>
 </head>
 <body class="viewer-mode">
 
@@ -55,6 +70,14 @@
   </nav>
 
   <main class="container">
+    <section class="campo" aria-labelledby="campo-title">
+      <h2 id="campo-title"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-1a10 10 0 0 1 7-9.55M17 7.45A10 10 0 0 1 24 17v1M11.7 13 11 6h6l-.7 7"/><rect x="2" y="18" width="24" height="4" rx="1.6"/></svg>Personal en campo</h2>
+      <ul role="list">
+        <li><i aria-hidden="true">RA</i><span><b>Rolando Alvarado</b>Ingeniero supervisor residente</span></li>
+        <li><i aria-hidden="true">MM</i><span><b>Mauricio Márquez</b>Gerente del proyecto eléctrico</span></li>
+        <li><i aria-hidden="true">JA</i><span><b>José Avelar</b>Técnico supervisor</span></li>
+      </ul>
+    </section>
     <div style="background:linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border:1px solid #BFDBFE; border-left:5px solid #1D4ED8; border-radius:12px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
       <div>
         <div id="bannerMainTitle" style="font-size:19px; font-weight:800; color:#0F172A; letter-spacing:-0.015em; line-height:1.2;">AVANCE FÍSICO DE CANALIZADO</div>
