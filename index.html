@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>V3.4 · Portal Alcalá · LUX Ingenieros · Control de canalizado</title>
+  <title>Portal Alcalá · LUX Ingenieros · Control de canalizado</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
     .campo{display:grid;grid-template-columns:auto 1fr;overflow:hidden;margin-bottom:16px;border:1px solid #d8e3ec;border-radius:13px;background:white;box-shadow:0 2px 5px #10253e08}
@@ -41,50 +41,39 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="sync-badge viewer" id="roleStatusBadge">🔒 Vista Compartida (LUX)</span>
+        <span class="sync-badge viewer" id="roleStatusBadge">Vista LUX</span>
         <span class="sync-badge" id="syncStatusBadge">● Cargando...</span>
-        <button class="btn btn-token" id="btnTokenModal" onclick="openTokenModal()">🔑 Modo Admin</button>
-        <button class="btn btn-github admin-only" id="btnPublishGitHub" onclick="publishToGitHub()">☁ Publicar a GitHub</button>
-        <button class="btn btn-github-cfg admin-only" onclick="openGitHubConfigModal()">⚙ GitHub</button>
-        <button class="btn btn-install" id="btnInstallApp" style="display:none;" onclick="installPWA()">⬇ Instalar App</button>
-        <button class="btn" onclick="exportCSV()">⬇ CSV</button>
-        <button class="btn admin-only" onclick="exportJSON()">💾 Respaldo JSON</button>
+        <button class="btn btn-token" id="btnTokenModal" onclick="openTokenModal()">Administrar</button>
+        <details id="tools4"><summary>Opciones ▾</summary><div class="toolsBox"><button class="btn btn-github admin-only" id="btnPublishGitHub" onclick="publishToGitHub()">Publicar a GitHub</button>
+        <button class="btn btn-github-cfg admin-only" onclick="openGitHubConfigModal()">GitHub</button>
+        <button class="btn btn-install" id="btnInstallApp" style="display:none;" onclick="installPWA()">Instalar App</button>
+        <button class="btn" onclick="exportCSV()">CSV</button>
+        <button class="btn admin-only" onclick="exportJSON()">JSON de obra</button><button class="btn admin-only" onclick="privateBackup5()">Respaldo privado</button>
         <label class="btn admin-only" style="margin:0;">
-          📂 Cargar JSON
+          Cargar JSON
           <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
         </label>
-        <button class="btn btn-primary" onclick="reloadFromRemoteJSON()">↻ Sincronizar Nube</button>
+        <button class="btn btn-primary" onclick="reloadFromRemoteJSON()">↻ Sincronizar Nube</button></div></details>
       </div>
     </div>
   </header>
 
-  <nav class="nav-wrap" aria-label="Navegación principal del tablero">
-    <div class="nav-inner" role="tablist" aria-label="Vistas del proyecto">
-      <button class="nav-tab active" role="tab" id="tab-resumen" aria-controls="view-resumen" aria-selected="true" data-tab="resumen">Resumen</button>
-      <button class="nav-tab" role="tab" id="tab-niveles" aria-controls="view-niveles" aria-selected="false" tabindex="-1" data-tab="niveles">Niveles (N01–N21)</button>
-      <button class="nav-tab" role="tab" id="tab-mapa" aria-controls="view-mapa" aria-selected="false" tabindex="-1" data-tab="mapa">Mapa</button>
-      <button class="nav-tab" role="tab" id="tab-matriz" aria-controls="view-matriz" aria-selected="false" tabindex="-1" data-tab="matriz">Matriz Torre</button>
-      <button class="nav-tab" role="tab" id="tab-detalle" aria-controls="view-detalle" aria-selected="false" tabindex="-1" data-tab="detalle">Aptos (168)</button>
-      <button class="nav-tab" role="tab" id="tab-pasillos" aria-controls="view-pasillos" aria-selected="false" tabindex="-1" data-tab="pasillos">Pasillos</button>
-    </div>
-  </nav>
-
-  <main class="container">
-    <section class="campo" aria-labelledby="campo-title">
-      <h2 id="campo-title"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-1a10 10 0 0 1 7-9.55M17 7.45A10 10 0 0 1 24 17v1M11.7 13 11 6h6l-.7 7"/><rect x="2" y="18" width="24" height="4" rx="1.6"/></svg>Personal en campo</h2>
+  <nav class="nav-wrap"><div class="nav-inner" role="tablist"><button data-go="resumen" id="tab-resumen" data-tab="resumen" role="tab" class="nav-tab  active chosen"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Resumen</button><button data-go="niveles" id="tab-niveles" data-tab="niveles" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7 12 3 21 7 12 11Z M3 12 12 16 21 12 M3 17 12 21 21 17"/></svg>Niveles</button><button data-go="mapa" id="tab-mapa" data-tab="mapa" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5 9 3 15 5 21 3V19L15 21 9 19 3 21Z M9 3V19 M15 5V21"/></svg>Plano</button><button data-go="matriz" id="tab-matriz" data-tab="matriz" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3H21V21H3Z M3 9H21 M3 15H21 M9 3V21 M15 3V21"/></svg>Matriz</button><button data-go="detalle" id="tab-detalle" data-tab="detalle" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 21V3H19V21 M2 21H22 M9 7H10 M14 7H15 M9 11H10 M14 11H15 M10 21V16H14V21"/></svg>Apartamentos</button><button data-go="pasillos" id="tab-pasillos" data-tab="pasillos" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3H21V21L16 16V8H8V16L3 21 M8 16H16 M3 3 8 8 M21 3 16 8"/></svg>Pasillos</button><button data-go="seguimiento" id="tab-seguimiento" data-tab="seguimiento" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3V21H21 M6 16 11 10 15 13 21 5"/></svg>Seguimiento</button><button data-go="informes" id="tab-informes" data-tab="informes" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3H15L20 8V21H5Z M14 3V9H20 M9 12H15 M9 16H15"/></svg>Informes</button><button data-go="cambios" id="tab-cambios" data-tab="cambios" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7H19L15 3 M20 17H5L9 21"/></svg>Cambios</button><button data-go="impedimentos" id="tab-impedimentos" data-tab="impedimentos" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 22 21H2Z M12 9V14 M12 17V18"/></svg>Impedimentos</button><button data-go="bitacora" id="tab-bitacora" data-tab="bitacora" role="tab" class="nav-tab admin-only "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12A8 8 0 1 1 7 18 M1 9 4 12 7 9 M12 7V12L16 14"/></svg>Bitácora</button><button data-go="configuracion" id="tab-configuracion" data-tab="configuracion" role="tab" class="nav-tab admin-only "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6H20 M4 12H20 M4 18H20 M8 4V8 M15 10V14 M10 16V20"/></svg>Configuración</button><button data-go="ayuda" id="tab-ayuda" data-tab="ayuda" role="tab" class="nav-tab  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21A9 9 0 1 0 12 3 9 9 0 1 0 12 21 M9 10Q9 6 12 7T13 12L12 14 M12 17V17.1"/></svg>Ayuda</button><button onclick="el5('menu5').hidden=!el5('menu5').hidden"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6H21 M3 12H21 M3 18H21"/></svg>Más</button></div></nav><div id="menu5" hidden><div class="panel"><div class="head5"><h2>Secciones</h2><button class="btn btn-light" onclick="el5('menu5').hidden=true">Cerrar</button></div><div class="navlist5"><button data-go="resumen" onclick="switchTab('resumen')" class="  active chosen"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Resumen</button><button data-go="niveles" onclick="switchTab('niveles')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7 12 3 21 7 12 11Z M3 12 12 16 21 12 M3 17 12 21 21 17"/></svg>Niveles</button><button data-go="mapa" onclick="switchTab('mapa')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5 9 3 15 5 21 3V19L15 21 9 19 3 21Z M9 3V19 M15 5V21"/></svg>Plano</button><button data-go="matriz" onclick="switchTab('matriz')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3H21V21H3Z M3 9H21 M3 15H21 M9 3V21 M15 3V21"/></svg>Matriz</button><button data-go="detalle" onclick="switchTab('detalle')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 21V3H19V21 M2 21H22 M9 7H10 M14 7H15 M9 11H10 M14 11H15 M10 21V16H14V21"/></svg>Apartamentos</button><button data-go="pasillos" onclick="switchTab('pasillos')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3H21V21L16 16V8H8V16L3 21 M8 16H16 M3 3 8 8 M21 3 16 8"/></svg>Pasillos</button><button data-go="seguimiento" onclick="switchTab('seguimiento')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3V21H21 M6 16 11 10 15 13 21 5"/></svg>Seguimiento</button><button data-go="informes" onclick="switchTab('informes')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3H15L20 8V21H5Z M14 3V9H20 M9 12H15 M9 16H15"/></svg>Informes</button><button data-go="cambios" onclick="switchTab('cambios')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7H19L15 3 M20 17H5L9 21"/></svg>Cambios</button><button data-go="impedimentos" onclick="switchTab('impedimentos')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 22 21H2Z M12 9V14 M12 17V18"/></svg>Impedimentos</button><button data-go="bitacora" onclick="switchTab('bitacora')" class=" admin-only "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12A8 8 0 1 1 7 18 M1 9 4 12 7 9 M12 7V12L16 14"/></svg>Bitácora</button><button data-go="configuracion" onclick="switchTab('configuracion')" class=" admin-only "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6H20 M4 12H20 M4 18H20 M8 4V8 M15 10V14 M10 16V20"/></svg>Configuración</button><button data-go="ayuda" onclick="switchTab('ayuda')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21A9 9 0 1 0 12 3 9 9 0 1 0 12 21 M9 10Q9 6 12 7T13 12L12 14 M12 17V17.1"/></svg>Ayuda</button></div></div></div><nav class="bottom5"><button data-go="resumen" onclick="switchTab('resumen')" class="  active chosen"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Inicio</button><button data-go="mapa" onclick="switchTab('mapa')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5 9 3 15 5 21 3V19L15 21 9 19 3 21Z M9 3V19 M15 5V21"/></svg>Plano</button><button data-go="detalle" onclick="switchTab('detalle')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 21V3H19V21 M2 21H22 M9 7H10 M14 7H15 M9 11H10 M14 11H15 M10 21V16H14V21"/></svg>Aptos.</button><button data-go="pasillos" onclick="switchTab('pasillos')" class="  "><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3H21V21L16 16V8H8V16L3 21 M8 16H16 M3 3 8 8 M21 3 16 8"/></svg>Pasillos</button><button onclick="el5('menu5').hidden=!el5('menu5').hidden"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6H21 M3 12H21 M3 18H21"/></svg>Más</button></nav><main class="container">
+    <button class="toggle4" onclick="this.nextElementSibling.classList.toggle('shown')">Equipo de supervisión · 3 integrantes ▾</button><section class="campo" aria-labelledby="campo-title">
+      <h2 id="campo-title"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-1a10 10 0 0 1 7-9.55M17 7.45A10 10 0 0 1 24 17v1M11.7 13 11 6h6l-.7 7"/><rect x="2" y="18" width="24" height="4" rx="1.6"/></svg>Equipo de supervisión</h2>
       <ul role="list">
         <li><i aria-hidden="true">RA</i><span><b>Rolando Alvarado</b>Ingeniero supervisor residente</span></li>
         <li><i aria-hidden="true">MM</i><span><b>Mauricio Márquez</b>Gerente del proyecto eléctrico</span></li>
         <li><i aria-hidden="true">JA</i><span><b>José Avelar</b>Técnico supervisor</span></li>
       </ul>
     </section>
-    <div style="background:linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border:1px solid #BFDBFE; border-left:5px solid #1D4ED8; border-radius:12px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+    <div class="banner4" style="background:linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border:1px solid #BFDBFE; border-left:5px solid #1D4ED8; border-radius:12px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
       <div>
         <div id="bannerMainTitle" style="font-size:19px; font-weight:800; color:#0F172A; letter-spacing:-0.015em; line-height:1.2;">AVANCE FÍSICO DE CANALIZADO</div>
         <div id="bannerSubStages" style="font-size:12.5px; color:#475569; margin-top:3px;">1. Canalizado en Losa (luces, tomacorrientes y telefonía) · 2. Canalizado de A/C · 3. Divisiones Externas de Apartamentos · 4. Divisiones Internas de Apartamentos</div>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-light admin-only" style="padding:5px 10px; font-size:11.5px;" onclick="openTextsModal()">✏ Editar Textos</button>
+        <button class="btn btn-light admin-only" style="padding:5px 10px; font-size:11.5px;" onclick="openTextsModal()">Editar Textos</button>
       </div>
     </div>
 
@@ -107,9 +96,9 @@
     <div id="subcontractorBanner" class="sub-summary-banner" style="display:none;"></div>
 
     <!-- VISTA 1: RESUMEN EJECUTIVO -->
-    <section id="view-resumen" class="view active"><div class="section-intro"><div><small>SUPERVISIÓN DE OBRA</small><h1>Resumen ejecutivo</h1><p>Seguimiento físico de canalización eléctrica</p></div><strong>21 niveles · 168 apartamentos</strong></div>
-      <div class="kpi-grid" id="kpiGrid"></div>
-      <section class="panel" id="workPanel">
+    <section id="view-resumen" class="view active"><div id="overview5"></div><div class="section-intro" hidden><div><small>SUPERVISIÓN DE OBRA</small><h1>Resumen ejecutivo</h1><p>Seguimiento físico de canalización eléctrica</p></div><strong>21 niveles · 168 apartamentos</strong></div>
+      <div id="kpiGrid" hidden></div><div id="stageBars5"></div><div id="pulse4"></div>
+      <div id="attention5"></div><section class="panel" id="workPanel">
         <header><div><h2>Trabajos en ejecución en apartamentos</h2><div id="workCount" aria-live="polite"></div></div>
         <select id="workStage" aria-label="Filtrar trabajos por etapa" onchange="renderWork()">
           <option value="">Todas las etapas</option><option value="losa">Losa</option><option value="ac">Aire acondicionado</option>
@@ -144,7 +133,7 @@
           <div class="panel-header">
             <div>
               <div class="panel-title">Avance Ponderado de Canalizado por Nivel (Niveles 01 al 21)</div>
-              <div class="panel-desc">Aporte acumulado por etapa en cada nivel de 8 apartamentos</div>
+              <div class="panel-desc">Seleccioná una barra para abrir el nivel en el mapa.</div>
             </div>
             <div class="legend-bar">
               <span class="legend-item"><span class="swatch" style="background:#1D4ED8;"></span>Losa</span>
@@ -154,7 +143,7 @@
             </div>
           </div>
           <div class="chart-scroll">
-            <div class="chart-canvas" id="levelChart"></div>
+            <div class="chart-canvas" aria-label="Seleccioná una barra para abrir su nivel en el plano" id="levelChart"></div>
           </div>
         </div>
       </div>
@@ -209,12 +198,12 @@
     </section>
 
     <!-- VISTA 2: AVANCE POR NIVEL -->
-    <section id="view-niveles" class="view">
+    <section id="view-niveles" class="view"><div class="filters5"><h1>Avance por nivel</h1><select id="lf5" onchange="renderLevelsTable(computeMetrics())"><option>Todos</option><option>En Ejecución</option><option>Completado</option><option>Pendiente</option></select></div><div id="level5"></div>
       <div class="panel">
         <div class="panel-header">
           <div>
             <div class="panel-title">Detalle de Avance por Nivel (21 Niveles · 8 Aptos / Nivel)</div>
-            <div class="panel-desc">Haz clic en cualquier nivel para inspeccionar sus apartamentos en la matriz</div>
+            <div class="panel-desc">Seleccioná un nivel para consultar sus ocho apartamentos.</div>
           </div>
           <div class="legend-bar" id="levelsLegend"></div>
         </div>
@@ -250,13 +239,13 @@
       <div class="panel">
         <div class="toolbar">
           <div>
-            <div class="panel-title">Plano en Planta por Nivel — Torre Portal Alcalá (8 Aptos / Nivel)</div>
-            <div class="panel-desc">Distribución arquitectónica real: Pasillo central · Arriba: 1, 2 (Der.) | 3, 4 (Izq.) · Abajo: 5, 6 (Izq.) | 7, 8 (Der.)</div>
+            <div class="panel-title">Plano interactivo</div>
+            <div class="panel-desc">Tocá una ubicación para ver sus actividades y cambios.</div>
           </div>
           <div class="filter-group">
             <label class="field-lbl" style="margin:0;">Nivel:</label>
             <select id="mapLevelSelect" onchange="selectMapLevel(this.value)"></select>
-            <label class="field-lbl" style="margin:0 0 0 4px;">Color por etapa:</label>
+            <label class="field-lbl" style="margin:0 0 0 4px;">Etapa consultada</label>
             <select id="mapColorMode" onchange="renderBuildingMap()">
               <option value="losa">1. Canalizado en Losa</option>
               <option value="ac">2. Canalizado de A/C</option>
@@ -272,10 +261,10 @@
 
         <div class="legend-bar" style="margin-bottom:14px;" id="mapLegend"></div>
 
-        <div class="bldg-layout">
+        <div class="filters5 maptools5"><button class="btn btn-light" onclick="selectMapLevel(Math.max(1,selectedMapLevel-1))">− Nivel</button><button class="btn btn-light" onclick="selectMapLevel(Math.min(21,selectedMapLevel+1))">+ Nivel</button><button class="btn btn-light" onclick="mapControls5(.25)">Ampliar</button><button class="btn btn-light" onclick="mapControls5(-.25)">Reducir</button><button class="btn btn-light" onclick="mapControls5(0)">Restablecer</button><button class="btn btn-primary" onclick="el5('view-mapa').classList.toggle('large5')">Pantalla completa / Salir</button><label class="mapcheck"><input type="checkbox" id="colors5" onchange="renderBuildingMap()" checked> Color por avance general</label></div><div class="bldg-layout">
           <div class="plan-sheet">
             <div class="level-strip" id="mapLevelStrip"></div>
-            <div class="floorplan-blueprint" id="buildingFacade"></div>
+            <div class="mapScroll"><div class="floorplan-blueprint" id="buildingFacade"></div></div>
           </div>
           <div class="inspector-card" id="buildingInspector"></div>
         </div>
@@ -283,7 +272,7 @@
     </section>
 
     <!-- VISTA 3: MATRIZ VISUAL DE TORRE -->
-    <section id="view-matriz" class="view">
+    <section id="view-matriz" class="view"><div class="filters5"><h1>Matriz de avance</h1><label>Visualización<select id="mode5" onchange="renderMatrix()"><option>Estado</option><option>Porcentaje</option><option class="admin-only">Empresa</option><option>Retrasos</option></select></label></div>
       <div class="panel">
         <div class="toolbar">
           <div class="filter-group">
@@ -298,14 +287,14 @@
 
             <label class="field-lbl" style="margin:0 0 0 6px;">Rango de niveles:</label>
             <select id="matrixRangeSelect" onchange="renderMatrix()">
-              <option value="1-9">Niveles 01 – 09 (Activos)</option>
+              <option value="1-9">Niveles 01 – 09</option>
               <option value="10-21">Niveles 10 – 21 (Superiores)</option>
               <option value="all">Todos (Niveles 01 – 21)</option>
             </select>
           </div>
 
           <div class="filter-group admin-only">
-            <span style="font-size:12px; color:var(--muted); font-weight:600;">Clic alterna empresa · Doble clic edita fechas</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:600;">Asigná una empresa sin modificar los porcentajes.</span>
             <select id="bulkLevelSelect"></select>
             <select id="bulkSectorSelect">
               <option value="ALL">Ambos Sectores</option>
@@ -319,7 +308,7 @@
               <option value="PACHECO">PACHECO</option>
               <option value="-">Pendiente (-)</option>
             </select>
-            <button class="btn btn-primary" onclick="applyBulkAssignment()">Aplicar Lote</button>
+            <button class="btn btn-primary" onclick="applyBulkAssignment()">Asignar empresa al grupo</button>
           </div>
         </div>
 
@@ -329,7 +318,7 @@
     </section>
 
     <!-- VISTA 4: CONTROL DETALLADO (168 APTOS) -->
-    <section id="view-detalle" class="view">
+    <section id="view-detalle" class="view"><h1>Apartamentos</h1>
       <div class="panel">
         <div class="toolbar">
           <div class="filter-group">
@@ -380,7 +369,7 @@
     </section>
 
     <!-- VISTA 5: CONTROL DE PASILLOS (N01–N21) -->
-    <section id="view-pasillos" class="view">
+    <section id="view-pasillos" class="view"><div class="panel"><h1>Pasillos y áreas comunes</h1><p>Abrí cada sector para consultar las actividades pendientes por nivel.</p><div id="areas5"></div></div>
       <div style="background:linear-gradient(135deg, #F0FDFA 0%, #F8FAFC 100%); border:1px solid #99F6E4; border-left:5px solid #0F766E; border-radius:12px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(15,23,42,0.04);">
         <div>
           <div style="font-size:19px; font-weight:800; color:#0F172A; letter-spacing:-0.015em; line-height:1.2;">CANALIZADO EN PASILLOS (TORRE N01 – N21)</div>
@@ -438,7 +427,40 @@
         </div>
       </div>
     </section>
-  </main>
+  <section id="view-seguimiento" class="view">
+<div class="section-intro"><h1>Seguimiento semanal</h1><small id="sync4"></small></div>
+<div class="panel"><h2>Curva S de apartamentos</h2><p>Avance ponderado acumulado · Solo se contabilizan etapas completadas.</p>
+<div id="weekly5"></div><div id="graph4"></div><div id="history4"></div></div>
+<div class="panel admin-only"><h2>Registrar avance</h2>
+<p>Guardá un corte al cierre de cada semana. El corte toma los datos actuales de toda la torre. Las metas se registran por separado.</p>
+<div class="buttons4"><button class="btn btn-primary" onclick="save4(false)">Guardar corte de hoy</button></div>
+<form class="buttons4" onsubmit="event.preventDefault();save4(true)">
+<label>Fecha de la meta<input required type="date" id="day4"></label><label>Meta acumulada (%)<input required type="number" id="target4" min="0" max="100" step=".01" placeholder="0 a 100"></label>
+<button class="btn btn-light">Guardar meta</button></form><p>Publicá los cambios desde Opciones para compartirlos con el equipo.</p></div></section>
+<section id="view-informes" class="view"><div class="section-intro"><h1>Centro de informes</h1><small>PORTAL ALCALÁ · LUX INGENIEROS</small></div>
+<div class="panel"><div class="filters5"><label>Tipo de informe<select id="report5" onchange="preset5()"><option>Ejecutivo</option><option>Técnico</option><option>Semanal</option><option class="admin-only">Por empresa</option><option>Por nivel</option><option>Pendientes</option><option>Cambios del cliente</option><option>Impedimentos</option></select></label><label>N.º de informe<input id="number5" maxlength="16" placeholder="Ej. 024"></label><label>Desde<input type="date" id="from5"></label><label>Hasta<input type="date" id="until5"></label></div><p>El período filtra cortes y fechas de registro de cambios e impedimentos. Los indicadores y frentes de trabajo muestran la situación actual de la obra.</p>
+<div class="options4" id="opts4"></div>
+<label>Nivel del informe por nivel y del esquema <select id="floor4"></select></label>
+<div class="notes4"><label>Observaciones<textarea id="note4" maxlength="280" placeholder="Incidencias y acuerdos de obra"></textarea></label><label>Próximos trabajos<textarea id="next4" maxlength="280" placeholder="Actividades previstas"></textarea></label></div>
+<p>Estas notas solo aparecen en el informe al incluir «Observaciones y firmas».</p>
+<div class="buttons4"><button class="btn btn-primary" onclick="output4('pdf')">Descargar PDF</button><button class="btn btn-light" onclick="output4('pptx')">PowerPoint editable</button><button class="btn btn-light" onclick="output4('show')">Presentar</button><button class="btn btn-light" onclick="excel5()">Excel</button></div>
+<p id="result4" role="status"></p></div></section>
+<div id="show4" hidden><div id="screen4"></div><div class="buttons4"><button class="btn" onclick="slide4(-1)">‹ Anterior</button><span id="num4"></span><button class="btn" onclick="slide4(1)">Siguiente ›</button><button class="btn" onclick="close4()">Salir</button></div></div>
+<section class="view" id="view-cambios"></section>
+<section class="view" id="view-impedimentos"></section>
+<section class="view admin-only" id="view-bitacora"><div class="panel"><h1>Bitácora de obra</h1><p>Movimientos guardados en este navegador. Horario de El Salvador.</p><input type="search" id="query5" placeholder="Buscar código, nivel o actividad" oninput="logView5()"><div id="events5"></div></div></section>
+<section class="view admin-only" id="view-configuracion"><div class="panel"><h1>Configuración y respaldos</h1><p>Última sincronización · <b id="saved5"></b></p><p>El respaldo privado incluye costos, solicitantes, evidencias, notas, bitácora y solicitudes sin aprobar. Guardalo en un lugar seguro para trasladarlo a otro dispositivo. No lo subás a un repositorio público.</p><div class="filters5">
+<button class="btn btn-primary" onclick="privateBackup5()">Descargar respaldo privado</button><button class="btn btn-light" onclick="exportJSON()">Exportar JSON de obra</button><button class="btn btn-light" onclick="el5('importJsonInput').click()">Restaurar respaldo</button><button class="btn btn-light" onclick="openTextsModal()">Editar textos</button></div>
+<p>El JSON de obra conserva los datos originales de empresas y añade los campos compartidos de impedimentos y cambios autorizados. La vista LUX oculta las empresas en pantalla. Un archivo público puede leerse directamente.</p></div><div id="settings5"></div></section>
+<section class="view" id="view-ayuda"><div class="panel help5"><h1>Guía de supervisión</h1>
+<h2>¿Cómo se calcula el avance?</h2><p>Cada apartamento aporta el peso de sus etapas completadas. El porcentaje de la torre es el promedio de los 168 apartamentos. Los pasillos, impedimentos y trabajos adicionales se controlan por separado.</p><div class="stats5" id="method5"></div>
+<h2>¿Por qué veo dos porcentajes?</h2><p>Si terminaste luces y tomacorrientes, llevás dos de tres actividades de losa, es decir, 66.7 %. El peso completo de losa se suma al cerrar también telefonía. En paredes se promedian el trazado y el cajeado con instalación de cajas.</p>
+<h2>¿Qué significan los estados?</h2><p>Pendiente indica que no se ha iniciado. En ejecución indica trabajo parcial. En revisión requiere verificación. Con retraso indica que se superó la fecha prevista sin completar la actividad. Bloqueado señala un impedimento abierto en la ubicación. El símbolo ✓ indica que se completó la actividad.</p>
+<h2>¿Dónde registro los avances?</h2><p>En Apartamentos buscá el código, por ejemplo N12-APT3. Abrí sus actividades, elegí la empresa responsable y registrá los porcentajes. Para los pasillos elegí el sector y el nivel. La edición requiere modo administrador.</p>
+<h2>¿Cómo leo la curva S?</h2><p>El azul representa las metas acumuladas y el verde los cortes guardados. Una diferencia de 43 % a 45 % equivale a 2 puntos porcentuales (pp). Guardá un corte al cierre de cada semana.</p>
+<h2>¿Cómo registro cambios?</h2><p>En Control de cambios registrá la fecha de solicitud y la ubicación. Al aprobar, indicá la fecha de autorización. Al ejecutar, registrar el cierre permite calcular los días transcurridos. Las modificaciones no cambian los porcentajes contractuales.</p></div></section>
+<div class="modal-backdrop" id="record5"><form class="modal" onsubmit="submit5(event)"><header class="modal-head"><h2 id="title5"></h2><button type="button" class="btn" aria-label="Cerrar" onclick="cancel5()">×</button></header><div class="modal-body data5" id="fields5"></div><footer class="modal-foot"><button type="button" class="btn btn-light" onclick="cancel5()">Cancelar</button><button class="btn btn-primary">Guardar registro</button></footer></form></div>
+</main>
 
   <!-- MODAL ACCESO ADMIN (CONTRASEÑA O TOKEN GITHUB) -->
   <div class="modal-backdrop" id="tokenModal" onclick="if(event.target===this) closeTokenModal()">

@@ -5,7 +5,7 @@
     const DEFAULT_TEXTS = {
       bannerTitle: 'AVANCE FÍSICO DE CANALIZADO',
       bannerBadge: '100% = Canalizado Completo',
-      stage1: '1. Canalizado en Losa (luces, tomas, datos)',
+      stage1: '1. Canalizado en Losa (luces, tomas, telefonía)',
       stage2: '2. Canalizado de A/C',
       stage3: '3. Divisiones Externas de Apartamentos',
       stage4: '4. Divisiones Internas de Apartamentos',
@@ -172,7 +172,7 @@
     }
 
     function getTexts() {
-      const t = Object.assign({}, DEFAULT_TEXTS, (state && state.texts) ? state.texts : {}); t.stage1 = "1. Canalizado en Losa (luces, tomacorrientes y telefonía)"; return t;
+      const t = Object.assign({}, DEFAULT_TEXTS, (state && state.texts) ? state.texts : {}); t.stage1 = /datos|débiles/i.test(t.stage1)?'1. Canalizado en losa (luces, tomacorrientes y telefonía)':t.stage1; return t;
     }
 
     function applyCustomTexts() {
@@ -220,7 +220,7 @@
 
     function saveTextsModal() {
       if (!isAdmin()) return;
-      state.texts = {
+      if([...document.querySelectorAll('#textsModal input')].some(e=>/[<>]/.test(e.value)))return alert('Ingresá solo texto, sin etiquetas.');state.texts = {
         bannerTitle: document.getElementById('txtBannerTitle').value.trim() || DEFAULT_TEXTS.bannerTitle,
         bannerBadge: document.getElementById('txtBannerBadge').value.trim() || DEFAULT_TEXTS.bannerBadge,
         stage1: document.getElementById('txtStage1').value.trim() || DEFAULT_TEXTS.stage1,
@@ -256,10 +256,10 @@
       if (badge) {
         badge.classList.toggle('viewer', !admin);
         badge.classList.toggle('ok', admin);
-        badge.textContent = admin ? '🔓 Modo Admin (Subcontratos)' : '🔒 Vista Compartida (LUX)';
+        badge.textContent = admin ? 'Modo Admin (Subcontratos)' : 'Vista LUX';
       }
       if (tokenBtn) {
-        tokenBtn.textContent = admin ? '🔑 Admin Activo' : '🔑 Modo Admin';
+        tokenBtn.textContent = admin ? 'Admin Activo' : 'Administrar';
       }
       const wDesc = document.getElementById('weightsDesc');
       if (wDesc) {
@@ -318,10 +318,17 @@
       errEl.style.display = 'none';
       closeTokenModal();
       renderAll();
+      const draft=localStorage.getItem(STORAGE_KEY);
+      if(isAdmin()&&location.protocol!=='file:'&&draft&&draft!==localStorage.getItem(STORAGE_KEY+'_SYNCED_HASH')&&draft!==JSON.stringify(state)){
+        if(confirm('Hay una copia local distinta de la nube. ¿Querés recuperar esa copia para revisar tus cambios sin publicar?')){
+          state=loadState();baseline5=JSON.stringify(state);hasUnsyncedLocalChanges=true;updateSyncBadge('local','● Cambios sin publicar');renderAll()
+        }
+      }
       showToast('Modo Administrador activado');
     }
 
     function logoutAdminToken() {
+      el5('note4').value='';el5('next4').value='';el5('query5').value='';
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
       const ghCfg = getGitHubConfig();
       if (ghCfg.token) {
@@ -338,7 +345,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.apartamentos) && parsed.apartamentos.length === 168) {
+          if (parsed && !parsed.interno5 && Array.isArray(parsed.apartamentos) && parsed.apartamentos.length === 168) {
             return parsed;
           }
         }
@@ -346,7 +353,7 @@
       return JSON.parse(JSON.stringify(FALLBACK_DATA));
     }
 
-    function saveState() {
+    function saveBase5() {
       if (!isAdmin()) return;
       try {
         const str = JSON.stringify(state);
@@ -369,6 +376,7 @@
       if (mode === 'ok') badge.classList.add('ok');
       if (mode === 'local') badge.classList.add('local');
       badge.textContent = text;
+      if(mode==='ok'){localStorage.setItem(STORAGE_KEY+'_last',new Date().toLocaleString('es-SV'));} sync4();
     }
 
     function getGitHubConfig() {
@@ -429,6 +437,8 @@
     }
 
     async function publishToGitHub() {
+      if(!isAdmin()||!valid5(state)||state.interno5)return alert('Verificá la sesión y el formato de los datos antes de publicar.')
+      if(!confirm('¿Publicar el avance y los registros compartidos en GitHub? Revisá las descripciones y los datos de empresas. El respaldo privado permanece en el navegador.'))return
       if (!isAdmin()) return;
       const cfg = getGitHubConfig();
       if (!cfg.owner || !cfg.repo || !cfg.token) {
@@ -440,7 +450,7 @@
       const btn = document.getElementById('btnPublishGitHub');
       const prevText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = '⏳ Publicando...';
+      btn.textContent = 'Publicando...';
 
       try {
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
@@ -460,7 +470,7 @@
           throw new Error(errBody.message || `Error HTTP ${getRes.status}`);
         }
 
-        const jsonPretty = JSON.stringify(state, null, 2);
+        const published4=JSON.stringify(state);const jsonPretty = JSON.stringify(state, null, 2);
         const bytes = new TextEncoder().encode(jsonPretty);
         let binary = '';
         for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
@@ -485,9 +495,11 @@
         }
 
         hasUnsyncedLocalChanges = false;
-        localStorage.setItem(STORAGE_KEY + '_SYNCED_HASH', JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY + '_SYNCED_HASH', published4);
+        if(published4!==JSON.stringify(state)){hasUnsyncedLocalChanges=true;updateSyncBadge('local','● Cambios sin publicar');showToast('Se publicó la versión anterior. Hay cambios nuevos pendientes.');return}
+        localStorage.setItem(STORAGE_KEY,published4);
         updateSyncBadge('ok', '● Publicado en GitHub');
-        showToast('✅ ¡Publicado en GitHub!');
+        showToast('¡Publicado en GitHub!');
       } catch (err) {
         alert('No se pudo publicar en GitHub: ' + err.message);
       } finally {
@@ -503,15 +515,15 @@
       }
       try {
         const res = await fetch(`./${REMOTE_JSON_FILE}?v=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok || res.headers.get('X-Offline')) throw new Error('Sin conexión');
         const remoteData = await res.json();
-        if (remoteData && Array.isArray(remoteData.apartamentos) && remoteData.apartamentos.length === 168) {
-          const remoteStr = JSON.stringify(remoteData);
+        if (valid5(remoteData)&&!remoteData.interno5) {
+          if(remoteData.registros5)remoteData.registros5=remoteData.registros5.map(public5);const remoteStr = JSON.stringify(remoteData);
           const localStr = localStorage.getItem(STORAGE_KEY);
           const lastSyncedStr = localStorage.getItem(STORAGE_KEY + '_SYNCED_HASH');
 
           if (!isAdmin() || !silent || !localStr || localStr === lastSyncedStr || remoteStr === localStr) {
-            state = remoteData;
+            state = remoteData;baseline5=remoteStr;
             if (isAdmin()) {
               localStorage.setItem(STORAGE_KEY, remoteStr);
               localStorage.setItem(STORAGE_KEY + '_SYNCED_HASH', remoteStr);
@@ -771,7 +783,7 @@
         const pDI = lv.divIntComp / lv.totalAptos;
         const weighted = pL * w.losa + pA * w.ac + pDA * w.divAptos + pDI * w.divInternas;
         const pendLosa = lv.totalAptos - lv.losaComp;
-        const hasActivity = lv.losaComp > 0 || lv.losaProc > 0 || lv.acComp > 0 || lv.divAptComp > 0 || lv.divIntComp > 0;
+        const hasActivity = state.apartamentos.some(a=>a.nivel===lv.nivel&&stages5.some(k=>isInProgress(a[k]))) || lv.losaComp > 0 || lv.losaProc > 0 || lv.acComp > 0 || lv.divAptComp > 0 || lv.divIntComp > 0;
         const estado = weighted >= 0.9999 ? 'Completado' : (hasActivity ? 'En Ejecución' : 'Pendiente');
         return { ...lv, pL, pA, pDA, pDI, weighted, pendLosa, estado };
       });
@@ -789,6 +801,8 @@
     }
 
     function switchTab(tabName) {
+      if(!isAdmin()&&['configuracion','bitacora'].includes(tabName))tabName='resumen'
+      navigate5(tabName)
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const isSelected = btn.dataset.tab === tabName;
         btn.classList.toggle('active', isSelected);
@@ -801,7 +815,7 @@
       document.querySelectorAll('.view').forEach(sec => {
         sec.classList.toggle('active', sec.id === 'view-' + tabName);
       });
-      if (tabName === 'detalle') renderDetailTable();
+      document.body.dataset.page=tabName;window.scrollTo(0,0);if (tabName === 'detalle') renderDetailTable();
       if (tabName === 'matriz') renderMatrix();
       if (tabName === 'mapa') renderBuildingMap();
       if (tabName === 'pasillos') renderPasillos();
@@ -841,7 +855,7 @@ document.addEventListener('keydown', function(e) {
       renderLegends();
       const m = computeMetrics();
       renderSubcontractorBanner(m);
-      renderKPIs(m);
+      renderKPIs(m);render4(m);
       renderWork();
       renderWeightsForm();
       renderChart(m);
@@ -850,7 +864,7 @@ document.addEventListener('keydown', function(e) {
       renderBuildingMap();
       renderMatrix();
       renderDetailTable();
-      renderPasillos();
+      renderPasillos();refresh5(m);
     }
 
     function renderKPIs(m) {
@@ -922,7 +936,7 @@ document.addEventListener('keydown', function(e) {
           <div class="weight-row">
             <span>${it.label}</span>
             ${admin
-              ? `<input type="number" class="weight-input" step="1" min="0" max="100" value="${valPct}" onchange="updateWeight('${it.key}', this.value)" />`
+              ? `<input type="number" class="weight-input" step="0.01" min="0" max="100" value="${valPct}" oninput="updateWeight()" />`
               : `<span style="text-align:right; font-weight:700; color:var(--lux-primary);">${valPct}%</span>`
             }
             <span style="text-align:right; font-weight:700; color:var(--ink-2);">+${contribPct}%</span>
@@ -941,15 +955,19 @@ document.addEventListener('keydown', function(e) {
       }
     }
 
-    function updateWeight(key, rawVal) {
-      if (!isAdmin()) return;
-      const num = parseFloat(rawVal);
-      if (isNaN(num) || num < 0) return;
-      state.weights[key] = num / 100;
-      saveState();
-      renderAll();
+    function updateWeight(commit=false){
+      if(!isAdmin())return
+      const fields=Array.from(document.querySelectorAll('.weight-input'))
+      const values=fields.map(x=>+x.value),total=values.reduce((a,b)=>a+b,0)
+      const good=fields.length===4&&fields.every(x=>x.value!==''&&x.checkValidity())&&Math.abs(total-100)<.001
+      el5('weightStatus').textContent='Total · '+Number(total.toFixed(2))+' %'+(good?'':' · Se requiere 100 %')
+      el5('weightStatus').className='weight-status '+(good?'weight-ok':'weight-err')
+      if(!commit)return
+      if(!good)return alert('Revisá los pesos de las cuatro etapas. Deben sumar 100 %.')
+      if(!confirm('¿Aplicar estos pesos a toda la torre? Los cortes históricos se conservarán.'))return
+      ;['losa','ac','divAptos','divInternas'].forEach((k,i)=>state.weights[k]=values[i]/100)
+      if(saveState()){renderAll();showToast('Ponderaciones actualizadas')}
     }
-
     function renderChart(m) {
       const w = state.weights;
       document.getElementById('levelChart').innerHTML = m.levels.map(lv => {
@@ -959,7 +977,7 @@ document.addEventListener('keydown', function(e) {
         const hDivInt = lv.pDI * w.divInternas * 100;
         const tot = lv.weighted * 100;
         return `
-          <div class="bar-col" title="${lv.label}: ${tot.toFixed(1)}% ponderado">
+          <div class="bar-col" role="button" tabindex="0" onclick="selectedMapAptoId='N01-APT1';selectMapLevel(${lv.nivel});switchTab('mapa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" title="${lv.label}: ${tot.toFixed(1)}% ponderado">
             <div class="bar-pct">${tot > 0 ? tot.toFixed(0) + '%' : ''}</div>
             <div class="bar-stack" style="height:${Math.max(4, Math.min(100, tot) * 1.85)}px;">
               <div class="seg-losa" style="height:${tot ? hLosa/tot*100 : 0}%;"></div>
@@ -1047,6 +1065,7 @@ document.addEventListener('keydown', function(e) {
       const admin = isAdmin();
       const hideEmpty = admin && document.getElementById('hideEmptyLevelsChk')?.checked;
       const filteredLevels = m.levels.filter(lv => {
+        if(val5('lf5')!=='Todos'&&lv.estado!==val5('lf5'))return false
         if (!hideEmpty || globalCompanyFilter === 'ALL') return true;
         return state.apartamentos.filter(a => a.nivel === lv.nivel).some(ap => aptoMatchesCompanyFilter(ap));
       });
@@ -1058,7 +1077,7 @@ document.addEventListener('keydown', function(e) {
           : `<span class="status-pill st-pend">${lv.estado}</span>`;
         const luxDisplayCount = admin ? lv.luxLosa : lv.losaComp;
         return `
-          <tr style="cursor:pointer;" onclick="jumpToLevelMatrix(${lv.nivel})">
+          <tr style="cursor:pointer;" onclick="level5(${lv.nivel})">
             <td><strong>${lv.label}</strong></td>
             <td class="ctr">${stBadge}</td>
             <td class="num">${lv.losaComp} / 8${lv.losaProc ? ` <span style="font-size:10.5px; color:#B45309; font-weight:700;">(+${lv.losaProc} proc.)</span>` : ''}</td>
@@ -1423,7 +1442,7 @@ document.addEventListener('keydown', function(e) {
           <strong>${hallTitles[k]}</strong>
           <label>Avance %<input type="number" id="${id}_pct" min="0" max="100" step="any" placeholder="Sin %" value="${hallValue(o)??''}" oninput="hallSync('${id}',true)"></label>
           <div class="hallGrid">
-            <label>Ejecutor<select id="${id}_ejec">${options(COMPANIES,o.ejec)}</select></label>
+            <label>Empresa responsable<select id="${id}_ejec">${options(COMPANIES,o.ejec)}</select></label>
             <label>Estado<select id="${id}_est" onchange="hallSync('${id}',false)">${options(['Pendiente','En Ejecución','Completado'],o.est)}</select></label>
             <label>Inicio<input type="date" id="${id}_ini" value="${date(o.ini)}"></label>
             <label>Fin<input type="date" id="${id}_fin" value="${date(o.fin)}"></label>
@@ -1441,8 +1460,8 @@ document.addEventListener('keydown', function(e) {
     }
     function openPasilloModal(n){editingPasilloNivel=n;showHall(n,true)}
     function openSectoresModal(n){editingSectoresNivel=n;showHall(n,false)}
-    function closePasilloModal(){editingPasilloNivel=null;document.getElementById('pasilloModal').classList.remove('open')}
-    function closeSectoresModal(){editingSectoresNivel=null;document.getElementById('sectoresModal').classList.remove('open')}
+    function closePasilloModal(force=false){if(!dismiss5("pasilloModal",force))return;editingPasilloNivel=null;document.getElementById('pasilloModal').classList.remove('open')}
+    function closeSectoresModal(force=false){if(!dismiss5("sectoresModal",force))return;editingSectoresNivel=null;document.getElementById('sectoresModal').classList.remove('open')}
     function savePasilloModal(){saveHall(editingPasilloNivel,true)}
     function saveSectoresModal(){saveHall(editingSectoresNivel,false)}
     function saveHall(n,central){
@@ -1467,7 +1486,7 @@ document.addEventListener('keydown', function(e) {
         hallRow(n,z)[k]=next;
       }
       if(!saveState()){state=JSON.parse(before);return}
-      if(central)closePasilloModal();else closeSectoresModal();
+      if(central)closePasilloModal(true);else closeSectoresModal(true);
       renderAll();showToast('Pasillos guardados · Nivel '+n);
     }
     function initSelectors() {
@@ -1690,6 +1709,8 @@ document.addEventListener('keydown', function(e) {
       if (!container) return;
 
       const mode = document.getElementById('mapColorMode').value;
+      if(el5('colors5').checked)el5('mapLegend').innerHTML='<span class="pill5 wait5">0 % · Pendiente</span><span class="pill5 active5">Menos de 75 %</span><span class="pill5" style="background:#d6f4fa;color:#026c79">75 a 99 %</span><span class="pill5 done5">100 % · Terminado</span>'
+      else renderLegends()
       const displayMode = document.getElementById('mapDisplayMode')?.value || 'image';
       const m = computeMetrics();
       const admin = isAdmin();
@@ -1742,7 +1763,7 @@ document.addEventListener('keydown', function(e) {
           const proc = isInProgress(stObj);
           const rawEmp = (done || proc) ? stObj.ejec : '-';
           const shownEmp = displayCompanyName(rawEmp);
-          const col = empColors(shownEmp);
+          const col = el5('colors5').checked?progressColor5(ap):empColors(shownEmp);
           const isSel = isZoneEditMode ? (selectedEditZoneKey === zKey ? 'selected' : '') : (ap.id === selectedMapAptoId ? 'selected' : '');
           const dimCls = (!isZoneEditMode && admin && globalCompanyFilter !== 'ALL' && !matchesCompanyFilter(rawEmp)) ? 'dimmed' : '';
           const progPct = Math.round(getAptoProgress(ap) * 100);
@@ -1854,7 +1875,7 @@ document.addEventListener('keydown', function(e) {
             </svg>
           </div>
         `;
-        renderBuildingInspector();
+        renderBuildingInspector();mapInfo5();
         return;
       }
 
@@ -1872,7 +1893,7 @@ document.addEventListener('keydown', function(e) {
         const isSel = ap.id === selectedMapAptoId ? 'selected' : '';
         const dimCls = (admin && globalCompanyFilter !== 'ALL' && !matchesCompanyFilter(rawEmp)) ? 'dimmed' : '';
         return `
-          <div class="fp-apt-room ${uCls} ${procCls} ${isSel} ${dimCls}"
+          <div style="${el5('colors5').checked?'background:'+progressColor5(ap).fill+'40;color:#102c47':''}" class="fp-apt-room ${uCls} ${procCls} ${isSel} ${dimCls}"
             onclick="selectMapApto('${ap.id}')"
             ${admin ? `ondblclick="openEditModal('${ap.id}')"` : ''}>
             <div class="fp-apt-top">
@@ -1921,14 +1942,14 @@ document.addEventListener('keydown', function(e) {
           ${renderRoom(8, 'Tipo A1')}
         </div>
       `;
-      renderBuildingInspector();
+      renderBuildingInspector();mapInfo5();
     }
 
     
 
     function selectMapApto(aptoId) {
       selectedMapAptoId = aptoId;
-      renderBuildingMap();
+      renderBuildingMap();if(innerWidth<761)el5('buildingInspector').scrollIntoView({block:'start'})
     }
 
     function selectMapPasillo() {
@@ -2062,118 +2083,26 @@ document.addEventListener('keydown', function(e) {
       `;
     }
 
-    function renderMatrix() {
-      const stage = document.getElementById('matrixStageSelect').value;
-      const range = document.getElementById('matrixRangeSelect').value;
-      const m = computeMetrics();
-      const admin = isAdmin();
-
-      let minLv = 1, maxLv = 21;
-      if (range === '1-9') { minLv = 1; maxLv = 9; }
-      else if (range === '10-21') { minLv = 10; maxLv = 21; }
-
-      const hideEmpty = admin && document.getElementById('hideEmptyLevelsChk')?.checked;
-      let html = '';
-      for (let lvNum = minLv; lvNum <= maxLv; lvNum++) {
-        const lvMetric = m.levels[lvNum - 1];
-        const aptsLv = state.apartamentos.filter(a => a.nivel === lvNum);
-        if (hideEmpty && globalCompanyFilter !== 'ALL') {
-          if (!aptsLv.some(ap => aptoMatchesCompanyFilter(ap, stage))) continue;
-        }
-        const oriente = aptsLv.filter(a => a.sector === 'Sector Oriente');
-        const poniente = aptsLv.filter(a => a.sector === 'Sector Poniente');
-
-        const renderSectorChips = (list) => list.map(ap => {
-          if (stage === 'all4') {
-            const s1 = dotClass(isDone(ap.losa) ? ap.losa.ejec : '');
-            const s2 = dotClass(isDone(ap.ac) ? ap.ac.ejec : '');
-            const s3 = dotClass(isDone(ap.divApt) ? ap.divApt.ejec : '');
-            const s4 = dotClass(isDone(ap.divInt) ? ap.divInt.ejec : '');
-            const dimAll4 = (admin && globalCompanyFilter !== 'ALL' && !aptoMatchesCompanyFilter(ap, 'all4')) ? 'dimmed' : '';
-            return `
-              <button class="apto-chip ${dimAll4}" ${admin ? `onclick="openEditModal('${ap.id}')"` : ''}>
-                ${ap.apto.replace('APT ', 'A')}
-                <div class="mini-dots">
-                  <span class="mini-dot ${s1}"></span>
-                  <span class="mini-dot ${s2}"></span>
-                  <span class="mini-dot ${s3}"></span>
-                  <span class="mini-dot ${s4}"></span>
-                </div>
-              </button>
-            `;
-          }
-          const stObj = ap[stage];
-          const done = isDone(stObj);
-          const proc = isInProgress(stObj);
-          const rawEmp = (done || proc) ? stObj.ejec : '-';
-          const procCls = proc ? 'in-progress' : '';
-          const dimSingle = (admin && globalCompanyFilter !== 'ALL' && !matchesCompanyFilter(rawEmp)) ? 'dimmed' : '';
-          return `
-            <button class="apto-chip ${chipClass(rawEmp)} ${procCls} ${dimSingle}"
-              ${admin ? `onclick="cycleAptoStage('${ap.id}', '${stage}')"` : ''}
-              ${admin ? `ondblclick="openEditModal('${ap.id}')"` : ''}>
-              ${ap.apto.replace('APT ', 'A')}
-              <small>${shortEmp(rawEmp)}${proc ? '*' : ''}</small>
-            </button>
-          `;
-        }).join('');
-
-        html += `
-          <div class="matrix-row">
-            <div>
-              <div style="font-weight:800; font-size:13px;">${lvMetric.label}</div>
-              <div style="font-size:11px; color:var(--muted);">Pond: <strong>${(lvMetric.weighted*100).toFixed(0)}%</strong> · Losa ${lvMetric.losaComp}/8</div>
-            </div>
-            <div class="sector-box">
-              <div class="sector-lbl"><span>Sector Oriente (Apartamentos)</span><span>A1·A2·A7·A8</span></div>
-              <div class="apto-chips">${renderSectorChips(oriente)}</div>
-            </div>
-            <div class="sector-box">
-              <div class="sector-lbl"><span>Sector Poniente (Apartamentos)</span><span>A3·A4·A5·A6</span></div>
-              <div class="apto-chips">${renderSectorChips(poniente)}</div>
-            </div>
-            <div class="admin-only" style="text-align:right;">
-              <button class="btn btn-light" style="padding:5px 8px; font-size:11px;" onclick="openLevelPickerModal(${lvNum})">Editar</button>
-            </div>
-          </div>
-        `;
-      }
-
-      document.getElementById('matrixGrid').innerHTML = html;
-    }
-
-    function cycleAptoStage(aptoId, stageKey) {
-      if (!isAdmin()) return;
-      const ap = state.apartamentos.find(a => a.id === aptoId);
-      if (!ap) return;
-      if(isInProgress(ap[stageKey]) && ap[stageKey].procesos) return openEditModal(aptoId);
-      const cur = (isDone(ap[stageKey]) || isInProgress(ap[stageKey])) ? ap[stageKey].ejec : '-';
-      const idx = COMPANIES.indexOf(cur);
-      const next = COMPANIES[(idx + 1) % COMPANIES.length];
-      ap[stageKey].ejec = next;
-      ap[stageKey].est = next === '-' ? 'Pendiente' : 'Completado';
-      saveState();
-      renderAll();
-      showToast(`${ap.nivelLabel} ${ap.apto} → ${next === '-' ? 'Pendiente' : next}`);
-    }
-
     function applyBulkAssignment() {
       if (!isAdmin()) return;
       const lvNum = parseInt(document.getElementById('bulkLevelSelect').value, 10);
       const sector = document.getElementById('bulkSectorSelect').value;
       const emp = document.getElementById('bulkCompanySelect').value;
       const stage = document.getElementById('matrixStageSelect').value;
-      const targetStage = stage === 'all4' ? 'losa' : stage;
+      if(stage==='all4')return alert('Seleccioná una etapa para asignar la empresa.')
+      const targetStage=stage
+      if(!confirm('¿Asignar '+emp+' a '+workNames[stage]+' del nivel '+lvNum+' · '+sector+'? Se conserva el avance.'))return
+      if(emp==='-'&&state.apartamentos.some(a=>a.nivel===lvNum&&(sector==='ALL'||sector===a.sector)&&a[stage].est!=='Pendiente'))return alert('Una actividad iniciada requiere empresa responsable.')
 
       let count = 0;
       for (const ap of state.apartamentos) {
         if (ap.nivel === lvNum && (sector === 'ALL' || ap.sector === sector)) {
           ap[targetStage].ejec = emp;
-          ap[targetStage].est = emp === '-' ? 'Pendiente' : 'Completado';
+          
           count++;
         }
       }
-      saveState();
+      if(!saveState())return;
       renderAll();
       showToast(`Actualizados ${count} apartamentos en Nivel ${lvNum.toString().padStart(2, '0')}`);
     }
@@ -2195,7 +2124,7 @@ document.addEventListener('keydown', function(e) {
           if (!(checkEmp(ap.losa.ejec) || checkEmp(ap.ac.ejec) || checkEmp(ap.divApt.ejec) || checkEmp(ap.divInt.ejec))) return false;
         }
         if (q) {
-          const hay = `${ap.nivelLabel} ${ap.apto} ${ap.sector} ${displayCompanyName(ap.losa.ejec)}`.toLowerCase();
+          const hay = `${ap.id} ${ap.nivelLabel} ${ap.apto} ${ap.sector} ${displayCompanyName(ap.losa.ejec)}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2235,6 +2164,8 @@ document.addEventListener('keydown', function(e) {
     }
 
     function openLevelPickerModal(lvNum) {
+      if(edit5&&!closeModal())return
+      document.querySelector('#editModal .modal-foot').style.display='none'
       if (!isAdmin()) return;
       const aptsLv = state.apartamentos.filter(a => a.nivel === lvNum);
       if (!aptsLv.length) return;
@@ -2268,7 +2199,7 @@ document.addEventListener('keydown', function(e) {
               <select id="quickStageSelect" style="width:100%;">${stageOptions}</select>
             </div>
             <div>
-              <label class="field-lbl">Ejecutor</label>
+              <label class="field-lbl">Empresa responsable</label>
               <select id="quickEmpSelect" style="width:100%;">${empSelectOpts}</select>
             </div>
             <div style="display:flex; align-items:flex-end;">
@@ -2298,9 +2229,9 @@ document.addEventListener('keydown', function(e) {
       const emp = document.getElementById('quickEmpSelect').value;
       const ap = state.apartamentos.find(a => a.id === aptoId);
       if (!ap) return;
-      ap[stageKey].ejec = emp;
-      if (!ap[stageKey].procesos && !isDone(ap[stageKey])) ap[stageKey].est = 'Pendiente';
-      saveState();
+      if(emp==='-'&&ap[stageKey].est!=='Pendiente')return alert('Una etapa iniciada requiere empresa responsable.')
+      ap[stageKey].ejec=emp;
+      if(!saveState())return;
       renderAll();
       openLevelPickerModal(lvNum);
       showToast(`${ap.nivelLabel} ${ap.apto} → ${emp}`);
@@ -2314,6 +2245,7 @@ document.addEventListener('keydown', function(e) {
     function refreshProcess(key) { const v=Object.values(readProcess(key)); const pct=v.reduce((a,b)=>a+b,0)/v.length; document.getElementById('pct_'+key).textContent=Number(pct.toFixed(1))+'%'; document.getElementById('bar_'+key).style.width=pct+'%'; const el=document.getElementById('ed_'+key+'_est'); if(pct===100)el.value='Completado';else if(pct>0)el.value='En Ejecución';else if(el.value==='Completado')el.value='Pendiente'; }
     function syncProcessStatus(key) { if(!PROCESS_FIELDS[key])return; const status=document.getElementById('ed_'+key+'_est').value; if(status==='En Ejecución')return; for(const [id] of PROCESS_FIELDS[key]) {const el=document.getElementById(`proc_${key}_${id}`);if(key==='losa')el.checked=status==='Completado';else el.value=status==='Completado'?100:0;} refreshProcess(key); }
     function openEditModal(aptoId, returnToLevel = null) {
+      if(edit5&&!closeModal())return
       const readonly = !isAdmin();
       const ap = state.apartamentos.find(a => a.id === aptoId);
       if (!ap) return;
@@ -2325,7 +2257,7 @@ document.addEventListener('keydown', function(e) {
         : '';
 
       document.getElementById('modalTitle').textContent = `${ap.nivelLabel} · ${ap.apto}`;
-      document.getElementById('modalSubtitle').textContent = `${ap.sector} · ${ap.id} · Procesos V3.4`;
+      document.getElementById('modalSubtitle').textContent = `${ap.sector} · ${ap.id} · Detalle de actividades`;
 
       const t = getTexts();
       const stages = [
@@ -2342,13 +2274,13 @@ document.addEventListener('keydown', function(e) {
         const obj = ap[st.key];
         const currentEmp = obj.ejec || '-';
         const currentEst = obj.est || 'Pendiente';
-        const empOptions = COMPANIES.map(c => `<option value="${c}" ${c === currentEmp ? 'selected' : ''}>${c === '-' ? 'Pendiente (-)' : c}</option>`).join('');
+        const empOptions = (readonly?[displayCompanyName(currentEmp)]:COMPANIES).map(c => `<option value="${c}" ${c === currentEmp ? 'selected' : ''}>${c === '-' ? 'Pendiente (-)' : c}</option>`).join('');
         return `
           <div class="stage-edit-card" id="card_${st.key}">
             <div style="font-weight:700; font-size:13px; color:var(--ink);">${st.title}</div>
             <div class="stage-edit-grid">
               <div>
-                <label class="field-lbl">Ejecutor</label>
+                <label class="field-lbl">Empresa responsable</label>
                 <select id="ed_${st.key}_ejec" style="width:100%;">${empOptions}</select>
               </div>
               <div>
@@ -2368,7 +2300,7 @@ document.addEventListener('keydown', function(e) {
                 <input type="date" id="ed_${st.key}_fin" value="${obj.fin || ''}" style="width:100%;" />
               </div>
               <div>
-                <label class="field-lbl">Días Base</label>
+                <label class="field-lbl">Duración prevista (días)</label>
                 <input type="number" id="ed_${st.key}_dias" min="0" value="${obj.dias || 0}" style="width:100%;" />
               </div>
             </div>
@@ -2377,15 +2309,17 @@ document.addEventListener('keydown', function(e) {
         `;
       }).join('');
 
-      document.getElementById('modalBody').scrollTop=0;
+      apartment5(ap);document.getElementById('modalBody').scrollTop=0;
       if(readonly) document.querySelectorAll('#modalBody input,#modalBody select').forEach(el=>el.disabled=true);
       document.getElementById('editModal').classList.add('open');
     }
 
     function closeModal() {
+      if(edit5&&!confirm('¿Descartar los cambios del apartamento?'))return false
+      edit5=''
       document.getElementById('editModal').classList.remove('open');
       editingAptoId = null;
-      document.querySelector('#editModal .modal-foot').style.display='';
+      document.querySelector('#editModal .modal-foot').style.display='';return true
     }
 
     function saveModalChanges() {
@@ -2393,7 +2327,8 @@ document.addEventListener('keydown', function(e) {
       const ap = state.apartamentos.find(a => a.id === editingAptoId);
       if (!ap) return;
 
-      for(const field of document.querySelectorAll('#modalBody .process-row input[type=number]')){
+      for(const k of stages5)if(val5('ed_'+k+'_est')!=='Pendiente'&&val5('ed_'+k+'_ejec')==='-')return alert('Seleccioná una empresa para '+workNames[k])
+      for(const field of document.querySelectorAll('#modalBody input')){
         if(!field.reportValidity()) return;
       }
       for(const key of ['losa','ac','divApt','divInt']) { const ini=document.getElementById(`ed_${key}_ini`).value, fin=document.getElementById(`ed_${key}_fin`).value; if(ini&&fin&&fin<ini){alert('La fecha final no puede ser anterior al inicio.');return;} if(PROCESS_FIELDS[key] && Object.values(readProcess(key)).some(v=>v>0) && document.getElementById(`ed_${key}_ejec`).value==='-'){alert('Selecciona el ejecutor de '+workNames[key]+' para guardar el avance.');document.getElementById('ed_'+key+'_ejec').focus();return;} }
@@ -2405,13 +2340,14 @@ document.addEventListener('keydown', function(e) {
         if(PROCESS_FIELDS[key]) { const vals=readProcess(key); if(ap[key].procesos || Object.values(vals).some(x=>x>0)) ap[key].procesos=vals; const v=Object.values(vals); if(v.every(x=>x===100))ap[key].est='Completado';else if(v.some(x=>x>0))ap[key].est='En Ejecución';else if(ap[key].est==='Completado')ap[key].est='Pendiente'; }
         ap[key].ini = document.getElementById(`ed_${key}_ini`).value;
         ap[key].fin = document.getElementById(`ed_${key}_fin`).value;
+        ap[key].due5=val5('due5'+key);ap[key].review5=!isDone(ap[key])&&el5('rev5'+key).checked
         ap[key].dias = parseInt(document.getElementById(`ed_${key}_dias`).value, 10) || 0;
       });
 
-      if(!saveState()) return;
-      closeModal();
+      if((local5.notes[ap.id]||'')!==val5('notesA5')){log5(ap.id+' · Observación interna · '+(local5.notes[ap.id]||'—')+' → '+val5('notesA5'));local5.notes[ap.id]=val5('notesA5')}
+      if(!saveState())return;edit5='';closeModal();if(el5('level5').innerHTML&&document.body.dataset.page==='niveles')level5(ap.nivel);
       renderAll();
-      showToast(`Guardado ${ap.nivelLabel} ${ap.apto}`);
+      showToast(`Guardado ${ap.nivelLabel} ${ap.apto}`);return true;
     }
 
     function exportCSV() {
@@ -2467,9 +2403,14 @@ document.addEventListener('keydown', function(e) {
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.apartamentos) && parsed.apartamentos.length === 168) {
-            state = parsed;
-            saveState();
+          if(valid5(parsed)){
+            if(!confirm('¿Reemplazar los datos locales con este respaldo? Exportá una copia privada antes de continuar.'))return
+            if(parsed.interno5){
+              const q=parsed.interno5
+              if(!Array.isArray(q.records)||!Array.isArray(q.log)||!q.notes||!q.records.every(r=>/^(CC|IMP)-\d+$/.test(r.id)&&keys5[r.type]?.includes?.(r.status)&&/^\d{4}-\d\d-\d\d$/.test(r.date)))throw Error()
+              local5=q;delete parsed.interno5
+            }
+            if(parsed.registros5)parsed.registros5=parsed.registros5.map(public5);state=parsed;log5('Respaldo restaurado');if(!saveState())return;
             renderAll();
             showToast('Datos JSON cargados');
           } else {
@@ -2510,7 +2451,7 @@ document.addEventListener('keydown', function(e) {
     const workColors = {losa:'#1d4ed8', ac:'#036b9c', divApt:'#0f766e', divInt:'#ad550c'};
     function workDetail(obj,key) {
       if(!PROCESS_FIELDS[key]) return '<b>En ejecución</b>';
-      if(!obj.procesos) return '<span class="wd-missing">Sin desglose</span>';
+      if(!obj.procesos) return '<span class="wd-missing">Avance parcial sin registrar</span>';
       const values=processValues(obj,key);
       const pct=processPct(obj,key);
       const parts=PROCESS_FIELDS[key].map(([id],i)=>{
@@ -2575,7 +2516,546 @@ document.addEventListener('keydown', function(e) {
       out.scrollTop=scroll;
     }
 
-    initSelectors();
+const id4=id=>document.getElementById(id)
+const date4=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/El_Salvador'}).format(new Date())
+const fmt4=d=>d.split('-').reverse().join('/')
+const pct4=v=>v==null?'—':Number(v.toFixed(2))+'%'
+const diff4=v=>(v>0?'+':'')+Number(v.toFixed(2))+' pp'
+const list4=()=> (Array.isArray(state.seguimiento)?state.seguimiento:[]).filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&[r.real,r.plan].every(x=>x==null||Number.isFinite(x)&&x>=0&&x<=100)).slice().sort((a,b)=>a.d.localeCompare(b.d))
+function sync4(){id4('sync4').textContent='Última sincronización · '+(localStorage.getItem(STORAGE_KEY+'_last')||'Sin registro')}
+function halls4(){
+ const rows=[]
+ for(let n=21;n>0;n--)for(const z in hallAreas){
+ const r=hallRow(n,z)||{}
+ for(const {key:k} of hallFields(z))rows.push({n,z,k,o:normalizeRubroObj(r[k])})
+ }
+ return rows
+}
+function save4(plan){
+ if(!isAdmin())return
+ const d=plan?id4('day4').value:date4(),m=computeMetrics(),old=state.seguimiento,rows=list4(),row=rows.find(x=>x.d===d)||{d}
+ if(row[plan?'plan':'real']!=null&&!confirm('¿Reemplazar el registro del '+fmt4(d)+'?'))return
+ const value=+id4('target4').value
+ if(plan&&rows.some(r=>r.plan!=null&&(r.d<d&&r.plan>value||r.d>d&&r.plan<value)))return alert('La meta acumulada debe mantener el orden de las metas anteriores y posteriores.')
+ const update=plan?{plan:value}:{finished:state.apartamentos.filter(a=>stages5.every(k=>isDone(a[k]))).length,real:+(100*m.globalWeighted).toFixed(2),etapas:[m.losaComp,m.acComp,m.divAptComp,m.divIntComp],central:halls4().filter(r=>r.z==='central'&&isDone(r.o)).length}
+ state.seguimiento=rows.filter(x=>x.d!==d).concat({...row,...update})
+ if(!saveState()){state.seguimiento=old;return}
+ render4(m);weekly5();logView5();showToast('Registro guardado en este dispositivo')
+}
+function delta4(m){
+ const prev=list4().filter(r=>r.real!=null&&r.d<date4()).pop()
+ return prev?diff4(100*m.globalWeighted-prev.real)+' desde el '+fmt4(prev.d):'Aún no hay un corte anterior'
+}
+function render4(m){
+ const rows=list4(),valid=rows.filter(r=>r.plan!=null&&r.d<=date4()),last=valid.pop()
+ const meta=last?'Meta del '+fmt4(last.d)+' · '+pct4(last.plan)+'  /  Diferencia actual '+diff4(100*m.globalWeighted-last.plan):'Sin meta vigente'
+ id4('pulse4').innerHTML='<button onclick="switchTab(\'seguimiento\')"><b>'+delta4(m)+'</b><span>'+meta+'</span><strong>Ver avance ›</strong></button>'
+ sync4()
+ id4('graph4').innerHTML=rows.length?svg4(graph4(rows,65,42,800,235),960,330):'<p>Guardá una meta o un corte para comenzar la gráfica.</p>'
+ id4('history4').innerHTML=rows.slice().reverse().map(r=>'<div class="cut4"><b>'+fmt4(r.d)+'</b><span>Meta '+pct4(r.plan)+'</span><span>Real '+pct4(r.real)+'</span><strong>'+(r.plan!=null&&r.real!=null?diff4(r.real-r.plan):'')+'</strong>'+(Number.isInteger(r.central)?'<span>Pasillo central · '+r.central+'/105</span>':'')+'</div>').join('')
+ if(!isAdmin())id4('opts4').querySelector('.admin-only input').checked=false
+ if(!isAdmin())close4()
+}
+id4('opts4').innerHTML=['Curva S','Avance por nivel','Apartamentos en ejecución','Trabajos en pasillos','Esquema de planta','Observaciones y firmas','Detalle por empresa'].map((v,i)=>'<label class="'+(i===6?'admin-only':'')+'"><input type="checkbox" id="opt4'+i+'" '+(i<6?'checked':'')+'>'+v+'</label>').join('')
+id4('floor4').innerHTML=Array.from({length:21},(_,i)=>'<option value="'+(i+1)+'">Nivel '+(i+1)+'</option>').join('')
+id4('floor4').value=selectedMapLevel
+id4('day4').value=date4()
+document.addEventListener('click',e=>{if(!e.target.closest('#tools4')||e.target.closest('#tools4 button'))id4('tools4').open=false})
+document.querySelectorAll('.table-wrap tbody').forEach(tb=>{
+ const names=Array.from(tb.closest('table').querySelectorAll('thead th'),el=>el.textContent.trim())
+ new MutationObserver(()=>{for(const row of tb.rows)for(const cell of row.cells)if(cell.colSpan===1)cell.dataset.label=names[cell.cellIndex]||''}).observe(tb,{childList:true})
+})
+const navy='102C47',blue='1759BD',green='08796E',gray='50677F',pale='EAF1F7',white='FFFFFF'
+const rect4=(x,y,w,h,c)=>({x,y,w,h,c}),txt4=(x,y,t,s=16,c=navy,b=false)=>({x,y,t:String(t),s,c,b})
+function graph4(rows,x,y,w,h){
+ const a=[],R=(...v)=>a.push(rect4(...v)),T=(...v)=>a.push(txt4(...v))
+ if(!rows.length)return [txt4(x,y,'Sin cortes ni metas registrados.')]
+ T(x,y-35,'Programado',18,blue,true);T(x+176,y-35,'Ejecutado',18,green,true)
+ for(let v=0;v<=100;v+=25){let Y=y+h-v*h/100;R(x,Y,w,1,'CFDCE6');T(x-54,Y-11,v+'%',17,gray)}
+ const first=Date.parse(rows[0].d),span=Date.parse(rows[rows.length-1].d)-first
+ const X=r=>x+(span?(Date.parse(r.d)-first)/span:.5)*w
+ let prev=-200
+ rows.forEach((r,i)=>{let u=X(r);if(i===rows.length-1||u-prev>145&&u<x+w-145){T(u-43,y+h+12,fmt4(r.d),16,gray);prev=u}})
+ for(const [key,c] of [['plan',blue],['real',green]]){
+ let p
+ for(const r of rows.filter(r=>r[key]!=null)){
+ const u=X(r),v=y+h-h*r[key]/100
+ if(p)a.push({x:p.u,y:p.v,u,v,c})
+ R(u-5,v-5,10,10,c);p={u,v}
+ }
+ }
+ return a
+}
+function svg4(a,w=960,h=540){
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="100%">'+a.map(o=>o.t!=null?'<text x="'+o.x+'" y="'+(o.y+o.s)+'" font-family="Arial,sans-serif" font-size="'+o.s+'" font-weight="'+(o.b?700:400)+'" fill="#'+o.c+'">'+esc(o.t)+'</text>':o.u!=null?'<line x1="'+o.x+'" y1="'+o.y+'" x2="'+o.u+'" y2="'+o.v+'" stroke="#'+o.c+'" stroke-width="3"/>':'<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" fill="#'+o.c+'"/>').join('')+'</svg>'
+}
+let deck4=[],index4=0
+function close4(){id4('show4').hidden=true;id4('screen4').innerHTML='';deck4=[];document.body.style.overflow=''}
+function slide4(n){index4=Math.min(deck4.length-1,Math.max(0,index4+n));id4('screen4').innerHTML=svg4(deck4[index4]);id4('num4').textContent=(index4+1)+' / '+deck4.length}
+document.addEventListener('keydown',e=>{if(id4('show4').hidden)return;if(e.key==='Escape')close4();if(e.key==='ArrowRight')slide4(1);if(e.key==='ArrowLeft')slide4(-1)})
+function build4(){
+ const pages=[],m=computeMetrics(),rows=list4().filter(r=>between5(r.d)),h=halls4(),on=i=>id4('opt4'+i).checked,internal=isAdmin()&&on(6),report=val5('report5'),floor=report==='Por nivel'?+val5('floor4'):0,focus=n=>!floor||floor===n
+ const R=(...v)=>pages[pages.length-1].push(rect4(...v)),T=(...v)=>pages[pages.length-1].push(txt4(...v))
+ const start=title=>{
+ pages.push([]);R(0,0,960,540,white);R(0,0,960,45,navy);R(0,45,960,4,green)
+ T(36,11,'PORTAL ALCALÁ    /    LUX INGENIEROS',16,white,true);T(632,11,(internal?'Uso interno':'Control de canalizado')+'    ·    '+fmt4(date4()),15,white)
+ T(36,64,title,28,navy,true);R(36,493,888,1,'D5E0EA');T(36,503,'Supervisión eléctrica    /    '+id4('syncStatusBadge').textContent.replace(/●/g,'').trim(),14,gray);T(880,501,String(pages.length).padStart(2,'0'),16,green,true)
+ }
+ function table(title,headers,data,xs,sub){
+ if(!data.length)data=[['Sin registros para esta selección.']]
+ for(let i=0;i<data.length;i+=8){
+ start(title+(data.length>8?'   ·   '+(1+i/8)+' / '+Math.ceil(data.length/8):''));T(36,107,sub,15,gray)
+ headers.forEach((t,j)=>T(xs[j],143,t,15,green,true))
+ data.slice(i,i+8).forEach((line,n)=>{const y=171+n*39;if(n%2===0)R(35,y,890,38,pale);line.forEach((t,j)=>T(xs[j],y+8,t,16,navy,j===0))})
+ }}
+ start('Informe de supervisión eléctrica')
+ R(36,122,888,134,navy);T(60,140,'PORTAL ALCALÁ',33,white,true)
+ T(60,192,report+'    /    '+(val5('number5')||'Control de obra')+(floor?'    /    Nivel '+floor:''),21,'A6EAE0',true)
+ T(36,277,'Período de registros    ·    '+period5(),16,gray)
+ T(36,312,'Situación actual de la torre',18,green,true)
+ ;(summary5(m).match(/.{1,88}(?:\s|$)|.{1,88}/g)||[]).forEach((line,i)=>T(36,343+22*i,line,16))
+ T(36,452,'Los porcentajes contractuales solo incluyen etapas completadas.',15,gray)
+ start('Avance del canalizado eléctrico')
+ const active=state.apartamentos.filter(a=>Object.keys(workNames).some(k=>isInProgress(a[k])))
+ R(36,122,326,215,navy);T(55,142,'AVANCE PONDERADO',16,'ADE4FF',true);T(55,171,pct4(m.globalWeighted*100),48,white,true)
+ R(55,254,280,8,'43627B');R(55,254,280*m.globalWeighted,8,'4ED4C2');T(55,279,delta4(m),15,white)
+ ;[m.losaComp,m.acComp,m.divAptComp,m.divIntComp].forEach((n,i)=>{let y=122+i*56;T(400,y,Object.values(workNames)[i],18,navy,true);T(700,y,n+' / 168',17,gray);T(835,y,pct4(100*n/168),17,blue,true);R(400,y+32,518,7,pale);R(400,y+32,518*n/168,7,green)})
+ T(36,355,'21 niveles    /    '+active.length+' apartamentos en ejecución    /    '+h.filter(r=>isInProgress(r.o)).length+' actividades en pasillos en ejecución',17,green,true)
+ T(36,389,'El avance ponderado incluye solo etapas completadas en los apartamentos. Los pasillos se miden por separado.',15,gray)
+ ;[['Rolando Alvarado','Ingeniero supervisor residente'],['Mauricio Márquez','Gerente del proyecto eléctrico'],['José Avelar','Técnico supervisor']].forEach(([a,b],i)=>{T(36+i*310,431,a,17,navy,true);T(36+i*310,456,b,14,gray)})
+ if(on(0)&&rows.length){
+ start('Curva S de apartamentos')
+ pages[pages.length-1].push(...graph4(rows,100,163,765,235))
+ T(36,444,rows.length?'Metas y cortes acumulados. Las líneas unen los registros disponibles.':'El historial comienza al guardar el primer corte en Avance.',16,gray)
+ }
+ if(on(1))table('Avance por nivel',['Nivel','Losa','A/C','Externas','Internas','Ponderado'],m.levels.filter(l=>focus(l.nivel)).map(l=>[l.label,...[l.losaComp,l.acComp,l.divAptComp,l.divIntComp].map(v=>v+' / 8'),pct4(l.weighted*100)]),[46,200,335,460,620,775],'Apartamentos con la etapa completada, de un total de ocho por nivel.')
+ if(on(2)){
+ let lines=[]
+ for(const a of active.filter(a=>focus(a.nivel)).slice().sort((a,b)=>b.nivel-a.nivel))for(const k in workNames){
+ const o=a[k];if(!isInProgress(o))continue
+ const vals=Object.values(processValues(o,k)),ok=vals.length&&o.procesos
+ lines.push([a.id,workNames[k],ok?pct4(processPct(o,k)):'Sin detalle',ok?vals.map((v,i)=>(k==='losa'?['Luces','Tomas','Tel.']:['Trazado','Cajeado'])[i]+' '+pct4(v)).join('   '):'En ejecución'])
+ }
+ table('Trabajos en ejecución en apartamentos',['Ubicación','Etapa','Avance','Actividades'],lines,[46,180,395,530],'Los porcentajes corresponden a la etapa en curso.')
+ }
+ if(on(3)){
+ const lines=h.filter(r=>focus(r.n)&&isInProgress(r.o)).map(r=>['Nivel '+r.n,hallAreas[r.z],hallTitles[r.k],hallValue(r.o)==null?'Sin detalle':hallText(r.o)])
+ const sub=Object.keys(hallAreas).map(z=>hallAreas[z]+'   '+h.filter(r=>focus(r.n)&&r.z===z&&isDone(r.o)).length+' / '+h.filter(r=>focus(r.n)&&r.z===z).length).join('      ·      ')
+ table('Trabajos en pasillos',['Nivel','Ubicación','Actividad','Avance'],lines,[46,175,420,797],'Completados     '+sub)
+ }
+ if(on(4)){
+ const n=+id4('floor4').value;start('Esquema de planta   /   Nivel '+n);T(36,110,'Porcentaje ponderado de cada apartamento   ·   Distribución esquemática sin escala',16,gray)
+ ;[4,3,2,1,5,6,7,8].forEach((j,i)=>{let a=state.apartamentos.find(a=>a.nivel===n&&a.id.endsWith('APT'+j)),p=a?getAptoProgress(a):0,x=36+i%4*224,y=i<4?155:333;R(x,y,215,119,p===1?'D7F4EB':pale);T(x+19,y+17,'APT '+j,17,gray,true);T(x+19,y+46,pct4(100*p),25,navy,true);R(x+19,y+93,174,6,'CBD9E6');R(x+19,y+93,174*p,6,green)})
+ R(36,283,887,41,navy);T(52,293,'Pasillo central    /    '+h.filter(r=>r.n===n&&r.z==='central'&&isDone(r.o)).length+' de 5 actividades completadas',16,white,true)
+ }
+ if(internal)table('Avance por empresa',['Empresa','Losa','A/C','Externas','Internas'],Object.entries(m.contractors).map(([k,v])=>[k,v.losa,v.ac,v.divApt,v.divInt]),[46,333,464,602,770],'Cantidad de apartamentos con etapas completadas por ejecutor.')
+ if(report==='Por nivel'||report==='Pendientes'||report==='Técnico'){
+ const data=state.apartamentos.filter(a=>focus(a.nivel)&&(report!=='Pendientes'||!stages5.every(k=>isDone(a[k])))).map(a=>[a.id,...stages5.map(k=>pct4(stage5(a,k))),pct4(100*getAptoProgress(a))])
+ table('Detalle por apartamento',['Código','Losa','A/C','Externas','Internas','Global'],data,[42,198,347,479,623,786],'El guion indica una etapa en ejecución sin porcentaje registrado.')
+ }
+ if(report==='Semanal')table('Cortes semanales',['Fecha','Meta','Ejecutado','Diferencia','Pasillo central'],rows.map(r=>[fmt4(r.d),pct4(r.plan),pct4(r.real),r.real!=null&&r.plan!=null?diff4(r.real-r.plan):'—',r.central!=null?r.central+' / 105':'—']),[46,236,376,536,724],'Registros guardados durante el período seleccionado.')
+ for(const [i,k] of [[7,'IMP'],[8,'CC']])if(on(i))pages.push(...recordPages5(k,records5(k).filter(r=>between5(r.date)&&focus(r.level)&&(report!=='Pendientes'||!closed5(r)))))
+ if(on(5)){
+ start('Observaciones y próximos trabajos')
+ ;['note4','next4'].forEach((id,i)=>{const y=119+i*140;T(36,y,i?'Próximos trabajos':'Observaciones',18,green,true)
+ const lines=(id4(id).value.trim()||'Sin registro.').replace(/\s+/g,' ').match(/.{1,86}(?:\s|$)|.{1,86}/g)
+ lines.forEach((v,j)=>T(36,y+31+j*20,v,15,navy))})
+ ;['Rolando Alvarado','Mauricio Márquez','José Avelar'].forEach((v,i)=>{R(36+i*304,438,248,1,gray);T(36+i*304,449,v,16,navy,true)})
+ }
+ return pages
+}
+function pdf4(pages){
+ const objs=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>']
+ const num=n=>+n.toFixed(3),color=c=>c.match(/../g).map(x=>num(parseInt(x,16)/255)).join(' ')
+ const hex=t=>Array.from(t,ch=>{const n=ch.codePointAt(0);return (n<256?n:({'–':150,'—':151,'“':147,'”':148,'’':146,'•':149}[ch]||63)).toString(16).padStart(2,'0')}).join('')
+ const ids=[]
+ for(const page of pages){
+ const data=page.map(o=>{const c=color(o.c),x=num(o.x),y=num(540-o.y)
+ if(o.t!=null)return c+' rg BT /F'+(o.b?2:1)+' '+o.s+' Tf '+x+' '+num(y-o.s)+' Td <'+hex(o.t)+'> Tj ET'
+ if(o.u!=null)return c+' RG 3 w '+x+' '+y+' m '+num(o.u)+' '+num(540-o.v)+' l S'
+ return c+' rg '+x+' '+num(y-o.h)+' '+num(o.w)+' '+num(o.h)+' re f'
+ }).join('\n')+'\n'
+ const n=objs.length;ids.push(n+' 0 R')
+ objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(n+1)+' 0 R >>','<< /Length '+data.length+' >>\nstream\n'+data+'endstream')
+ }
+ objs[2]='<< /Type /Pages /Count '+ids.length+' /Kids ['+ids.join(' ')+'] >>'
+ let s='%PDF-1.4\n',xref='xref\n0 '+objs.length+'\n0000000000 65535 f \n'
+ for(let i=1;i<objs.length;i++){xref+=String(s.length).padStart(10,'0')+' 00000 n \n';s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
+ return new Blob([s+xref+'trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+s.length+'\n%%EOF'],{type:'application/pdf'})
+}
+async function ppt4(pages){
+ if(!window.PptxGenJS)await new Promise((ok,fail)=>{let el=document.createElement('script');el.onload=ok;el.onerror=fail;el.src='./slides.js';document.head.appendChild(el)})
+ const p=new window.PptxGenJS();p.layout='LAYOUT_WIDE';p.author='LUX Ingenieros';p.title='Portal Alcalá'
+ for(const page of pages){
+ const slide=p.addSlide()
+ for(const o of page){
+ const x=o.x/72,y=o.y/72
+ if(o.t!=null)slide.addText(o.t,{x,y:y+.01,w:(950-o.x)/72,h:o.s*1.28/72,fontFace:'Arial',fontSize:o.s,color:o.c,bold:o.b,margin:0,wrap:false,paraSpaceAfter:0,paraSpaceBefore:0,valign:'middle'})
+ else if(o.u!=null)slide.addShape('line',{x,y:Math.min(o.y,o.v)/72,w:(o.u-o.x)/72,h:Math.abs(o.v-o.y)/72,flipV:o.v<o.y,line:{color:o.c,width:3}})
+ else if(o.w>0)slide.addShape('rect',{x,y,w:o.w/72,h:o.h/72,line:{transparency:100},fill:{color:o.c}})
+ }
+ }
+ return p.write({outputType:'blob'})
+}
+async function output4(mode){
+ const status=id4('result4')
+ try{
+ if(val5('from5')&&val5('until5')&&val5('from5')>val5('until5'))return alert('Revisá el período.');const pages=build4()
+ if(mode==='show'){deck4=pages;index4=0;id4('show4').hidden=false;document.body.style.overflow='hidden';slide4(0);return}
+ status.textContent='Preparando informe…'
+ const file=mode==='pdf'?pdf4(pages):await ppt4(pages)
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='Alcala_'+date4()+'.'+mode;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ status.textContent='Informe generado · '+pages.length+' páginas'
+ }catch(e){console.error(e);status.textContent='No se pudo generar el archivo. Recargá la página y verificá los datos.'}
+}
+
+// Stored OOXML parts. No external service required.
+class SheetZip {
+ constructor(){this.parts=[]}
+ folder(){return this}
+ file(name,data){this.parts.push([name,data]);return this}
+ async generateAsync(){
+ const enc=new TextEncoder(),word=v=>[v&255,(v>>>8)&255],long=v=>[...word(v),...word(v>>>16)],bytes=a=>new Uint8Array(a)
+ let files=[],directory=[],pos=0,size=0
+ for(const [name,data] of this.parts){
+ const n=enc.encode(name),d=enc.encode(data);let c=-1
+ for(let b of d){c^=b;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}
+ const info=[20,0,0,8,0,0,0,0,33,0,...long(~c),...long(d.length),...long(d.length),...word(n.length),0,0]
+ const h=bytes([80,75,3,4,...info,...n]),k=bytes([80,75,1,2,20,0,...info,...long(0),...long(0),0,0,...long(pos),...n])
+ files.push(h,d);directory.push(k);pos+=h.length+d.length;size+=k.length
+ }
+ const count=word(directory.length)
+ return new Blob([...files,...directory,bytes([80,75,5,6,...long(0),...count,...count,...long(size),...long(pos),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+ }
+}
+
+// Seguimiento de obra. Las notas, evidencias y el historial solo viajan en el respaldo interno.
+const el5=id4, stages5=Object.keys(workNames), key5=STORAGE_KEY+'_local5', pad5=n=>String(n).padStart(2,'0')
+const esc5=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const apt5=(n,a)=>'N'+pad5(n)+'-APT'+a
+const lev5=n=>'Nivel '+pad5(n)
+const days5=(a,b=date4())=>Math.floor((Date.parse(b)-Date.parse(a))/86400000)
+const opts5=(a,x)=>a.map(v=>'<option '+(v==x?'selected':'')+'>'+esc5(v)+'</option>').join('')
+const range5=n=>Array.from({length:n},(_,i)=>i+1)
+const buttons5=(s,fn,primary=false)=>'<button type="button" class="btn '+(primary?'btn-primary':'btn-light')+'" onclick="'+fn+'">'+esc5(s)+'</button>'
+const keys5={CC:['Solicitado','En evaluación','Aprobado','En ejecución','Ejecutado','Rechazado','Cancelado'],IMP:['Abierto','En gestión','En revisión','Resuelto','Cancelado']}
+const closed5=r=>['Ejecutado','Cancelado','Rechazado','Resuelto'].includes(r.status)
+const approved5=r=>['Aprobado','En ejecución','Ejecutado'].includes(r.status)
+const where5=r=>r.apt?apt5(r.level,r.apt):lev5(r.level)+' · '+r.zone
+const finished5=r=>r.end||date4()
+const modes5=['resumen','niveles','mapa','matriz','detalle','pasillos','seguimiento','informes','cambios','impedimentos','bitacora','configuracion','ayuda']
+const labels5=['Resumen ejecutivo','Avance por nivel','Plano interactivo','Matriz de avance','Apartamentos','Pasillos y áreas comunes','Seguimiento semanal','Centro de informes','Control de cambios','Impedimentos','Bitácora','Configuración','Ayuda y metodología']
+const val5=k=>el5(k)?.value||''
+function readLocal5(){try{return JSON.parse(localStorage.getItem(key5)||'null')}catch(e){return null}}
+let local5=readLocal5()||{records:[],notes:{},log:[]}
+let baseline5=JSON.stringify(state),pending5=false,edit5='',zoom5=1,filter5='Todos',draft5=null
+function records5(type){
+ const visible=(state.registros5||[]).filter(r=>r.type===type&&(type==='IMP'||approved5(r)))
+ if(!isAdmin())return visible.map(public5)
+ const all=new Map(local5.records.filter(r=>r.type===type&&(type==='CC'&&!approved5(r)||visible.some(x=>x.id===r.id))).map(r=>[r.id,r]))
+ for(const r of visible){const old=all.get(r.id);all.set(r.id,{...old,...r})}
+ return [...all.values()].sort((a,b)=>b.id.localeCompare(a.id))
+}
+function public5(r){
+ const {id,type,level,apt,zone,area,stage,status,date,approval,end,description,priority,deadline}=r
+ return {id,type,level,apt,zone,area,stage,status,date,approval,end,description,priority,deadline}
+}
+function valid5(data){
+ if(!data||!data.weights||!Array.isArray(data.apartamentos)||Math.abs(['losa','ac','divAptos','divInternas'].reduce((s,k)=>s+data.weights[k],0)-1)>.0001)return false
+ if(data.texts&&Object.values(data.texts).some(v=>typeof v!=='string'||/[<>]/.test(v)))return false
+ if(data.apartamentos.some(x=>!x||typeof x!=='object'||[x.apto,x.sector,x.nivelLabel].some(v=>typeof v!=='string'||/[<>]/.test(v))||stages5.some(k=>!x[k]||[x[k].ejec,x[k].ini,x[k].fin,x[k].est].some(v=>/[<>"']/.test(v||'')))))return false
+ return data&&data.weights&&['losa','ac','divAptos','divInternas'].every(k=>Number.isFinite(data.weights[k])&&data.weights[k]>=0&&data.weights[k]<=1)&&Array.isArray(data.apartamentos)&&data.apartamentos.length===168&&new Set(data.apartamentos.map(a=>a.id)).size===168&&data.apartamentos.every(a=>a&&/^N(0[1-9]|1[0-9]|2[01])-APT[1-8]$/.test(a.id)&&a.nivel===Number(a.id.slice(1,3))&&stages5.every(k=>a[k]&&typeof a[k]==='object'))&&(!data.registros5||Array.isArray(data.registros5)&&data.registros5.every(r=>r&&/^(CC|IMP)-\d+$/.test(r.id)&&keys5[r.type]?.includes?.(r.status)&&range5(21).includes(+r.level)&&/^\d{4}-\d\d-\d\d$/.test(r.date)))
+}
+function log5(note){
+ local5.log.unshift({when:new Date().toISOString(),note})
+}
+function audit5(before,after){
+ const diff=(a,b)=>JSON.stringify(a)!==JSON.stringify(b)
+ const details=(a,b,name)=>{
+ const result=[]
+ for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){
+ let u=a?.[k],v=b?.[k]
+ if(diff(u,v))result.push(({est:'Estado',ejec:'Empresa',ini:'Inicio',fin:'Fin',dias:'Duración',procesos:'Procesos',pct:'Porcentaje',due5:'Fecha prevista',review5:'Revisión'}[k]||k)+' '+(typeof u==='object'?JSON.stringify(u):u??'—')+' → '+(typeof v==='object'?JSON.stringify(v):v??'—'))
+ }
+ if(result.length)log5(name+' · '+result.join(' · '))
+ }
+ for(const a of after.apartamentos){const prev=before.apartamentos.find(b=>b.id===a.id);for(const k of stages5)if(diff(prev?.[k],a[k]))details(prev?.[k],a[k],a.id+' · '+workNames[k])}
+ for(const n of range5(21))for(const z in hallAreas){
+ const pick=data=>z==='central'?data.pasillos?.find(v=>v.nivel===n):data.extraZones?.[n]?.[z]
+ for(const {key:k} of hallFields(z))if(pick(before)&&diff(pick(before)?.[k],pick(after)?.[k]))details(normalizeRubroObj(pick(before)?.[k]),normalizeRubroObj(pick(after)?.[k]),lev5(n)+' · '+hallAreas[z]+' · '+hallTitles[k])
+ }
+ for(const k of ['weights','texts','seguimiento','mapZonesConfig'])if(diff(before[k],after[k]))details(before[k],after[k],{weights:'Ponderaciones',texts:'Textos',seguimiento:'Cortes y metas',mapZonesConfig:'Plano'}[k])
+}
+function persist5(){
+ if(!isAdmin())return false
+ const old=localStorage.getItem(key5)
+ if((old||'')!==(lastLocal5||'')){state=JSON.parse(baseline5);local5=JSON.parse(lastLocal5||'null')||{log:[],notes:{},records:[]};alert('Hay modificaciones en otra pestaña. Recargá la página antes de editar.');return false}
+ try{
+ audit5(JSON.parse(baseline5),state)
+ const data=JSON.stringify(local5)
+ localStorage.setItem(key5,data)
+ if(!saveBase5())throw Error()
+ lastLocal5=data;baseline5=JSON.stringify(state)
+ return true
+ }catch(e){if(old)localStorage.setItem(key5,old);else localStorage.removeItem(key5)
+ local5=JSON.parse(old||'null')||{records:[],notes:{},log:[]};state=JSON.parse(baseline5)
+ alert('No se guardó el cambio. Revisá el espacio disponible y descargá un respaldo.');return false}
+}
+let lastLocal5=localStorage.getItem(key5)
+function saveState(){return persist5()}
+const impacts5=['Materiales adicionales','Mano de obra adicional','Retrabajo','Plazo de ejecución','Actualización de planos','Costo adicional']
+const names5={date:'Fecha de solicitud',level:'Nivel',zone:'Ubicación',apt:'Apartamento',area:'Área',stage:'Actividad o especialidad',status:'Estado',description:'Descripción para el equipo',original:'Condición original',requested:'Solicitante',channel:'Medio de solicitud',owner:'Responsable',approval:'Fecha de aprobación',deadline:'Fecha prevista',end:'Fecha de cierre',note:'Observaciones internas',drawing:'Plano',revision:'Revisión',meeting:'Minuta',email:'Referencia de correo',url:'Enlace a evidencia',received:'Recepción de instrucciones',cost:'Costo adicional (USD)',priority:'Prioridad',decision:'Resolución'}
+function form5(type,code='',aid=''){
+ if(!isAdmin())return
+ const cc=type==='CC',old=records5(type).find(x=>x.id===code)
+ const next=Math.max(0,...records5(type).concat(local5.records.filter(x=>x.type===type)).map(x=>+x.id.split('-')[1]))+1
+ const r=old||{id:type+'-'+String(next).padStart(3,'0'),type,date:date4(),level:aid?+aid.slice(1,3):selectedMapLevel,zone:aid?'Apartamento':'Nivel completo',apt:aid?aid.slice(-1):'',priority:'Media',status:keys5[type][0]}
+ draft5=r
+ function field(k,kind='text',required=false,label=names5[k]){
+ let attrs=' name="'+k+'" '+(required?'required ':'')+'id="r5'+k+'" ',v=esc5(r[k])
+ return '<label>'+label+(required?' *':'')+(Array.isArray(kind)?'<select '+attrs+'>'+opts5(kind,r[k])+'</select>':kind==='area'?'<textarea maxlength="800" '+attrs+'>'+v+'</textarea>':'<input '+attrs+'type="'+kind+'" maxlength="140" '+(kind==='number'?'min="0" step="0.01"':'')+' value="'+v+'">')+'</label>'
+ }
+ el5('title5').textContent=r.id+' · '+(cc?'Cambio solicitado':'Impedimento')
+ el5('fields5').innerHTML='<p class="wide5">Los campos con * son obligatorios. '+(cc?'La ubicación, descripción, actividad y fechas se comparten al aprobar el cambio.':'La ubicación, actividad, descripción, prioridad y fechas serán visibles en el resumen compartido.')+'</p>'+
+ field('date','date',true,cc?names5.date:'Fecha de registro')+field('status',keys5[type],true)+field('level',range5(21),true)+field('zone',['Nivel completo','Apartamento','Pasillo central','Sector Norte','Sector Sur','Área común'],true)+field('apt',range5(8))+field('area')+field('stage','text',true)+field('deadline','date')+
+ (cc?field('approval','date'):field('priority',['Alta','Media','Baja']))+field('end','date',false,cc?'Fecha de ejecución o cierre':'Fecha de resolución')+field('description','area',true,cc?'Modificación solicitada':'Impedimento')+
+ '<h3 class="wide5">Datos internos · Solo en este navegador y el respaldo privado</h3>'+field('owner','text',true)+(cc?field('requested','text',true)+field('channel',['Reunión de obra','Correo electrónico','Plano','Mensaje','Verbal','Otro'])+field('original','area')+field('received','date')+field('drawing')+field('revision')+field('meeting')+field('email')+field('cost','number')+
+ '<fieldset class="wide5"><legend>Impacto del cambio</legend>'+impacts5.map((s,i)=>'<label><input type="checkbox" name="impact" value="'+i+'" '+(r.impact?.includes(String(i))?'checked':'')+'>'+s+'</label>').join('')+'</fieldset>':'')+
+ field('url','url')+field('decision','area')+field('note','area')
+ const toggle=()=>{el5('r5apt').disabled=val5('r5zone')!=='Apartamento';el5('r5apt').parentNode.hidden=el5('r5apt').disabled}
+ el5('r5zone').onchange=toggle;toggle()
+ el5('r5status').onchange=()=>{const v={status:val5('r5status')};if(cc&&!approved5(v))el5('r5approval').value='';if(!closed5(v))el5('r5end').value=''}
+ pending5=false;el5('record5').classList.add('open');el5('fields5').scrollTop=0
+}
+function cancel5(){if(!pending5||confirm('¿Descartar las modificaciones sin guardar?')){pending5=false;el5('record5').classList.remove('open')}}
+function submit5(e){
+ e.preventDefault();if(!isAdmin()||!draft5)return
+ const f=new FormData(e.target),r={id:draft5.id,type:draft5.type}
+ for(const [k,v] of f)if(k!=='impact')r[k]=v.trim()
+ r.impact=f.getAll('impact');r.level=+r.level
+ if(!r.description||!r.owner||!r.stage||r.type==='CC'&&!r.requested)return alert('Completá los campos obligatorios.')
+ if(r.date>date4()||[r.approval,r.end,r.received].some(d=>d&&d>date4())||[r.approval,r.deadline,r.end].some(d=>d&&d<r.date)||r.end&&r.approval&&r.end<r.approval)return alert('Revisá el orden de las fechas. Solo la fecha prevista puede ser futura.')
+ if(r.type==='CC'&&approved5(r)!==!!r.approval)return alert('La aprobación requiere una fecha y un estado aprobado, en ejecución o ejecutado.')
+ if(closed5(r)!==!!r.end)return alert('Indicá la fecha de cierre solo para solicitudes finalizadas, rechazadas o canceladas.')
+ if(r.url&&!/^https:\/\//i.test(r.url))return alert('El enlace debe comenzar con https://')
+ const changed=Object.keys({...draft5,...r}).filter(k=>JSON.stringify(draft5[k])!==JSON.stringify(r[k])).map(k=>(names5[k]||'Impactos')+' '+(draft5[k]||'—')+' → '+(r[k]||'—'))
+ log5(r.id+' · '+where5(r)+' · '+r.status+' · '+changed.join(' · '))
+ local5.records=local5.records.filter(x=>x.id!==r.id).concat(r)
+ state.registros5=(state.registros5||[]).filter(x=>x.id!==r.id)
+ if(r.type==='IMP'||approved5(r))state.registros5.push(public5(r))
+ if(!saveState())return
+ pending5=false;cancel5();renderAll();showToast(r.id+' guardado')
+}
+function filtered5(type){
+ const get=s=>val5(type+s)
+ return records5(type).filter(r=>(!get('N')||+get('N')===r.level)&&(!get('A')||get('A')==r.apt)&&(!get('S')||r.status===get('S'))&&(!get('F')||r.date>=get('F'))&&(!get('T')||r.date<=get('T'))&&[r.description,r.stage,r.id,r.area,where5(r)].join(' ').toLowerCase().includes(get('Q').trim().toLowerCase()))
+}
+function recordView5(t){
+ const cc=t==='CC',v=el5('view-'+(cc?'cambios':'impedimentos'))
+ v.innerHTML='<div class="panel"><div class="head5"><div><h1>'+(cc?'Control de cambios':'Impedimentos de obra')+'</h1><p>'+(cc?'Las solicitudes del cliente se registran aparte del avance contractual. La vista compartida solo incluye cambios autorizados.':'Registrá las causas que impiden avanzar y la fecha de resolución.')+'</p></div><div class="admin-only">'+buttons5(cc?'Nueva solicitud':'Nuevo impedimento',"form5('"+t+"')",true)+'</div></div><div id="'+t+'stats" class="stats5"></div><div class="filters5" oninput="listRecords5(\''+t+'\')">'+
+ '<label>Buscar<input type="search" placeholder="Código o actividad" id="'+t+'Q"></label>'+[['N','Nivel',range5(21)],['A','Apartamento',range5(8)],['S','Estado',keys5[t]]].map(([k,l,a])=>'<label>'+l+'<select id="'+t+k+'"><option value="">Todos</option>'+opts5(a)+'</select></label>').join('')+
+ '<label>Desde<input id="'+t+'F" type="date"></label><label>Hasta<input id="'+t+'T" type="date"></label>'+buttons5('Descargar PDF',"recordReport5('"+t+"')")+'</div><div id="'+t+'list"></div></div>'
+}
+function listRecords5(t){
+ const all=filtered5(t),cc=t==='CC'
+ const count=arr=>all.filter(r=>arr.includes(r.status)).length
+ el5(t+'stats').innerHTML=stats5(cc?[[all.length,'Solicitudes'],[count(keys5.CC.slice(0,2)),'Por aprobar'],[count(keys5.CC.slice(2,4)),'Por ejecutar'],[count(['Ejecutado']),'Ejecutadas'],[count(['Rechazado']),'Rechazadas'],[count(['Cancelado']),'Canceladas']]:[[all.length,'Registros'],[all.filter(x=>!closed5(x)).length,'Sin resolver'],[count(['Resuelto']),'Resueltos']])
+ el5(t+'list').innerHTML=all.map(r=>'<details class="entry5"><summary><b>'+esc5(r.id)+' · '+esc5(where5(r))+'</b><span>'+fmt4(r.date)+'</span><span>'+esc5(r.description)+'</span><strong class="pill5 '+(closed5(r)?'done5':r.type==='IMP'?'blocked5':'active5')+'">'+esc5(r.status)+'</strong></summary><p>'+days5(r.date,finished5(r))+' días '+(r.end?'hasta el cierre':'desde el registro')+'</p><div class="data5">'+Object.entries(names5).filter(([k])=>r[k]&&(isAdmin()||k in public5(r))).map(([k,l])=>'<div><small>'+((k==='date'&&!cc)?'Fecha de registro':l)+'</small><br>'+(k==='url'&&/^https:\/\//i.test(r[k])?'<a target="_blank" rel="noopener noreferrer" href="'+esc5(r[k])+'">Abrir evidencia</a>':esc5(/^\d{4}-\d\d-\d\d$/.test(r[k])?fmt4(r[k]):r[k]))+'</div>').join('')+'</div>'+(isAdmin()?'<p>'+esc5((r.impact||[]).map(i=>impacts5[i]).join(' · '))+'</p>'+buttons5('Editar',"form5('"+t+"','"+r.id+"')")+buttons5('Historial',"history5('"+r.id+"')"):'')+buttons5('Ver en plano',"toMap5("+r.level+","+(Number(r.apt)||0)+",'"+(['Sector Norte','Sector Sur','Pasillo central'].indexOf(r.zone))+"')")+'</details>').join('')||'<p class="empty5">Sin registros para esta selección.</p>'
+}
+function stats5(a){return a.map(([v,t])=>'<div><b>'+esc5(v)+'</b>'+esc5(t)+'</div>').join('')}
+function history5(q){el5('query5').value=q;switchTab('bitacora');logView5()}
+function logView5(){
+ const q=val5('query5').toLowerCase()
+ el5('events5').innerHTML=isAdmin()?local5.log.filter(x=>x.note.toLowerCase().includes(q)).map(x=>'<article><b>'+new Date(x.when).toLocaleString('es-SV',{timeZone:'America/El_Salvador'})+'</b><p>'+esc5(x.note)+'</p></article>').join('')||'<p>Sin movimientos registrados en este navegador.</p>':''
+}
+const overdue5=o=>!!o.due5&&!isDone(o)&&o.due5<date4()
+const stage5=(a,k)=>isDone(a[k])?100:!isInProgress(a[k])?0:a[k].procesos?processPct(a[k],k):null
+const fronts5=()=>state.apartamentos.filter(a=>stages5.some(k=>isInProgress(a[k])))
+const liveIssues5=()=>records5('IMP').filter(r=>!closed5(r))
+const affected5=(a,r)=>a.nivel===r.level&&(r.zone==='Nivel completo'||a.id===apt5(r.level,r.apt))
+function status5(a,k,blocks){
+ const keys=k==='all4'?stages5:[k]
+ if(keys.every(i=>isDone(a[i])))return ['done5','Terminado','✓']
+ if(blocks.some(r=>affected5(a,r)))return ['blocked5','Bloqueado','B']
+ if(keys.some(i=>overdue5(a[i])))return ['late5','Con retraso','!']
+ if(keys.some(i=>a[i].review5))return ['review5','En revisión','R']
+ if(keys.some(i=>isInProgress(a[i])||isDone(a[i])))return ['active5','En ejecución','●']
+ return ['wait5','Pendiente','–']
+}
+function renderMatrix(){
+ const k=val5('matrixStageSelect'),mode=val5('mode5'),limits=val5('matrixRangeSelect'),issues=liveIssues5()
+ const apts=new Map(state.apartamentos.map(a=>[a.id,a]))
+ el5('matrixLegend').innerHTML=[['done5','✓ Terminado'],['active5','● En ejecución'],['wait5','– Pendiente'],['late5','! Con retraso'],['blocked5','B Bloqueado'],['review5','R En revisión']].map(([c,t])=>'<span class="pill5 '+c+'">'+t+'</span>').join('')
+ el5('matrixGrid').innerHTML='<div class="tower5"><b>Nivel</b>'+range5(8).map(i=>'<b>A'+i+'</b>').join('')+range5(21).reverse().filter(n=>limits==='all'||(limits==='1-9'?n<=9:n>=10)).map(n=>'<button onclick="toMap5('+n+')">N'+pad5(n)+'</button>'+range5(8).map(i=>{
+ const a=apts.get(apt5(n,i)),[cls,name,symbol]=status5(a,k,issues),v=k==='all4'?100*getAptoProgress(a):stage5(a,k)
+ const ks=k==='all4'?stages5:[k],text=mode==='Porcentaje'?v===null?'s/d':Math.round(v)+'%':mode==='Empresa'&&isAdmin()?[...new Set(ks.map(i=>shortEmp(a[i].ejec)))].join('/') :mode==='Retrasos'?ks.some(i=>overdue5(a[i]))?'!':'–':symbol
+ return '<button class="'+(mode==='Retrasos'?(text==='!'?'late5':'wait5'):cls)+'" title="'+a.id+' · '+name+'" aria-label="'+a.id+' · '+name+'" onclick="openEditModal(\''+a.id+'\')">'+esc5(text)+'</button>'
+ }).join('')).join('')+'</div>'
+}
+function toMap5(n,a=1,z=-1){selectedMapLevel=n;selectedMapAptoId=['ZONE_NORTE','ZONE_SUR','PASILLO'][z]||apt5(n,a||1);switchTab('mapa');el5('mapLevelStrip').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'})}
+function mapControls5(delta){
+ zoom5=delta?Math.max(.6,Math.min(3,zoom5+delta)):1
+ const d=el5('buildingFacade');d.style.width=100*zoom5+'%';d.style.minWidth=Math.max(440,660*zoom5)+'px'
+ if(!delta){d.parentElement.scrollLeft=0;d.parentElement.scrollTop=0}
+}
+function mapInfo5(){
+ const sector={PASILLO:'Pasillo central',ZONE_NORTE:'Sector Norte',ZONE_SUR:'Sector Sur'}[selectedMapAptoId]
+ if(sector){
+  const entries=['CC','IMP'].flatMap(k=>records5(k).filter(r=>r.level===selectedMapLevel&&(r.zone===sector||r.zone==='Nivel completo')))
+  if(entries.length)el5('buildingInspector').insertAdjacentHTML('beforeend','<div class="linked5"><h3>Solicitudes e impedimentos</h3>'+entries.map(r=>'<p>'+esc5(r.id)+' · '+fmt4(r.date)+' · '+esc5(r.description)+' · '+esc5(r.status)+'</p>').join('')+'</div>')
+  return
+ }
+ const a=state.apartamentos.find(x=>x.id===selectedMapAptoId)
+ if(!a)return
+ const block=el5('buildingInspector')
+ const rows=['CC','IMP'].flatMap(k=>records5(k).filter(r=>affected5(a,r)))
+ block.insertAdjacentHTML('beforeend','<div class="linked5"><h3>Solicitudes e impedimentos</h3>'+ (rows.map(r=>'<p><b>'+esc5(r.id)+' · '+fmt4(r.date)+'</b><br>'+esc5(r.description)+' · '+esc5(r.status)+'</p>').join('')||'<p>Sin registros para esta ubicación.</p>')+buttons5('Ver actividades',"openEditModal('"+a.id+"')")+(isAdmin()?buttons5('Solicitar cambio',"form5('CC','','"+a.id+"')"):'')+'</div>')
+}
+function level5(n){
+ const group=state.apartamentos.filter(a=>a.nivel===n)
+ el5('level5').innerHTML='<div class="panel"><div class="head5"><h2>'+lev5(n)+'</h2>'+buttons5('Abrir plano','toMap5('+n+')',true)+'</div>'+group.map(a=>'<details class="entry5"><summary><b>'+a.apto+'</b><span>'+esc5(a.sector)+'</span><span>'+status5(a,'all4',liveIssues5())[1]+'</span><strong>'+pct4(getAptoProgress(a)*100)+'</strong></summary>'+stages5.map(k=>'<p>'+workNames[k]+' · '+esc5(a[k].est)+' · '+(a[k].ini?fmt4(a[k].ini):'Inicio sin registrar')+' / '+(a[k].fin?fmt4(a[k].fin):'Fin sin registrar')+(isAdmin()?' · '+esc5(a[k].ejec):'')+'</p>').join('')+buttons5('Ver actividades',"openEditModal('"+a.id+"')")+'</details>').join('')+'</div>'
+ el5('level5').scrollIntoView({block:'start'})
+}
+function apartment5(a){
+ const admin=isAdmin()
+ for(const k of stages5)el5('card_'+k).insertAdjacentHTML('beforeend','<div class="due5"><label>Fin previsto<input type="date" id="due5'+k+'" value="'+esc5(a[k].due5)+'"></label><label><input type="checkbox" id="rev5'+k+'" '+(a[k].review5?'checked':'')+'> En revisión</label>'+(overdue5(a[k])?'<b class="late5">Con retraso</b>':'')+'</div>')
+ el5('modalBody').insertAdjacentHTML('beforeend','<div class="panel">'+(admin?'<label>Observaciones internas<textarea id="notesA5" maxlength="900">'+esc5(local5.notes[a.id])+'</textarea></label>':'')+'<div class="filters5">'+buttons5('‹ Anterior','move5(-1)')+buttons5('Siguiente ›','move5(1)')+(admin?buttons5('Guardar y continuar','move5(1,true)',true):'')+'</div></div>')
+ edit5=''
+}
+function move5(dir,save=false){
+ const ids=state.apartamentos.map(a=>a.id).sort(),i=ids.indexOf(editingAptoId)
+ if(save){if(!saveModalChanges())return}else if(!closeModal())return
+ openEditModal(ids[(i+dir+ids.length)%ids.length])
+}
+function summary5(m){
+ const fs=fronts5(),hall=halls4().filter(r=>isInProgress(r.o)),ns=new Set(fs.map(a=>a.nivel))
+ return 'El avance ponderado de los 168 apartamentos es del '+pct4(m.globalWeighted*100)+'. Se completó la canalización en losa en '+m.losaComp+' apartamentos y la canalización de aire acondicionado en '+m.acComp+'. Hay '+fs.length+' apartamentos en ejecución en '+ns.size+' niveles y '+hall.length+' actividades en pasillos. Los pasillos se contabilizan por separado.'
+}
+function overview5(m){
+ const active=fronts5(),issues=liveIssues5(),changes=records5('CC').filter(r=>!closed5(r)),pct=pct4(m.globalWeighted*100)
+ const late=state.apartamentos.filter(a=>stages5.some(k=>overdue5(a[k])))
+ const nav=[['detalle',active.length,'Aptos. en ejecución'],['pasillos',halls4().filter(r=>isInProgress(r.o)).length,'Trabajos en pasillos'],['impedimentos',issues.length,'Impedimentos abiertos'],['cambios',changes.length,'Cambios por cerrar']]
+ el5('overview5').innerHTML='<div class="hero5"><div class="ring5" style="--p:'+pct+'"><b>'+pct+'</b></div><div><small>AVANCE FÍSICO · APARTAMENTOS</small><h1>Resumen ejecutivo</h1><p>'+summary5(m)+'</p></div><div class="heroActions5">'+buttons5('Preparar informe',"switchTab('informes')")+buttons5('Cómo se calcula',"switchTab('ayuda')")+'</div></div><div class="navStats5">'+nav.map(([t,n,l])=>'<button onclick="switchTab(\''+t+'\')"><b>'+n+'</b>'+l+' <span>↗</span></button>').join('')+'</div>'
+ el5('attention5').innerHTML='<h2>¿Dónde estamos trabajando?</h2><p>'+late.length+' apartamentos con fecha prevista vencida · '+state.apartamentos.filter(a=>!getAptoProgress(a)&&!active.includes(a)).length+' sin iniciar.</p>'+issues.slice(0,3).map(r=>'<p class="alert5">'+esc5(where5(r))+' · '+esc5(r.description)+'</p>').join('')
+ el5('stageBars5').innerHTML=[m.losaComp,m.acComp,m.divAptComp,m.divIntComp].map((v,i)=>'<button onclick="el5(\'matrixStageSelect\').value=\''+stages5[i]+'\';switchTab(\'matriz\')"><b>'+Object.values(workNames)[i]+'</b><strong>'+v+' <small>/ 168</small></strong><progress value="'+v+'" max="168"></progress><span>'+pct4(100*v/168)+' completado</span></button>').join('')
+}
+function weekly5(){
+ const rows=list4().filter(x=>x.real!=null),b=rows[rows.length-1],a=rows[rows.length-2]
+ let txt='Registrá dos cortes en fechas distintas para calcular el ritmo semanal.'
+ if(a&&b){
+ const days=days5(a.d,b.d),speed=(b.real-a.real)/days
+ txt='Del '+fmt4(a.d)+' al '+fmt4(b.d)+' · '+diff4(b.real-a.real)+' en '+days+' días. Ritmo equivalente por semana de '+diff4(speed*7)+'.'
+ if(b.real>=100)txt+=' Meta alcanzada.'
+ else if(rows.length>=3&&days5(rows[0].d,b.d)>=14&&speed>0){
+ const rate=(b.real-rows[0].real)/days5(rows[0].d,b.d)
+ if(rate>0)txt+=' Fin estimado al ritmo medio registrado · '+fmt4(new Date(Date.parse(b.d)+Math.ceil((100-b.real)/rate)*86400000).toISOString().slice(0,10))+'.'
+ }else txt+=' La proyección requiere tres cortes, al menos 14 días y un ritmo positivo.'
+ if(a.etapas&&b.etapas)txt+='<div class="stats5">'+stats5(b.etapas.map((v,i)=>[v-a.etapas[i],Object.values(workNames)[i]+' · variación neta']))+'</div>'
+ if(a.finished!=null&&b.finished!=null)txt+='<p>Variación de apartamentos terminados · '+(b.finished-a.finished)+'</p>'
+ }
+ el5('weekly5').innerHTML=txt
+}
+function hallsOverview5(){
+ const all=halls4()
+ el5('areas5').innerHTML=Object.keys(hallAreas).map(z=>{
+ const rows=all.filter(x=>x.z===z)
+ return '<details class="entry5"><summary><b>'+hallAreas[z]+'</b><strong>'+rows.filter(x=>isDone(x.o)).length+' / '+rows.length+'</strong><span>Actividades terminadas</span><span>Ver niveles</span></summary>'+range5(21).map(n=>'<div class="cut4">'+buttons5(lev5(n),"hallMap("+n+",'"+z+"')")+'<span>'+ (rows.filter(x=>x.n===n&&!isDone(x.o)).map(x=>hallTitles[x.k]+' · '+hallText(x.o)).join(' / ')||'Completado')+'</span>'+(isAdmin()?buttons5('Editar',(z==='central'?'openPasilloModal':'openSectoresModal')+'('+n+')'):'')+'</div>').join('')+'</details>'
+ }).join('')
+}
+function refresh5(m){
+ if(!isAdmin()&&['bitacora','configuracion'].includes(document.body.dataset.page))switchTab('resumen')
+ if(!isAdmin()){el5('fields5').textContent='';if(!editingAptoId)el5('modalBody').textContent='';el5('mode5').value=val5('mode5')==='Empresa'?'Estado':val5('mode5');el5('record5').classList.remove('open');el5('level5').innerHTML='';if(val5('report5')==='Por empresa'){el5('report5').value='Ejecutivo';preset5()}}
+ overview5(m);weekly5();hallsOverview5();listRecords5('CC');listRecords5('IMP');logView5()
+ el5('method5').innerHTML=stats5(['losa','ac','divAptos','divInternas'].map((k,i)=>[pct4(100*state.weights[k]),Object.values(workNames)[i]]))
+ el5('saved5').textContent=localStorage.getItem(STORAGE_KEY+'_last')||'Sin sincronización registrada'
+}
+const between5=d=>(!val5('from5')||d>=val5('from5'))&&(!val5('until5')||d<=val5('until5'))
+const period5=()=>!val5('from5')&&!val5('until5')?'Todos los registros':[val5('from5'),val5('until5')].map(d=>d?fmt4(d):'Sin límite').join(' a ')
+function preset5(){
+ const indexes={'Ejecutivo':[0,4,5],'Técnico':[0,1,2,3,4,5,7,8],'Semanal':[0,2,3,5,7,8],'Por empresa':[5,6],'Por nivel':[2,3,4,5,7,8],'Pendientes':[2,3,5,7],'Cambios del cliente':[5,8],'Impedimentos':[5,7]}[val5('report5')]
+ for(let i=0;i<=8;i++)el5('opt4'+i).checked=indexes.includes(i)
+ if(val5('report5')==='Semanal'){el5('until5').value=date4();el5('from5').value=new Date(Date.parse(date4())-6*86400000).toISOString().slice(0,10)}
+ else el5('until5').value=el5('from5').value=''
+}
+function download5(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function privateBackup5(){
+ if(isAdmin())download5(new Blob([JSON.stringify({...state,interno5:local5},null,2)],{type:'application/json'}),'PRIVADO_Alcala_'+date4()+'.json')
+}
+function recordPages5(type,data){
+ const title=type==='CC'?'Cambios solicitados por el cliente':'Impedimentos de obra',result=[]
+ for(const r of data.length?data:[null]){
+ const page=[rect4(0,0,960,540,white),rect4(0,0,960,54,navy),txt4(38,15,'LUX INGENIEROS     /     PORTAL ALCALÁ',17,white,true),txt4(790,15,fmt4(date4()),16,white),txt4(38,75,title,25,navy,true)]
+ if(r){
+ page.push(txt4(38,121,r.id+'    /    '+where5(r)+'    /    '+r.status,19,green,true),txt4(38,164,'Registro   '+fmt4(r.date)+'      Aprobación   '+(r.approval?fmt4(r.approval):'—')+'      Cierre   '+(r.end?fmt4(r.end):'—')+'      Días   '+days5(r.date,finished5(r)),16,gray))
+ const content=[r.area,r.stage,r.description].filter(Boolean).join('   /   ').replace(/\s+/g,' ')
+ ;(content.match(/.{1,89}(?:\s|$)|.{1,89}/g)||[]).forEach((t,i)=>page.push(txt4(38,198+16*i,t,14)))
+ }else page.push(txt4(38,150,'Sin registros para los filtros seleccionados.'))
+ ;['Supervisión de obra','Cliente o representante'].forEach((v,i)=>page.push(rect4(38+i*465,462,330,1,gray),txt4(38+i*465,474,v,15,gray)))
+ result.push(page)}
+ return result
+}
+function recordReport5(t){
+ if(val5(t+'F')&&val5(t+'T')&&val5(t+'F')>val5(t+'T'))return alert('Revisá las fechas del informe.')
+ download5(pdf4(recordPages5(t,filtered5(t))),t+'-Alcala-'+date4()+'.pdf')
+}
+async function excel5(){
+ if(val5('from5')&&val5('until5')&&val5('from5')>val5('until5'))return alert('Revisá el período del informe.')
+ const pages=build4(),zip=new SheetZip(),ns='http://schemas.openxmlformats.org/',main=ns+'spreadsheetml/2006/main',rels=ns+'officeDocument/2006/relationships',pack=ns+'package/2006/relationships'
+ const sheet=(name,lines)=>({name,lines})
+ const sheets=[sheet('Informe',pages.flatMap(page=>{
+ const rows={}
+ for(const o of page)if(o.t!=null)(rows[o.y]||(rows[o.y]=[])).push(o)
+ return Object.values(rows).map(row=>row.sort((a,b)=>a.x-b.x).map(o=>o.t)).concat([[]])
+ }))]
+ const floor=val5('report5')==='Por nivel'?+val5('floor4'):0,ok=n=>!floor||floor===n
+ if(el5('opt41').checked||el5('opt42').checked||floor)sheets.push(sheet('Apartamentos',[['Apartamento','Sector','Ponderado (%)','Etapa','Estado','Etapa (%)','Inicio','Fin','Fin previsto','Empresa'],...state.apartamentos.filter(a=>ok(a.nivel)).flatMap(a=>stages5.map(k=>[a.id,a.sector,+((getAptoProgress(a)*100).toFixed(2)),workNames[k],a[k].est,stage5(a,k),a[k].ini,a[k].fin,a[k].due5,el5('opt46').checked?displayCompanyName(a[k].ejec):'']))]))
+ if(el5('opt43').checked)sheets.push(sheet('Pasillos',[['Nivel','Sector','Actividad','Estado','Avance (%)'],...halls4().filter(x=>ok(x.n)).map(x=>[x.n,hallAreas[x.z],hallTitles[x.k],x.o.est,hallValue(x.o)])]))
+ if(el5('opt40').checked)sheets.push(sheet('Cortes',[['Fecha','Meta (%)','Real (%)','Pasillo central de 105'],...list4().filter(x=>between5(x.d)).map(x=>[x.d,x.plan,x.real,x.central])]))
+ for(const [i,k] of [[7,'IMP'],[8,'CC']])if(el5('opt4'+i).checked)sheets.push(sheet(k,[['Código','Fecha','Ubicación','Actividad','Descripción','Estado','Aprobación','Cierre','Días'],...records5(k).filter(r=>ok(r.level)&&between5(r.date)).map(r=>[r.id,r.date,where5(r),r.stage,r.description,r.status,r.approval,r.end,days5(r.date,finished5(r))])]))
+ const xml='<?xml version="1.0" encoding="UTF-8"?>',put=(file,v)=>zip.file(file,xml+v)
+ const rel=(i,target,t)=>'<Relationship Id="rId'+i+'" Type="'+rels+'/'+t+'" Target="'+target+'"/>'
+ put('_rels/.rels','<Relationships xmlns="'+pack+'">'+rel(1,'xl/workbook.xml','officeDocument')+'</Relationships>')
+ put('xl/workbook.xml','<workbook xmlns="'+main+'" xmlns:r="'+rels+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+s.name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')
+ put('xl/_rels/workbook.xml.rels','<Relationships xmlns="'+pack+'">'+sheets.map((s,i)=>rel(i+1,'worksheets/sheet'+(i+1)+'.xml','worksheet')).join('')+'</Relationships>')
+ put('[Content_Types].xml','<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')
+ sheets.forEach(({lines},i)=>put('xl/worksheets/sheet'+(i+1)+'.xml','<worksheet xmlns="'+main+'"><cols><col min="1" max="1" width="'+(i?22:82)+'" customWidth="1"/><col min="2" max="12" width="28" customWidth="1"/></cols><sheetData>'+lines.map(row=>'<row>'+row.map(v=>typeof v==='number'?'<c><v>'+v+'</v></c>':'<c t="inlineStr"><is><t>'+esc5(v).replace(/[\x00-\x08\x0B-\x1F]/g,'')+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>'))
+ download5(await zip.generateAsync(),'Alcala_'+date4()+'.xlsx')
+}
+function init5(){
+ el5('matrixRangeSelect').value='all';el5('matrixStageSelect').value='all4'
+ recordView5('CC');recordView5('IMP')
+ el5('opts4').insertAdjacentHTML('beforeend','<label><input type="checkbox" id="opt47">Impedimentos</label><label><input type="checkbox" id="opt48">Control de cambios</label>')
+ preset5()
+ el5('record5').oninput=()=>pending5=true
+ el5('modalBody').addEventListener('input',()=>{if(editingAptoId)edit5=editingAptoId})
+ window.addEventListener('beforeunload',e=>{if(pending5||edit5||[...dirty5].length){e.preventDefault();e.returnValue=''}})
+ for(const id of ['sectoresModal','pasilloModal'])el5(id).addEventListener('input',()=>dirty5.add(id))
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(el5('record5').classList.contains('open'))cancel5();else if(el5('editModal').classList.contains('open'))closeModal();el5('menu5').hidden=true;el5('view-mapa').classList.remove('large5')}})
+ document.body.dataset.page='resumen'
+}
+const dirty5=new Set()
+function dismiss5(id,force){if(!force&&dirty5.has(id)&&!confirm('¿Descartar los cambios del pasillo?'))return false;dirty5.delete(id);return true}
+function navigate5(t){
+ if(t==='configuracion')el5('saved5').textContent=localStorage.getItem(STORAGE_KEY+'_last')||'Sin sincronización registrada'
+ el5('menu5').hidden=true
+ document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('chosen',x.dataset.go===t))
+ el5('view-mapa').classList.remove('large5')
+ if(t==='configuracion'||t==='bitacora')logView5()
+}
+function progressColor5(a){const p=getAptoProgress(a),v=p>=.9999?'#007763':p>=.75?'#008d9c':p>0?'#2464d4':'#8293a6';return {fill:v,stroke:v}}
+function setup5(){
+ init5()
+ const cfg=el5('settings5')
+ const w=el5('weightsForm').closest('.panel')
+ cfg.appendChild(w);w.insertAdjacentHTML('beforeend',buttons5('Aplicar ponderaciones','updateWeight(true)',true))
+ const a=document.querySelector('#view-resumen .two-col')
+ if(a)a.style.gridTemplateColumns='1fr'
+}
+
+    initSelectors();setup5();
     renderAll();
     updateSyncBadge('local', '● Cargando nube...');
     fetchRemoteJSON(true);
