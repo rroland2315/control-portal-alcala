@@ -1251,28 +1251,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 90,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1289,28 +1306,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1327,28 +1361,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1365,28 +1416,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1403,28 +1471,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1441,28 +1526,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1479,28 +1581,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1517,28 +1636,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A ENG. ELECTRIC (LUX absorbió: A/C)"
@@ -1555,28 +1691,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1593,28 +1746,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1631,28 +1801,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1669,28 +1856,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1707,28 +1911,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1745,28 +1966,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1783,28 +2021,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -1821,28 +2076,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": "DESCUENTO A SEMATS (LUX absorbió: A/C)"
@@ -2163,28 +2435,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2201,28 +2490,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2239,28 +2545,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2277,28 +2600,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "ENG. ELECTRIC",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2315,28 +2655,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2353,28 +2710,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2391,28 +2765,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -2429,28 +2820,45 @@
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "LUX INGENIEROS",
         "est": "Completado",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "SEMATS",
         "est": "En Ejecución",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "trazado": 85,
+          "cajeado": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -7268,7 +7676,7 @@
           "est": "En Ejecución",
           "ini": "",
           "fin": "",
-          "pct": 80
+          "pct": 90
         },
         "aires": {
           "ejec": "LUX INGENIEROS",
@@ -7303,7 +7711,7 @@
           "est": "En Ejecución",
           "ini": "",
           "fin": "",
-          "pct": 90
+          "pct": 80
         },
         "emergencia": {
           "ejec": "LUX INGENIEROS",
@@ -7314,10 +7722,10 @@
         },
         "tomas": {
           "ejec": "LUX INGENIEROS",
-          "est": "Completado",
+          "est": "En Ejecución",
           "ini": "",
           "fin": "",
-          "pct": 100
+          "pct": 95
         },
         "aires": {
           "ejec": "LUX INGENIEROS",
