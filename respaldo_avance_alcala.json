@@ -7150,7 +7150,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7169,7 +7183,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7188,7 +7216,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7207,7 +7249,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7226,7 +7282,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7245,7 +7315,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7264,7 +7348,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7283,7 +7381,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Completado"
+        "aires": "Completado",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7302,7 +7414,21 @@
         "luces": "Completado",
         "emergencia": "Completado",
         "tomas": "Completado",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Completado",
+          "pct": 100,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Completado",
@@ -7321,7 +7447,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7340,7 +7480,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7359,7 +7513,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7378,7 +7546,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7397,7 +7579,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7416,7 +7612,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7435,7 +7645,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7454,7 +7678,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7473,7 +7711,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7492,7 +7744,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7511,7 +7777,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
@@ -7530,7 +7810,21 @@
         "luces": "Pendiente",
         "emergencia": "Pendiente",
         "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "aires": "Pendiente",
+        "ducto": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        },
+        "telefonia": {
+          "est": "Pendiente",
+          "pct": 0,
+          "ejec": "-",
+          "ini": "",
+          "fin": ""
+        }
       },
       "elevadores": {
         "luminarias": "Pendiente",
