@@ -7228,21 +7228,45 @@
     },
     "2": {
       "norte": {
-        "luces": "Completado",
-        "emergencia": "Completado",
-        "tomas": "Completado",
-        "aires": "Completado",
+        "luces": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 90
+        },
+        "emergencia": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "tomas": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 80
+        },
         "ducto": {
           "est": "Completado",
           "pct": 100,
-          "ejec": "-",
+          "ejec": "LUX INGENIEROS",
           "ini": "",
           "fin": ""
         },
         "telefonia": {
           "est": "Completado",
           "pct": 100,
-          "ejec": "-",
+          "ejec": "LUX INGENIEROS",
           "ini": "",
           "fin": ""
         }
@@ -7253,10 +7277,34 @@
         "aires": "Completado"
       },
       "sur": {
-        "luces": "Completado",
-        "emergencia": "Completado",
-        "tomas": "Completado",
-        "aires": "Completado"
+        "luces": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 90
+        },
+        "emergencia": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "tomas": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 80
+        }
       }
     },
     "3": {
