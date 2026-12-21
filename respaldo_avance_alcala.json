@@ -4025,32 +4025,45 @@
       "apto": "APT 4",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-19",
+        "fin": "2026-12-21",
+        "dias": 2,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -4064,14 +4077,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-18",
         "fin": "2026-12-19",
         "dias": 1,
         "procesos": {
           "luces": 100,
           "tomas": 100,
-          "telefonia": 0
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
@@ -4381,32 +4394,45 @@
       "apto": "APT 4",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "2026-12-18",
+        "fin": "2026-12-22",
+        "dias": 3,
+        "procesos": {
+          "luces": 100,
+          "tomas": 0,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -7248,7 +7274,7 @@
         "est": "En Ejecución",
         "ini": "2026-12-16",
         "fin": "",
-        "pct": 60
+        "pct": 40
       },
       "telefonia": {
         "ejec": "LUX INGENIEROS",
@@ -7819,21 +7845,45 @@
     },
     "3": {
       "norte": {
-        "luces": "Completado",
-        "emergencia": "Completado",
-        "tomas": "Completado",
-        "aires": "Completado",
+        "luces": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 90
+        },
+        "emergencia": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "tomas": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 85
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
         "ducto": {
           "est": "Completado",
           "pct": 100,
-          "ejec": "-",
+          "ejec": "LUX INGENIEROS",
           "ini": "",
           "fin": ""
         },
         "telefonia": {
           "est": "Completado",
           "pct": 100,
-          "ejec": "-",
+          "ejec": "LUX INGENIEROS",
           "ini": "",
           "fin": ""
         }
@@ -7844,10 +7894,34 @@
         "aires": "Completado"
       },
       "sur": {
-        "luces": "Completado",
-        "emergencia": "Completado",
-        "tomas": "Completado",
-        "aires": "Completado"
+        "luces": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "emergencia": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "tomas": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "Completado",
+          "ini": "",
+          "fin": "",
+          "pct": 100
+        }
       }
     },
     "4": {
