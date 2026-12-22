@@ -1,13 +1,13 @@
 {
-  "name": "Control Avance - Portal Alcalá",
-  "short_name": "Avance Alcalá",
+  "name": "Portal Alcalá · Supervisión eléctrica",
+  "short_name": "Portal Alcalá",
   "description": "Control de avance ponderado, cronología y trazabilidad por empresa — Proyecto Alcalá (LUX Ingenieros)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0F172A",
-  "theme_color": "#0F172A",
+  "theme_color": "#0B1F36",
   "icons": [
     {
       "src": "icon.svg",
