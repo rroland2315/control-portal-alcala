@@ -3733,32 +3733,45 @@
       "apto": "APT 5",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-21",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 0,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
