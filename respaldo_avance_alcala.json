@@ -3632,14 +3632,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-15",
         "fin": "",
         "dias": 4,
         "procesos": {
           "luces": 100,
           "tomas": 100,
-          "telefonia": 0
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
@@ -3683,14 +3683,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-14",
         "fin": "",
         "dias": 4,
         "procesos": {
           "luces": 100,
           "tomas": 100,
-          "telefonia": 0
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
@@ -3734,14 +3734,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-21",
         "fin": "",
         "dias": 0,
         "procesos": {
           "luces": 100,
           "tomas": 100,
-          "telefonia": 0
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
