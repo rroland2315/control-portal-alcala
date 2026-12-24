@@ -8806,6 +8806,13 @@
       1,
       1,
       1
+    ],
+    "2026-12-23": [
+      30,
+      4,
+      1,
+      1,
+      1
     ]
   },
   "attendance73": {
@@ -8830,6 +8837,23 @@
       "id": "7fedceab-1d8b-439d-a9d9-1ea59955ad73",
       "base": [
         40,
+        4,
+        1,
+        1,
+        1
+      ],
+      "abs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "2026-12-23": {
+      "id": "9f8a8584-57b2-4238-bfed-29a01c34399c",
+      "base": [
+        30,
         4,
         1,
         1,
@@ -9188,5 +9212,41 @@
       "active": false,
       "date": "2026-12-23"
     }
+  },
+  "staff6": {
+    "2026-12-21": [
+      {
+        "company": "LUX",
+        "location": "Pasillos",
+        "activity": "Ducto eléctrico",
+        "role": "Técnico",
+        "count": 3,
+        "hours": 24
+      },
+      {
+        "company": "LUX",
+        "location": "Apartamentos",
+        "activity": "Otros trabajos",
+        "role": "Técnico",
+        "count": 2,
+        "hours": 16
+      },
+      {
+        "company": "LUX",
+        "location": "General",
+        "activity": "Canalizado de apartamentos",
+        "role": "Técnico",
+        "count": 2,
+        "hours": 16
+      },
+      {
+        "company": "LUX",
+        "location": "General",
+        "activity": "Otros trabajos",
+        "role": "Técnico",
+        "count": 5,
+        "hours": 40
+      }
+    ]
   }
 }
