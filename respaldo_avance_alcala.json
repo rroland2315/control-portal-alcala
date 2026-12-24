@@ -4548,14 +4548,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "PACHECO",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-22",
-        "fin": "",
+        "fin": "2026-12-23",
         "dias": 0,
         "procesos": {
           "luces": 100,
-          "tomas": 0,
-          "telefonia": 0
+          "tomas": 100,
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
@@ -5182,7 +5182,7 @@
         "fin": "",
         "dias": 0,
         "procesos": {
-          "luces": 0,
+          "luces": 100,
           "tomas": 0,
           "telefonia": 0
         },
@@ -5309,7 +5309,7 @@
         "fin": "",
         "dias": 0,
         "procesos": {
-          "luces": 0,
+          "luces": 100,
           "tomas": 0,
           "telefonia": 0
         },
@@ -5430,32 +5430,45 @@
       "apto": "APT 5",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-23",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 0,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -8184,10 +8197,34 @@
     },
     "10": {
       "norte": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente",
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 80
+        },
         "ducto": {
           "est": "Pendiente",
           "pct": 0,
@@ -8209,18 +8246,66 @@
         "aires": "Pendiente"
       },
       "sur": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "ENG. ELECTRIC",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 80
+        }
       }
     },
     "11": {
       "norte": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente",
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 80
+        },
         "ducto": {
           "est": "Pendiente",
           "pct": 0,
@@ -8242,10 +8327,34 @@
         "aires": "Pendiente"
       },
       "sur": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        }
       }
     },
     "12": {
