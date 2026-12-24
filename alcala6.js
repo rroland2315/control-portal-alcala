@@ -1,21 +1,70 @@
 'use strict';
-var parkLevel6=1,parkZone6=0,parkAct6=0,staffDate6=date4(),privateKey6='alcala_staff_private_v6';
-const activities6=n=>['Iluminación normal · EMT','Iluminación de emergencia · EMT','Tomacorrientes · EMT','Aire acondicionado · EMT',...(n===1?['Bandeja de telefonía']:n===2?['Busway','Ducto eléctrico']:[])];
-const zones6=['Ejes 1–5 / A–D','Ejes 5–10 / A–D','Ejes 1–5 / D–H','Ejes 5–10 / D–H'];
+var parkLevel6=1,parkAct6=0,staffDate6=date4(),privateKey6='alcala_staff_private_v6';
+const activities6=n=>['Iluminación normal · EMT','Iluminación de emergencia · EMT','Tomacorrientes · EMT','Aire acondicionado · EMT',...(n===1?['Bandeja de telefonía']:n===2?['Busway','Ducto eléctrico para áreas comunes']:[])];
 const e6=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p6=(n,z,a)=>state.parking6?.[`${n}-${z}-${a}`]||{};
 const avg6=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
-const val6=(n,z,a)=>Number(p6(n,z,a).pct)||0;
-const zoneAvg6=(n,z)=>avg6(activities6(n).map((_,a)=>val6(n,z,a)));
-const parkAvg6=n=>avg6(zones6.map((_,z)=>zoneAvg6(n,z)));
+function list82(n,a){return state.areas81?.[n+'-'+a]||[]}
+function calc82(n,a){
+ const direct=state.direct84?.[n+'-'+a]
+ if(Number.isFinite(direct))return {pct:direct,filled:true}
+ const list=list82(n,a),cfg=state.scope82?.[n+'-'+a]
+ const legacy=[0,1,2,3].map(i=>p6(n,i,a)),old=legacy.some(r=>r.pct!=null)
+ const weight=list.reduce((v,r)=>v+(r.weight||0),0)
+ const missing=list.filter(r=>!r.weight).length
+ const weighted=cfg?.weighted||weight>0
+ const previous=cfg?.total?100*list.reduce((s,r)=>s+(Number(r.m)||0),0)/cfg.total:cfg?.pct??avg6(legacy.map(r=>Number(r.pct)||0))
+ const pct=weighted?list.reduce((v,r)=>v+(r.weight||0)*(r.pct||0)/100,0):previous
+ return {pct:Math.min(100,+pct.toFixed(10)),inherited:weighted||!!cfg||old,weight,missing,old:!weighted&&(!!cfg||old),filled:weighted?weight>0:!!cfg||old}
+}
+function count82(n){return activities6(n).filter((_,a)=>calc82(n,a).filled).length}
+const parkAvg6=n=>avg6(activities6(n).map((_,a)=>calc82(n,a).pct))
+var drafts84={}
+function select84(i){
+ if(i===parkAct6)return
+ if(edit81&&!confirm('¿Descartar el dibujo sin guardar?'))return
+ edit81=null;parkAct6=i;parkMapRender601()
+}
+function panel84(n){
+ const admin=isAdmin(),draft=admin?drafts84[n]||{}:{}
+ if(!admin)drafts84={}
+ return `<form class="side84" onsubmit="event.preventDefault();save84(this)">
+ <h3>Avance por especialidad</h3><small>Seleccioná una fila para ver sus marcas. Cada especialidad representa ${pct6(100/activities6(n).length)} del nivel.</small>
+ ${activities6(n).map((name,i)=>{
+ const v=calc82(n,i),value=draft[i]??+v.pct.toFixed(4)
+ return `<div class="item84 ${i===parkAct6?'on84':''}"><button type="button" aria-pressed="${i===parkAct6}" onclick="select84(${i})">${name}<small>${list82(n,i).length} áreas${v.inherited?' · Revisar valor anterior':''}</small></button>
+ ${admin?`<label><input aria-label="Avance de ${name}" type="number" min="0" max="100" step="any" required inputmode="decimal" value="${e6(value)}" oninput="(drafts84[${n}]??={})[${i}]=this.value;updatePreview84()"> %</label>`:`<strong>${pct6(v.pct)}</strong>`}</div>`
+ }).join('')}
+ ${admin?'<output id="preview84" aria-live="polite"></output><button class="btn btn-primary">Guardar porcentajes</button>':''}
+ <small>El avance del nivel es el promedio de sus especialidades. Los dibujos solo indican dónde se trabajó.</small></form>`
+}
+function updatePreview84(){
+ const out=el5('preview84')
+ if(!out)return
+ const inputs=[...out.form.querySelectorAll('input')]
+ out.textContent=inputs.some(x=>!x.validity.valid)?'Ingresá valores entre 0 y 100.':(drafts84[parkLevel6]?'Vista previa · ':'Nivel · ')+pct6(avg6(inputs.map(x=>+x.value)))
+}
+function save84(f){
+ if(!isAdmin()||!f.reportValidity())return
+ const n=parkLevel6
+ ;[...f.querySelectorAll('input')].forEach((x,i)=>{
+ if(drafts84[n]?.[i]!=null||calc82(n,i).inherited)(state.direct84??={})[n+'-'+i]=+x.value
+ })
+ if(saveState()){delete drafts84[n];refresh6();showToast('Porcentajes guardados · E'+n)}
+}
+function parkingRender6(){
+ if(document.body.dataset.page==='parking6')el5('towerParking601').replaceChildren()
+ const n=parkLevel6
+ el5('parking6root').innerHTML=`<h1>Estacionamientos</h1><div class="v6grid">${[1,2,3].map(i=>tile6('E'+i,pct6(parkAvg6(i)),bar6(parkAvg6(i))+btn6('Ver desglose',`parkChoose6(${i})`))).join('')}</div>
+ <h2>E${n} · Avance por especialidad</h2><p>Seleccioná una especialidad para consultar o marcar áreas en su plano.</p>
+ ${activities6(n).map((name,i)=>`<div class="staffHead71">${btn6(name,'parkAct6='+i+';parkOpenMap601('+n+')')}<span>${list82(n,i).length} áreas · ${pct6(calc82(n,i).pct)}</span></div>`).join('')}`
+}
 const pct6=v=>Number(v).toFixed(1)+'%';
 const bar6=v=>`<div class="v6bar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
 const tile6=(label,v,extra='')=>`<div class="v6tile">${e6(label)}<strong>${e6(v)}</strong>${extra}</div>`;
 const btn6=(t,fn)=>`<button class="btn btn-light" onclick="${fn}">${t}</button>`;
-function parkEditor601(){let n=parkLevel6,z=parkZone6,a=parkAct6,r=p6(n,z,a);return `<p class="v6muted">Si se registran longitudes, el avance se calcula con los metros instalados sobre los previstos. El promedio de sectores tiene pesos iguales.</p><h3>${e6(activities6(n)[a])} · Sector ${z+1}</h3><p>${zones6[z]} · ${e6(r.date||'Sin registro')}</p>${isAdmin()?`<div class="v6form"><label>Avance manual (%)<input id="pPct6" type="number" min="0" max="100" value="${val6(n,z,a)}"></label><label>Longitud prevista (m)<input id="pTotal6" type="number" min="0" value="${e6(r.total??'')}"></label><label>Longitud instalada (m)<input id="pDone6" type="number" min="0" value="${e6(r.done??'')}"></label><label>En ejecución<input id="pActive6" type="checkbox" ${r.active?'checked':''}></label><button class="btn btn-primary" onclick="parkSave6(this.parentElement)">Guardar avance</button></div>`:''}`;}
-function parkingRender6(){if(document.body.dataset.page==='parking6')el5('towerParking601').replaceChildren();let root=document.getElementById('parking6root'),n=parkLevel6;root.innerHTML=`<h1>Estacionamientos</h1><p class="v6muted">Desglose por actividad y sector. Avance parcial incluido; ponderación provisional uniforme.</p><div class="v6grid">${[1,2,3].map(i=>tile6('E'+i,pct6(parkAvg6(i)),bar6(parkAvg6(i))+btn6('Ver desglose',`parkChoose6(${i})`))).join('')}</div><div class="v6heading"><h2>E${n} · Estacionamiento</h2>${btn6('Ver en planos',`parkOpenMap601(${n})`)}</div><div class="v6table"><table class="parkTable601"><thead><tr><th>Actividad eléctrica</th>${zones6.map((z,i)=>`<th>Sector ${i+1}<small>${z}</small></th>`).join('')}<th>Avance</th></tr></thead><tbody>${activities6(n).map((a,i)=>`<tr><th>${e6(a)}</th>${zones6.map((_,z)=>{let v=val6(n,z,i),r=p6(n,z,i),st=v===100?'Completado':r.active?'En ejecución':v?'Parcial':'Pendiente';return `<td><button aria-pressed="${z===parkZone6&&i===parkAct6}" class="parkCell601 ${v===100?'done':r.active?'working':v?'partial':''}" onclick="parkZone6=${z};parkAct6=${i};parkingRender6()"><strong>${pct6(v)}</strong><small>${st}</small></button></td>`}).join('')}<td><strong>${pct6(avg6(zones6.map((_,z)=>val6(n,z,i))))}</strong></td></tr>`).join('')}<tr><th>Consolidado</th>${zones6.map((_,z)=>`<td><strong>${pct6(zoneAvg6(n,z))}</strong></td>`).join('')}<td><strong>${pct6(parkAvg6(n))}</strong></td></tr></tbody></table></div><div class="parkEditor601">${parkEditor601()}</div>`;}
-function parkChoose6(n){parkLevel6=n;parkZone6=0;parkAct6=0;switchTab('parking6');}
-function parkOpenMap601(n){if(n!==parkLevel6){parkLevel6=n;parkZone6=0;parkAct6=0;}switchTab('mapa');parkMapRender601();}
+function parkChoose6(n){parkLevel6=n;parkAct6=0;switchTab('parking6');}
+function parkOpenMap601(n){if(n!==parkLevel6){parkLevel6=n;parkAct6=0;}switchTab('mapa');parkMapRender601();}
 function nav631(){
  const current=el5('towerParking601').hidden?selectedMapLevel:parkLevel6-3
  const levels=Array.from({length:24},(_,i)=>i-2),mode=el5('mapColorMode').value
@@ -33,16 +82,87 @@ function nav631(){
 function step631(d){go631(Math.min(21,Math.max(-2,+el5('mapLevelSelect').value+d)))}
 function go631(k){
  if(k<=0){
- if(parkLevel6!==k+3){parkLevel6=k+3;parkZone6=0;parkAct6=0;zoom630=1}
+ if(parkLevel6!==k+3){parkLevel6=k+3;parkAct6=0;zoom630=1}
  parkMapRender601()
  }else{parkCloseMap601();selectMapLevel(k)}
 }
 
-function parkCloseMap601(){el5('towerParking601').replaceChildren();document.getElementById('towerOriginal601').hidden=false;document.getElementById('towerParking601').hidden=true;}
+function parkCloseMap601(){edit81=null;el5('towerParking601').replaceChildren();document.getElementById('towerOriginal601').hidden=false;document.getElementById('towerParking601').hidden=true;}
 var zoom630=1
 function scale630(step){zoom630=step?Math.min(3,Math.max(1,zoom630+step)):1;el5('parkCanvas630').style.width=zoom630*100+'%'}
-function parkMapRender601(){const scroll=el5('scroll630'),sx=scroll?.scrollLeft||0,sy=scroll?.scrollTop||0;el5("parking6root").replaceChildren();let n=parkLevel6,z=parkZone6,a=parkAct6,acts=activities6(n);let bounds={1:[55,75,960,690,445,365],2:[48,40,1015,765,470,390],3:[75,120,890,690,425,390]}[n];let [x,y,X,Y,mx,my]=bounds;let rects=[[x,y,mx-x,my-y],[mx,y,X-mx,my-y],[x,my,mx-x,Y-my],[mx,my,X-mx,Y-my]];document.getElementById('towerOriginal601').hidden=true;let root=document.getElementById('towerParking601');root.hidden=false;nav631();root.innerHTML=`<h2>E${n} · Estacionamiento · Avance general ${pct6(parkAvg6(n))}</h2><div class="v6form"><label>Actividad visible<select onchange="parkAct6=+this.value;parkMapRender601()">${acts.map((v,i)=>`<option value="${i}" ${i===a?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="tools630">${btn6('Ampliar','scale630(.25)')}${btn6('Reducir','scale630(-.25)')}${btn6('Restablecer','scale630(0)')}<button class="btn btn-primary" onclick="el5('view-mapa').classList.toggle('large5')">Pantalla completa ↔</button><button class="btn btn-light" onclick="switchTab('parking6')">Ver desglose</button></div><div id="scroll630"><div class="v6map" id="parkCanvas630" style="width:${zoom630*100}%"><img src="plano${n}.webp" alt="Plano arquitectónico estacionamiento ${n}"><svg viewBox="0 0 1024 768" preserveAspectRatio="none">${rects.map(([x,y,w,h],i)=>{let v=val6(n,i,a),active=p6(n,i,a).active&&v<100,c=v===100?'#059669':active?'#2563eb':v?'#eab308':'#94a3b8';return `<g onclick="parkZone6=${i};parkMapRender601()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){parkZone6=${i};parkMapRender601()}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" fill-opacity=".22" stroke="${i===z?'#0f172a':c}" stroke-width="${i===z?5:3}" ${active?'stroke-dasharray="10 6"':''}/><text x="${x+w/2}" y="${y+h/2}" text-anchor="middle">S${i+1} · ${pct6(v)}</text></g>`}).join('')}</svg></div></div><p class="v6muted">Gris: pendiente · azul discontinuo: en ejecución · amarillo: parcial · verde: completado.</p><div class="parkEditor601">${parkEditor601()}</div>`;el5('scroll630').scrollLeft=sx;el5('scroll630').scrollTop=sy;}
-function parkSave6(form){if(!isAdmin())return;if(!form.querySelector('#pPct6').value)return alert('Ingresá el avance.');let pct=+form.querySelector('#pPct6').value,t=form.querySelector('#pTotal6').value,d=form.querySelector('#pDone6').value;if(t!==''||d!==''){if(t===''||d===''||+t<=0||+d<0||+d>+t)return alert('Revisá las cantidades.');pct=100*+d/+t;}if(!Number.isFinite(pct)||pct<0||pct>100)return alert('Avance inválido');state.parking6??={};state.parking6[`${parkLevel6}-${parkZone6}-${parkAct6}`]={pct,total:t===''?null:+t,done:d===''?null:+d,active:pct<100&&form.querySelector('#pActive6').checked,date:new Date().toLocaleDateString('sv-SE')};log5("Estacionamiento "+parkLevel6+" · S"+(parkZone6+1)+" · "+activities6(parkLevel6)[parkAct6]+" · "+pct6(pct));if(saveState()){refresh6();if(!document.getElementById("towerParking601").hidden)parkMapRender601();}}
+var edit81=null
+function key81(){return parkLevel6+'-'+parkAct6}
+function areas81(){return state.areas81?.[key81()]||[]}
+function pick81(i){
+ const r=areas81()[i]
+ if(isAdmin())start81(i)
+ else alert(r.name+' · '+(r.pct==null?'Sin porcentaje':pct6(r.pct))+' · '+r.date)
+}
+function start81(i=-1){
+ if(!isAdmin())return
+ const r=areas81()[i]
+ edit81={key:key81(),i,pct:r?.pct??0,active:r?.active??true,pts:r?r.pts.map(p=>p.slice()):[],name:r?.name||'',vertex:-1}
+ parkMapRender601()
+}
+function check81(){
+ if(edit81&&(edit81.key!==key81()||!isAdmin()))edit81=null
+}
+function tools81(){
+ check81()
+ const d=edit81,rows=areas81()
+ if(d)return `<div class="edit81"><b>E${parkLevel6} · ${activities6(parkLevel6)[parkAct6]}</b>
+ <div class="tools630"><label>Nombre del área<input maxlength="65" placeholder="Ej. Rampa junto a columna G" value="${e6(d.name)}" oninput="edit81.name=this.value"></label>
+ <label>Avance del área (%)<input type="number" id="pct82" min="0" max="100" step="any" value="${d.pct}" oninput="edit81.pct=this.value"></label>
+ <small>El porcentaje del área describe únicamente esta marca.</small>
+ <label><input type="checkbox" ${d.active?'checked':''} onchange="edit81.active=this.checked"> En ejecución</label></div>
+ <p>Tocá los puntos del contorno en orden. Para mover un punto, seleccionalo y tocá su nueva posición.</p>
+ <div class="tools630">${btn6('Quitar último punto','edit81.pts.pop();edit81.vertex=-1;paint81()')}${btn6('Redibujar','edit81.pts=[];edit81.vertex=-1;paint81()')}<button class="btn btn-primary" onclick="save81()">Guardar área</button>${btn6('Cancelar','edit81=null;parkMapRender601()')}</div><small id="msg81"></small></div>`
+ return `<div class="tools630">${isAdmin()?'<button class="btn btn-primary" onclick="start81()">＋ Marcar área trabajada</button>':''}<b>${rows.length} áreas · ${activities6(parkLevel6)[parkAct6]}</b></div>
+ ${rows.map((r,i)=>`<div class="tools630">${btn6('A'+(i+1)+' · '+e6(r.name)+' · '+(r.pct==null?'Sin porcentaje':pct6(r.pct)),'pick81('+i+')')}<span>${r.active?'En ejecución · ':''}${e6(r.date)}</span>${isAdmin()?btn6('Modificar','start81('+i+')')+btn6('Eliminar','save81('+i+')'):''}</div>`).join('')}`
+}
+function paint81(){
+ const svg=el5('marks81')
+ if(!svg)return
+ check81()
+ const d=edit81
+ svg.style.pointerEvents=d?'auto':'none'
+ svg.style.cursor=d?'crosshair':'default'
+ svg.innerHTML=areas81().map((r,i)=>{
+ if(i===d?.i)return ''
+ const v=r.pct,c=v===100?'#047857':r.active?'#155bd6':v?'#b45309':'#475569'
+ return `<g style="pointer-events:${d?'none':'auto'}" onclick="pick81(${i})"><polygon points="${e6(r.pts.join(' '))}" fill="${c}" fill-opacity=".48" stroke="${c}" stroke-width="4"/><text x="${+r.pts[0][0]}" y="${+r.pts[0][1]}">A${i+1}${v==null?'':' · '+pct6(v)}</text></g>`
+ }).join('')
+ if(!d){svg.onclick=null;return}
+ svg.innerHTML+=`<polygon points="${d.pts.join(' ')}" fill="#0f85ee" fill-opacity=".28" stroke="#065ccc" stroke-width="4"/>`+d.pts.map(([x,y],i)=>`<circle data-v="${i}" cx="${+x}" cy="${+y}" r="10" stroke="#fff" stroke-width="3" fill="${i===d.vertex?'#f97316':'#0755ad'}"/>`).join('')
+ el5('msg81').textContent=d.vertex<0?d.pts.length+' puntos · Cambios sin guardar':'Elegí la nueva ubicación del punto.'
+ svg.onclick=e=>{
+ if(!isAdmin()||edit81!==d)return
+ const b=svg.getBoundingClientRect(),p=[Math.round(1024*(e.clientX-b.left)/b.width),Math.round(768*(e.clientY-b.top)/b.height)]
+ if(e.target.hasAttribute('data-v')){const i=+e.target.dataset.v;d.vertex=d.vertex===i?-1:i}
+ else if(d.vertex>=0){d.pts[d.vertex]=p;d.vertex=-1}
+ else d.pts.push(p)
+ paint81()
+ }
+}
+function save81(del){
+ if(!isAdmin())return
+ const rows=areas81().slice(),d=edit81
+ if(del!=null){
+ if(!confirm('¿Eliminar el dibujo? El avance de la especialidad se conserva.'))return
+ rows.splice(del,1)
+ }else{
+ if(!d||d.key!==key81())return
+ const p=d.pts
+ if(p.length<3||Math.abs(p.reduce((s,[x,y],i)=>{const [a,b]=p[(i+1)%p.length];return s+x*b-y*a},0))<2)return alert('Marcá al menos tres puntos que encierren un área.')
+ if(d.pct===''||!Number.isFinite(+d.pct)||+d.pct<0||+d.pct>100)return alert('Revisá el avance del área.')
+ rows[d.i<0?rows.length:d.i]={...rows[d.i],pts:p,pct:+d.pct,active:+d.pct<100&&d.active,name:d.name.trim()||'Área trabajada',date:date4()}
+ }
+ const previous=calc82(parkLevel6,parkAct6)
+ if(previous.inherited)(state.direct84??={})[key81()]=previous.pct
+ ;(state.areas81??={})[key81()]=rows
+ if(saveState()){edit81=null;refresh6();showToast('Plano actualizado')}
+}
+function parkMapRender601(){const scroll=el5('scroll630'),sx=scroll?.scrollLeft||0,sy=scroll?.scrollTop||0;el5("parking6root").replaceChildren();let n=parkLevel6,a=parkAct6,acts=activities6(n);document.getElementById('towerOriginal601').hidden=true;let root=document.getElementById('towerParking601');root.hidden=false;nav631();root.innerHTML=`<h2>E${n} · Estacionamiento · Avance general ${pct6(parkAvg6(n))}</h2><div class="layout84"><div><h3>Plano · ${acts[a]}</h3><div class="tools630">${btn6('Ampliar','scale630(.25)')}${btn6('Reducir','scale630(-.25)')}${btn6('Restablecer','scale630(0)')}<button class="btn btn-primary" onclick="el5('view-mapa').classList.toggle('large5')">Pantalla completa ↔</button><button class="btn btn-light" onclick="switchTab('parking6')">Ver desglose</button></div>${tools81()}<div id="scroll630"><div class="v6map" id="parkCanvas630" style="width:${zoom630*100}%"><img src="plano${n}.webp" alt="Plano arquitectónico estacionamiento ${n}"><svg id="marks81" viewBox="0 0 1024 768" preserveAspectRatio="none"></svg></div></div><p class="v6muted">Gris · Sin avance o sin porcentaje · Azul · En ejecución · Amarillo · Parcial · Verde · Completado</p></div>${panel84(n)}</div>`;updatePreview84();el5('scroll630').scrollLeft=sx;el5('scroll630').scrollTop=sy;paint81();}
 function privateRead6(){if(!isAdmin())return [];try{return JSON.parse(localStorage.getItem(privateKey6)||'[]')}catch{return []}}
 function staffRows6(){const rows=state.staff6?.[staffDate6]||[];return isAdmin()?rows:luxRows72(rows);}
 async function book71(sheets,name){
@@ -121,7 +241,7 @@ function panel71(rows){
 }
 const locations6=['Estacionamiento 01','Estacionamiento 02','Estacionamiento 03','Apartamentos','Pasillos','General'];
 const fields72=['LUX','SEMATS','ENG','JMSAR','Ingenieros','Dibujantes','Encargado','Bodega']
-const labels72=['Técnicos y auxiliares LUX','SEMATS','ENG','JMSAR','Ingenieros','Dibujantes','Encargado LUX','Bodeguero']
+const labels72=['Personal operativo LUX','SEMATS','ENG','JMSAR','Ingenieros','Dibujantes','Encargado LUX','Bodeguero']
 function team72(){
  const list={'2026-12-21':[39,4,1,1,1],...state.team72}
  const d=Object.keys(list).sort().reverse().find(k=>k<=staffDate6)
@@ -160,7 +280,7 @@ function excelTeam72(){
 }
 
 const sum73=a=>a.reduce((x,y)=>x+y,0)
-const publicLabels73=['Técnicos y auxiliares LUX',...labels72.slice(4)]
+const publicLabels73=['Personal operativo LUX',...labels72.slice(4)]
 function read73(day){
  const pub=state.attendance73?.[day]
  if(!pub||!isAdmin())return pub
@@ -263,13 +383,13 @@ function weekly74(start){
  <div class="days74">${days.map(({d,n,p,a},i)=>`<button onclick="openDay74('${d}')" class="${n==null?'empty74':''}"><b>${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i]} · ${d.slice(-2)}</b>${n==null?'<small>Sin registro</small>':`<strong>${p} de ${n}</strong><progress value="${p}" max="${n||1}"></progress><small>${a} ausentes</small>`}</button>`).join('')}</div>
  <small>Seleccioná un día para ver su pase de lista. El porcentaje y el promedio diario solo incluyen fechas guardadas.</small></section>`
 }
-function staffRender6(){let rows=staffRows6(),priv=privateRead6().filter(r=>r.date===staffDate6),total=rows.reduce((s,r)=>s+r.count,0);document.getElementById('staff6root').innerHTML=`<h1>Personal de obra</h1><div class="v6form"><label>Fecha<input type="date" value="${e6(staffDate6)}" onchange="if(this.value)staffDate6=this.value;staffRender6()"></label>${history74()}</div>${teamView72()}${show73()}<h2>Distribución diaria por actividad</h2><div class="v6grid">${tile6('Personas distribuidas',total)}${tile6('Técnicos',rows.filter(r=>r.role==='Técnico').reduce((s,r)=>s+r.count,0))}${tile6('Auxiliares',rows.filter(r=>r.role==='Auxiliar').reduce((s,r)=>s+r.count,0))}</div>${panel71(rows)}${isAdmin()?`<h2>Registro individual · solo dispositivo local</h2><p class="v6muted">Los nombres no se incluyen en el estado sincronizado. No es autenticación real; usá un dispositivo privado. No sobrescribás un día publicado desde otro dispositivo sin recuperar primero sus registros privados.</p><div class="v6form">${company71('personalFirm71')}<label>Nombre<input id="staffName6" autocomplete="off"></label><label>Cargo<select id="staffRole6"><option>Técnico</option><option>Auxiliar</option></select></label><label>Ubicación<select id="staffLoc6" onchange="el5('staffAct6').selectedIndex=this.selectedIndex<3?2:this.selectedIndex===3?0:this.selectedIndex===4?1:9">${locations6.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Actividad<select id="staffAct6">${[...new Set([...jobs71,...activities6(1),...activities6(2),'Canalizado en losa','Canalizado A/C','Divisiones externas','Divisiones internas','Otros trabajos'])].map(x=>`<option value="${x}" ${x===jobs71[2]?'selected':''}>${stage611(x)}</option>`).join('')}</select></label><label>Horas<input id="staffHours6" type="number" min="0" max="24" value="8"></label><label>Presente<input id="staffPresent6" type="checkbox" checked></label><button class="btn btn-primary" onclick="staffAdd6()">Guardar trabajador</button></div><div class="v6table"><table><tbody>${priv.map((r,i)=>`<tr><td>${e6(r.name)} · ${e6(firm71(r))}</td><td>${e6(r.role)}</td><td>${e6(r.location)}</td><td>${r.present?'Presente':'Ausente'}</td><td>${r.hours}</td><td>${btn6('Eliminar',`staffDelete6(${i})`)}</td></tr>`).join('')}</tbody></table></div>${btn6('Descargar respaldo privado','staffBackup6()')}<label>Restaurar respaldo privado <input type="file" accept=".json" onchange="staffRestore6(this)"></label>`:''}`;calc73();}
+function staffRender6(){let rows=staffRows6(),priv=privateRead6().filter(r=>r.date===staffDate6),total=rows.reduce((s,r)=>s+r.count,0);document.getElementById('staff6root').innerHTML=`<h1>Personal de obra</h1><div class="v6form"><label>Fecha<input type="date" value="${e6(staffDate6)}" onchange="if(this.value)staffDate6=this.value;staffRender6()"></label>${history74()}</div>${isAdmin()?panel85():teamView72()+show73()}<h2>Distribución diaria por actividad</h2><div class="v6grid">${tile6('Personas distribuidas',total)}${tile6('Técnicos',rows.filter(r=>r.role==='Técnico').reduce((s,r)=>s+r.count,0))}${tile6('Auxiliares',rows.filter(r=>r.role==='Auxiliar').reduce((s,r)=>s+r.count,0))}</div>${panel71(rows)}${isAdmin()?`<h2>Distribución individual LUX · opcional</h2><p class="v6muted">Los nombres no se incluyen en el estado sincronizado. No es autenticación real; usá un dispositivo privado. No sobrescribás un día publicado desde otro dispositivo sin recuperar primero sus registros privados.</p><div class="v6form"><input type="hidden" id="personalFirm71" value="LUX"><label>Nombre<input id="staffName6" autocomplete="off"></label><label>Cargo<select id="staffRole6"><option>Técnico</option><option>Auxiliar</option></select></label><label>Ubicación<select id="staffLoc6" onchange="el5('staffAct6').selectedIndex=this.selectedIndex<3?2:this.selectedIndex===3?0:this.selectedIndex===4?1:9">${locations6.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Actividad<select id="staffAct6">${[...new Set([...jobs71,...activities6(1),...activities6(2),'Canalizado en losa','Canalizado A/C','Divisiones externas','Divisiones internas','Otros trabajos'])].map(x=>`<option value="${x}" ${x===jobs71[2]?'selected':''}>${stage611(x)}</option>`).join('')}</select></label><label>Horas<input id="staffHours6" type="number" min="0" max="24" value="8"></label><label>Presente<input id="staffPresent6" type="checkbox" checked></label><button class="btn btn-primary" onclick="staffAdd6()">Guardar trabajador</button></div><div class="v6table"><table><tbody>${priv.map((r,i)=>`<tr><td>${e6(r.name)} · ${e6(firm71(r))}</td><td>${e6(r.role)}</td><td>${e6(r.location)}</td><td>${r.present?'Presente':'Ausente'}</td><td>${r.hours}</td><td>${btn6('Eliminar',`staffDelete6(${i})`)}</td></tr>`).join('')}</tbody></table></div>${btn6('Descargar respaldo privado','staffBackup6()')}<label>Restaurar respaldo privado <input type="file" accept=".json" onchange="staffRestore6(this)"></label>`:''}`;calc73();calc85();}
 function staffCommit6(all){if(!isAdmin())return;let previous=localStorage.getItem(privateKey6);try{localStorage.setItem(privateKey6,JSON.stringify(all));let groups={};for(let r of all.filter(r=>r.date===staffDate6&&r.present)){let k=JSON.stringify([r.company,r.role,r.location,r.activity]);let g=groups[k]??={company:r.company,role:r.role,location:r.location,activity:r.activity,count:0,hours:0};g.count++;g.hours+=r.hours;}state.staff6??={};state.staff6[staffDate6]=staffRows6().filter(x=>x.crew).concat(Object.values(groups));if(!saveState())throw Error();refresh6();}catch{if(previous===null)localStorage.removeItem(privateKey6);else localStorage.setItem(privateKey6,previous);alert('No se guardó el registro.');}}
 function staffAdd6(){if(!isAdmin())return;let all=privateRead6(),name=document.getElementById('staffName6').value.trim(),hours=+document.getElementById('staffHours6').value;if(!name||!staffDate6||hours<0||hours>24||!Number.isFinite(hours))return alert('Revisá nombre, fecha y horas.');if(staffRows6().some(x=>!x.crew)&&!all.some(r=>r.date===staffDate6))return alert('Restaurá primero el respaldo privado de este día.');let company=readFirm71('personalFirm71');if(!company)return alert('Indicá la empresa.');let r={date:staffDate6,name,company,role:document.getElementById('staffRole6').value,location:document.getElementById('staffLoc6').value,activity:document.getElementById('staffAct6').value,hours,present:document.getElementById('staffPresent6').checked};let i=all.findIndex(x=>x.date===r.date&&x.name.toLowerCase()===name.toLowerCase());if(i>=0){if(!confirm('Ya hay un registro para esta persona y fecha. ¿Reemplazarlo?'))return;all[i]=r;}else all.push(r);staffCommit6(all);}
 function staffDelete6(i){if(!isAdmin()||!confirm('¿Eliminar registro individual?'))return;let all=privateRead6(),r=all.filter(r=>r.date===staffDate6)[i];staffCommit6(all.filter(x=>x!==r));}
 function staffBackup6(){if(!isAdmin())return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(privateRead6())],{type:'application/json'}));a.download='PRIVADO-personal-alcala.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-async function staffRestore6(input){if(!isAdmin()||!input.files[0])return;try{let a=JSON.parse(await input.files[0].text());if(!Array.isArray(a)||!a.every(r=>typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&(!r.company||typeof r.company==='string')&&['Técnico','Auxiliar'].includes(r.role)&&locations6.includes(r.location)&&[...jobs71,...activities6(1),...activities6(2),'Canalizado en losa','Canalizado A/C','Divisiones externas','Divisiones internas','Otros trabajos'].includes(r.activity)&&Number.isFinite(r.hours)&&r.hours>=0&&r.hours<=24&&typeof r.present==='boolean'))throw Error();if(confirm('¿Reemplazar registros privados locales?')){localStorage.setItem(privateKey6,JSON.stringify(a));staffRender6();}}catch{alert('Respaldo inválido');}}
-function smartRender6(){let items=[];for(let n=1;n<=3;n++)for(let z=0;z<4;z++)activities6(n).forEach((a,i)=>{let r=p6(n,z,i);if(r.active&&r.pct<100){let days=Math.floor((Date.now()-Date.parse(r.date))/86400000);items.push(`Est. 0${n} · S${z+1} · ${a}: ${pct6(r.pct)}${days>=3?' · sin actualización reciente':''}`)}});let txt=`Estacionamientos: ${[1,2,3].map(n=>'0'+n+': '+pct6(parkAvg6(n))).join(' | ')}. Personal del ${staffDate6}: ${state.staff6?.[staffDate6]?staffRows6().reduce((s,r)=>s+r.count,0):'sin registro'}. Frentes activos: ${items.length}.`;document.getElementById('smart6root').innerHTML=`<h1>Alcalá Smart</h1><p class="v6muted">Indicadores de avance, distribución de personal y seguimiento de frentes de trabajo.</p><h2>Resumen automático</h2><p>${e6(txt)}</p><h2>Frentes activos de estacionamientos</h2>${items.map(x=>`<p>${e6(x)}</p>`).join('')||'<p>Sin frentes activos registrados.</p>'}<button class="btn btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('smartText6').value)">Copiar resumen</button><textarea id="smartText6" readonly style="width:100%;min-height:100px">${e6(txt+'\n'+items.join('\n'))}</textarea>`;}
+async function staffRestore6(input){if(!isAdmin()||!input.files[0])return;try{let a=JSON.parse(await input.files[0].text());if(!Array.isArray(a)||!a.every(r=>typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&(!r.company||typeof r.company==='string')&&['Técnico','Auxiliar'].includes(r.role)&&locations6.includes(r.location)&&['Ducto eléctrico',...jobs71,...activities6(1),...activities6(2),'Canalizado en losa','Canalizado A/C','Divisiones externas','Divisiones internas','Otros trabajos'].includes(r.activity)&&Number.isFinite(r.hours)&&r.hours>=0&&r.hours<=24&&typeof r.present==='boolean'))throw Error();if(confirm('¿Reemplazar registros privados locales?')){localStorage.setItem(privateKey6,JSON.stringify(a));staffRender6();}}catch{alert('Respaldo inválido');}}
+function smartRender6(){let items=[];for(let n=1;n<=3;n++)activities6(n).forEach((a,i)=>list82(n,i).forEach(r=>{if(r.active&&r.pct<100)items.push('E'+n+' · '+a+' · '+r.name+' · '+pct6(r.pct))}));let txt=`Estacionamientos: ${[1,2,3].map(n=>'0'+n+': '+pct6(parkAvg6(n))).join(' | ')}. Personal del ${staffDate6}: ${state.staff6?.[staffDate6]?staffRows6().reduce((s,r)=>s+r.count,0):'sin registro'}. Frentes activos: ${items.length}.`;document.getElementById('smart6root').innerHTML=`<h1>Alcalá Smart</h1><p class="v6muted">Indicadores de avance, distribución de personal y seguimiento de frentes de trabajo.</p><h2>Resumen automático</h2><p>${e6(txt)}</p><h2>Frentes activos de estacionamientos</h2>${items.map(x=>`<p>${e6(x)}</p>`).join('')||'<p>Sin frentes activos registrados.</p>'}<button class="btn btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('smartText6').value)">Copiar resumen</button><textarea id="smartText6" readonly style="width:100%;min-height:100px">${e6(txt+'\n'+items.join('\n'))}</textarea>`;}
 function refresh6(){if(document.body.dataset.page==="semana7")render7();nav631();fullTower63();draw62();qcRender();summary623();if(document.body.dataset.page==="mapa"&&!el5("towerParking601").hidden)parkMapRender601();else parkingRender6();staffRender6();smartRender6();}
 function qcRender(){
  const rows=state.inspections61||[],open=rows.filter(x=>x.result==='Con observaciones'&&!rows.some(y=>y.link===x.id))
@@ -284,7 +404,7 @@ function qcRender(){
  <label>Ubicación<select name="zone">${opts(loc)}</select></label>
  <label>Nivel de torre<select name="level">${opts(range5(21))}</select></label>
  <label>Apartamento<select name="apt">${opts(range5(8))}</select></label>
- <label>Sector de estacionamiento<select name="sector">${opts(zones6)}</select></label>
+ <label>Área trabajada<input name="sector" maxlength="65" placeholder="Referencia en plano"></label>
  <label>Instalación<select name="system"></select></label>
  <label>Plano, revisión o especificación<input name="ref" required maxlength="100"></label>
  <label>Resultado<select name="result">${opts(['Con observaciones','Conforme'])}</select></label>
@@ -326,7 +446,7 @@ function qcStart(id){
 }
 
 const areas62=['Apartamentos','Pasillos','Estacionamientos']
-const specs62=['Iluminación normal','Tomacorrientes','Telefonía','Aire acondicionado','Divisiones externas en apartamentos','Divisiones internas en apartamentos','Iluminación de emergencia','Ducto eléctrico','Busway']
+const specs62=['Iluminación normal','Tomacorrientes','Telefonía','Aire acondicionado','Divisiones externas en apartamentos','Divisiones internas en apartamentos','Iluminación de emergencia','Ducto eléctrico / áreas comunes en E2','Busway']
 const residential62=Array.from({length:21},(_,i)=>'N'+String(i+1).padStart(2,'0'))
 const floors62=['E1','E2','E3',...residential62]
 const pick62=[floors62,areas62,specs62].map(a=>new Set(a))
@@ -343,10 +463,15 @@ function records62(){
  add(l,0,i+3,Number(w[['ac','divAptos','divInternas'][i]]),isInProgress(o)&&!o.procesos&&!Number.isFinite(o.pct)?null:stageMap521(o,key,true),isDone(o))})
  }
  for(const {n,k,o} of halls4())add(residential62[n-1],1,({luces:0,iluminacion:0,tomas:1,tomacorrientes:1,telefonia:2,aires:3,emergencia:6,ducto:7})[k],1,hallValue(o),isDone(o))
- for(let n=1;n<=3;n++)activities6(n).forEach((_,a)=>zones6.forEach((_,z)=>{
- const v=val6(n,z,a)
- add('E'+n,2,[0,6,1,3,n===1?2:8,7][a],1/zones6.length,v,v===100)
- }))
+ for(let n=1;n<=3;n++)activities6(n).forEach((_,a)=>{
+ const v=calc82(n,a).pct
+ add('E'+n,2,[0,6,1,3,n===1?2:8,7][a],1,v,v===100)
+ })
+ const weights=new Map()
+ const group=r=>r.area===areas62[2]?r.level:r.area
+ for(const r of out)weights.set(group(r),(weights.get(group(r))||0)+r.w)
+ const target=new Map([[areas62[0],60],[areas62[1],20],['E1',6],['E2',9],['E3',5]])
+ for(const r of out)r.w=r.w*target.get(group(r))/weights.get(group(r))
  return out
 }
 function measure62(rows,closed=false){
@@ -372,47 +497,173 @@ function draw62(){
  const x=measure62(rows.filter(r=>r[key]===label),closes62)
  return x.v===null?'':`<div class="line62"><span>${label}</span><progress max="100" value="${x.v}"></progress><b>${show62(x.v)}</b></div>`}).join('')
  const opened=root.querySelector('details')?.open
- root.innerHTML=`<div class="head62"><div><small>SUPERVISIÓN ELÉCTRICA · TORRE DE 24 NIVELES</small><h2>Canalizado de la torre · índice provisional</h2></div><select aria-label="Criterio de avance" onchange="closes62=this.selectedIndex===1;draw62()"><option>Con avances parciales</option><option ${closes62?'selected':''}>Solo cierres</option></select></div>
+ root.innerHTML=`<div class="head62"><div><small>SUPERVISIÓN ELÉCTRICA · TORRE DE 24 NIVELES</small><h2>Canalizado de la torre por selección</h2></div><select aria-label="Criterio de avance" onchange="closes62=this.selectedIndex===1;draw62()"><option>Con avances parciales</option><option ${closes62?'selected':''}>Solo cierres</option></select></div>
  <div class="pies62" aria-live="polite">${donut('Torre completa',total.v,'#124c83','Todas las áreas · referencia fija')}${donut('Selección actual',m.v,'#007b70',m.v===null?'':show62(100-m.v)+' pendiente')}</div>
- ${Object.keys(state.parking6||{}).length?"":"<p><b>Estacionamientos sin registros.</b> Sus 15 actividades están incluidas con cero avance acreditado.</p>"}<p>El primer clic aísla una opción. Los siguientes agregan o quitan opciones. N = nivel residencial · E = estacionamiento.</p>
+ ${[1,2,3].some(count82)?"":"<p><b>Estacionamientos sin registros.</b> Sus 15 actividades están incluidas con cero avance acreditado.</p>"}<p>El primer clic aísla una opción. Los siguientes agregan o quitan opciones. N = nivel residencial · E = estacionamiento.</p>
  ${[floors62,areas62,specs62].map(chips).join('')}
  <div class="head62"><button onclick="pick62.forEach((s,i)=>[floors62,areas62,specs62][i].forEach(x=>s.add(x)));closes62=false;draw62()">Restablecer filtros</button><button onclick="export62()" ${m.v===null?'disabled':''}>Descargar selección CSV</button></div>
  ${m.v===null?'<p>La combinación no tiene actividades aplicables. Revisá los filtros.</p>':`<h3>Distribución del avance seleccionado</h3><div class="areas62">${areas62.map((x,i)=>donut(x,measure62(rows.filter(r=>r.area===x),closes62).v,['#124c83','#007b70','#7549ad'][i],'Avance del área')).join('')}</div>
  <div class="columns62"><div><h3>Por especialidad</h3>${breakdown(specs62,'spec')}</div><div><h3>Por ubicación</h3>${breakdown(floors62,'level')}</div></div>`}
- <details ${opened?'open':''}><summary>Base de cálculo y limitaciones</summary><p>El avance se calcula mediante un promedio ponderado de los porcentajes seleccionados. Un apartamento completo, una actividad de pasillo y una actividad de estacionamiento valen una unidad cada uno. Se conservan los pesos configurados del apartamento y se divide la losa en tres partes iguales. Cada actividad de estacionamiento se reparte entre cuatro sectores iguales.</p><p>Los filtros recalculan el denominador. Telefonía incluye la bandeja de E1. En solo cierres se exige el cierre de la etapa de losa, aunque un componente ya esté terminado. Sin registro se acredita cero. No equivale a metros instalados, costo ni aceptación técnica.</p></details>
- <p>Base seleccionada · ${m.base.toFixed(2)} unidades equivalentes · ${m.missing} componentes en ejecución sin porcentaje. Los valores faltantes aportan cero.</p>`
+ <details ${opened?'open':''}><summary>Base de cálculo y limitaciones</summary><p>El avance se calcula mediante un promedio ponderado de los porcentajes seleccionados. Apartamentos 60 %, pasillos 20 % y estacionamientos 20 %. Dentro de estacionamientos, E1 pesa 30 %, E2 pesa 45 % y E3 pesa 25 %. Sus aportes máximos a la torre son 6, 9 y 5 puntos porcentuales. Cada actividad de un mismo estacionamiento pesa igual. El avance de cada especialidad se registra directamente. Los dibujos no afectan el cálculo.</p><p>Los filtros recalculan el denominador. Telefonía incluye la bandeja de E1. En solo cierres se exige el cierre de la etapa de losa, aunque un componente ya esté terminado. Sin registro se acredita cero. El indicador no mide costo ni aceptación técnica.</p></details>
+ <p>Selección · ${m.base.toFixed(2)} % del peso de la torre · ${m.missing} componentes en ejecución sin porcentaje. Los valores faltantes aportan cero.</p>`
 }
 function export62(){
- const rows=filter62(records62()),csv=[['Ubicación','Área','Especialidad','Peso','Avance (%)','Criterio'],...rows.slice().sort((a,b)=>floors62.indexOf(a.level)-floors62.indexOf(b.level)).map(r=>[r.level,r.area,r.spec,r.w,closes62?(r.done?100:0):r.p??'Sin dato',closes62?'Cierres':'Parcial']),['Total','','',measure62(rows).base,measure62(rows,closes62).v]]
+ const rows=filter62(records62()),csv=[['Ubicación','Área','Especialidad','Peso en la torre (%)','Avance (%)','Criterio'],...rows.slice().sort((a,b)=>floors62.indexOf(a.level)-floors62.indexOf(b.level)).map(r=>[r.level,r.area,r.spec,r.w,closes62?(r.done?100:0):r.p??'Sin dato',closes62?'Cierres':'Parcial']),['Total','','',measure62(rows).base,measure62(rows,closes62).v]]
  download5(new Blob(['\ufeff'+csv.map(row=>row.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Alcala_canalizado.csv')
 }
 refresh6();
 
 function fullTower63(){
  const root=el5('full63'),all=records62(),total=measure62(all),closed=measure62(all,true)
- const parking=[1,2,3].map(n=>({n,filled:activities6(n).reduce((sum,_,a)=>sum+zones6.filter((_,i)=>p6(n,i,a).pct!=null).length,0),slots:activities6(n).length*zones6.length}))
+ const parking=[1,2,3].map(n=>({n,filled:count82(n),slots:activities6(n).length}))
  const missing=parking.reduce((s,x)=>s+x.slots-x.filled,0)
  const pieces=areas62.map((name,i)=>{
  const g=measure62(all.filter(x=>x.area===name))
- return `<div class="chunk63"><div class="split63"><b>${name}</b><span class="value63">${show62(g.v)}</span></div><progress value="${g.v||0}" max="100"></progress><div class="split63"><small>${['Cuatro etapas ponderadas por apartamento','Canalizado en pasillos central, norte y sur','Actividades distribuidas en cuatro sectores'][i]} · Peso ${show62(100*g.base/total.base)}</small><strong>Aporte al total · ${((g.v||0)*g.base/total.base).toFixed(2)} pp</strong></div></div>`
+ return `<div class="chunk63"><div class="split63"><b>${name}</b><span class="value63">${show62(g.v)}</span></div><progress value="${g.v||0}" max="100"></progress><div class="split63"><small>${['Cuatro etapas ponderadas por apartamento','Canalizado en pasillos central, norte y sur','Especialidades por estacionamiento'][i]} · Peso ${show62(100*g.base/total.base)}</small><strong>Aporte al total · ${((g.v||0)*g.base/total.base).toFixed(2)} pp</strong></div></div>`
  }).join('')
  root.innerHTML=`<header><div class="wheel" style="--done:${total.v}%"><b>${show62(total.v)}</b></div><div><small>PORTAL ALCALÁ  /  SUPERVISIÓN ELÉCTRICA</small><h1>Avance total de canalizado</h1><p>24 niveles · 21 de apartamentos y 3 de estacionamientos · Incluye avance parcial registrado.</p><p><b>${show62(100-total.v)} pendiente de acreditar</b> · ${show62(closed.v)} acreditado por cierres</p></div></header>
- <section class="panel"><h2>¿Cuánto aporta cada área?</h2><p class="v6muted">Avance porcentual de toda la torre · Ponderación provisional</p>${pieces}<div class="split63"><strong>Total de la torre</strong><b class="value63">${show62(total.v)}</b></div><small>Los aportes en puntos porcentuales (pp) suman el total antes de redondear.</small></section>
- <section class="panel"><h2>Estacionamientos incluidos</h2><div class="v6grid">${parking.map(x=>tile6('E'+x.n,show62(parkAvg6(x.n)),bar6(parkAvg6(x.n))+'<small>'+x.filled+' de '+x.slots+' registros por sector</small>')).join('')}</div>
+ <section class="panel"><h2>¿Cuánto aporta cada área?</h2><p class="v6muted">Peso de cada área y aporte al avance general</p>${pieces}<div class="split63"><strong>Total de la torre</strong><b class="value63">${show62(total.v)}</b></div><small>Los aportes en puntos porcentuales (pp) suman el total antes de redondear.</small></section>
+ <section class="panel"><h2>Estacionamientos incluidos</h2><div class="v6grid">${parking.map(x=>tile6('E'+x.n,show62(parkAvg6(x.n)),bar6(parkAvg6(x.n))+'<small>'+x.filled+' de '+x.slots+' especialidades registradas</small>')).join('')}</div>
  <p class="scope611">${missing} registros de estacionamientos sin cargar · ${total.missing} componentes en ejecución sin porcentaje. Los faltantes permanecen en la base y aportan cero.</p>
- <details><summary>Cómo se calcula el avance total</summary><p>Cada apartamento aporta una unidad repartida según las cuatro ponderaciones configuradas. Cada actividad de pasillo y cada actividad de estacionamiento aportan una unidad. En estacionamientos cada sector representa un cuarto de la actividad. La losa se distribuye por igual entre iluminación, tomacorrientes y telefonía.</p><p>Se suman las fracciones ejecutadas y se dividen entre ${total.base.toFixed(2)} unidades equivalentes. El resultado mide el alcance de canalizado registrado. Las pruebas, la aprobación técnica y el avance contractual se evalúan por separado.</p></details>
+ <details><summary>Cómo se calcula el avance total</summary><p>Apartamentos 60 %, pasillos 20 % y estacionamientos 20 %. Dentro de estacionamientos, E1 pesa 30 %, E2 pesa 45 % y E3 pesa 25 %. Sus aportes máximos a la torre son 6, 9 y 5 puntos porcentuales. Cada actividad de un mismo estacionamiento pesa igual. El avance de cada especialidad se registra directamente. Los dibujos no afectan el cálculo. En apartamentos se conservan las ponderaciones por etapa. La losa se reparte entre iluminación, tomacorrientes y telefonía. El resultado mide el alcance de canalizado registrado. Las pruebas, la aprobación técnica y el avance contractual se evalúan por separado.</p></details>
  <div class="split63"><button class="btn btn-primary" onclick="el5('panel62').scrollIntoView({block:'start'})">Analizar por nivel o especialidad</button></div></section>`
 }
 
 function summary623(){
  const root=el5('summary6');if(!root)return
  const day=date4(),pass=state.attendance73?.[day],rows=pass?[{count:sum73(pass.base)-sum73(pass.abs)}]:state.staff6?.[day],all=records62(),v=measure62(all).v
- const slots=[1,2,3].reduce((sum,n)=>sum+activities6(n).reduce((a,_,i)=>a+zones6.filter((_,z)=>p6(n,z,i).pct!=null).length,0),0)
+ const slots=[1,2,3].some(count82)
  const targets=['detalle','pasillos','parking6']
  const info=['Losa, A/C y divisiones externas e internas','Sector norte, pasillo central y sector sur',slots?'Estacionamientos 01, 02 y 03':'Sin registros · Se incluye como 0 % en el total']
  const cards=areas62.map((name,i)=>{
  const pct=measure62(all.filter(r=>r.area===name)).v
  return `<button class="area624" onclick="switchTab('${targets[i]}')">${name}<strong>${show62(pct)}</strong><progress aria-label="Avance de ${name}" max="100" value="${pct||0}"></progress><small>${info[i]}</small></button>`
  }).join('')
- root.innerHTML=`${cards}<button class="total624" onclick="switchTab('total63')">Avance general del canalizado eléctrico de la torre<strong>${show62(v)}</strong><progress aria-label="Avance general" max="100" value="${v||0}"></progress><small>Incluye avances parciales de las tres áreas · Ponderación provisional</small></button><button onclick="staffDate6=date4();switchTab('staff6')">Personal presente hoy<strong>${rows?rows.reduce((sum,r)=>sum+r.count,0):'—'}</strong><small>${fmt4(day)} · ${pass?'Pase de lista':rows?'Según distribución':'Sin registro de asistencia'}</small></button>`
+ root.innerHTML=`${cards}<button class="total624" onclick="switchTab('total63')">Avance general del canalizado eléctrico de la torre<strong>${show62(v)}</strong><progress aria-label="Avance general" max="100" value="${v||0}"></progress><small>Avance consolidado de apartamentos, pasillos y estacionamientos, incluidos los trabajos en ejecución.</small></button><button onclick="staffDate6=date4();switchTab('staff6')">Personal presente hoy<strong>${rows?rows.reduce((sum,r)=>sum+r.count,0):'—'}</strong><small>${fmt4(day)} · ${pass?'Pase de lista':rows?'Según distribución':'Sin registro de asistencia'}</small></button>`
+}
+
+function key85(){return 'lux85:'+location.pathname.replace(/index\.html$/,'')}
+function db85(){return JSON.parse(localStorage.getItem(key85())||'{"names":[],"days":{}}')}
+function panel85(){
+ const db=db85(),day=staffDate6,current=db.days[day],dates=Object.keys(db.days).sort().reverse(),prev=db.days[dates.find(d=>d<day)]
+ const intro='<p>Lista privada en este navegador. Solo los totales pasan al resumen compartido. Guardá un respaldo antes de cambiar de dispositivo.</p><label>Importar lista o respaldo privado <input type="file" accept=".json" onchange="import85(this)"></label>'
+ if(!db.names.length)return '<section class="panel"><h2>Lista de asistencia LUX</h2>'+intro+'</section>'+teamView72()+show73()
+ const sub=current?.sub|| (team72().raw?.slice(1,4)||['','','']).map(n=>[n,n===0?0:''])
+ const history=dates.flatMap(d=>db.days[d].rows.filter(r=>r.s==='T').map(r=>'<tr><td>'+fmt4(d)+'</td><td>'+e6(r.n)+'</td><td>'+e6(r.p)+'</td></tr>'))
+ return `<style>
+ #lux85{margin:16px 0}#lux85 summary{cursor:pointer;font-weight:700;padding:12px 0}
+ #lux85 .bar85{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+ #lux85 .person85{display:grid;grid-template-columns:minmax(180px,1fr) 160px auto;gap:8px;align-items:center;border-bottom:1px solid #93a9bb50;padding:10px 0;font-size:13px}
+ #lux85 .person85[hidden],#lux85 [hidden]{display:none!important}
+ #lux85 .opts85{display:flex;gap:4px;flex-wrap:wrap}
+ #lux85 button[data-s]{border:1px solid #b6c6d6;background:#f5f8fc;color:#274364;border-radius:9px;min-height:40px;padding:6px 10px;font-weight:600;cursor:pointer}
+ #lux85 button[aria-pressed=true]{background:#087763;color:white}
+ #lux85 button[data-s=A][aria-pressed=true]{background:#ae3434}
+ #lux85 button[data-s=T][aria-pressed=true]{background:#225ccc}
+ #lux85 button[data-s=F][aria-pressed=true]{background:#475569}
+ #lux85 .dest85{grid-column:1/-1}
+ #stats85{background:#102e51;color:white;border-radius:12px;padding:14px;font-weight:700;line-height:1.8}
+ #lux85 .sub85{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+ #lux85 input,#lux85 select{min-width:0;max-width:100%;width:100%}
+ @media(max-width:1050px){#lux85 .person85{grid-template-columns:1fr}#lux85 button[data-s]{flex:1;padding:5px;font-size:12px}}
+ </style><section id="lux85"><h2 id="day74">Asistencia LUX · ${fmt4(day)}</h2>
+ <details><summary>Administrar lista y respaldos · ${db.names.length} nombres</summary>${intro}
+ <div class="bar85"><button class="btn btn-light" onclick="backup85()">Descargar respaldo de asistencia</button><button class="btn btn-light" onclick="add85()">Agregar persona</button></div></details>
+ <details><summary>Historial de traslados · ${history.length} registros diarios</summary><div class="v6table"><table><tr><th>Fecha</th><th>Nombre</th><th>Proyecto</th></tr>${history.join('')}</table></div></details>
+ <p>${current?'Asistencia guardada':read73(day)?'Ya existe un pase consolidado. Revisá antes de reemplazarlo.':'Pendiente de guardar'} · Revisá los cargos antes del primer pase. Los traslados y las bajas quedan fuera del cálculo de asistencia. Marcá Presente al regresar.</p>
+ <div id="stats85" aria-live="polite"></div>
+ <div class="bar85"><button class="btn btn-light" onclick="all85()">Marcar pendientes visibles como presentes</button><button class="btn btn-light" onclick="excel85()">Excel privado semanal</button></div>
+ <div class="bar85"><input type="search" placeholder="Buscar por nombre" oninput="filter85()" id="find85"><select id="filter85" onchange="filter85()"><option value="*">Toda la lista</option><option value="">Pendientes</option><option value="P">Presentes</option><option value="A">Ausentes</option><option value="T">Otro proyecto</option><option value="F">Fuera de plantilla</option></select></div>
+ <form id="pass85" onsubmit="event.preventDefault();save85()" oninput="calc85()">
+ ${(current?current.rows.map(r=>r.n):db.names).map((n,i)=>{
+ const last=prev?.rows.find(r=>r.n===n),r=current?.rows[i]||last,s=current?r.s:['T','F'].includes(r?.s)?r.s:''
+ return `<div class="person85" data-status="${s}"><b>${e6(n)}</b><select aria-label="Cargo de ${e6(n)}">${[0,4,5,6,7].map(k=>`<option value="${k}" ${k===r?.k?'selected':''}>${k===0?'Operativo LUX':labels72[k]}</option>`).join('')}</select>
+ <div class="opts85">${Object.entries({P:'Presente',A:'Ausente',T:'Otro proyecto',F:'Baja'}).map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${s===k}" onclick="mark85(this)">${t}</button>`).join('')}</div>
+ <input class="dest85" placeholder="Proyecto destino (opcional)" maxlength="100" value="${e6(s==='T'?r.p:'')}" ${s==='T'?'':'hidden'}></div>`
+ }).join('')}
+ <h3>Subcontratos</h3><div class="sub85"><b>Empresa</b><b>Asignados</b><b>Presentes</b>
+ ${sub.map((pair,i)=>'<b>'+labels72[i+1]+'</b>'+pair.map((v,j)=>`<input aria-label="${labels72[i+1]} ${j?'presentes':'asignados'}" type="number" required min="0" max="9999" inputmode="numeric" value="${v}">`).join('')).join('')}</div>
+ <p id="sum85"></p><button class="btn btn-primary">${current?'Actualizar':'Guardar'} asistencia y resumen</button></form></section>
+ <details><summary>Resumen de dotación guardado</summary>${teamView72().split('<details')[0].split('<h2 id="day74"')[0]}</details>`
+}
+function people85(){return [...document.querySelectorAll('#lux85 .person85')]}
+function filter85(){for(const x of people85())x.hidden=!x.querySelector('b').textContent.toLowerCase().includes(el5('find85').value.toLowerCase())||!['*',x.dataset.status].includes(el5('filter85').value)}
+function set85(x,s){
+ x.dataset.status=s
+ x.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))
+ x.querySelector('input').hidden=s!=='T'
+}
+function mark85(b){let x=b.closest('.person85');set85(x,x.dataset.status===b.dataset.s?'':b.dataset.s);calc85();if(x.dataset.status==='T')x.querySelector('input').focus();else filter85()}
+function all85(){people85().filter(x=>!x.dataset.status&&!x.hidden).forEach(x=>set85(x,'P'));calc85();filter85()}
+function calc85(){
+ if(!el5('pass85'))return
+ const rows=people85().map(x=>({n:x.querySelector('b').textContent,k:+x.querySelector('select').value,s:x.dataset.status,p:x.dataset.status==='T'?x.querySelector('input').value.trim():''}))
+ const count=s=>rows.filter(r=>r.s===s).length
+ const base=Array(8).fill(0),abs=base.slice()
+ for(const r of rows)if(['P','A'].includes(r.s)){base[r.k]++;if(r.s==='A')abs[r.k]++}
+ const a=[...document.querySelectorAll('#pass85 .sub85 input')]
+ const sub=[0,2,4].map((i,j)=>{a[i+1].max=a[i].value||9999;const n=+a[i].value,p=+a[i+1].value;base[j+1]=n;abs[j+1]=n-p;return [n,p]})
+ el5('stats85').textContent=`LUX · ${rows.length} en lista · ${count('P')+count('A')} asignados a Alcalá · ${count('P')} presentes · ${count('A')} ausentes · ${count('T')} en otro proyecto · ${count('F')} bajas · ${count('')} pendientes`
+ el5('sum85').textContent=count('')?'Falta revisar a '+count('')+' personas.':a.every(x=>x.validity.valid)?'Total en obra · '+(sum73(base)-sum73(abs))+' de '+sum73(base)+' asignados, incluidos subcontratos.':'Revisá las cantidades de subcontratos. Indicá 0 si no hay personal.'
+ return {rows,sub,base,abs}
+}
+function save85(){
+ if(!isAdmin())return
+ const day=staffDate6,db=db85(),{rows,sub,base,abs}=calc85()
+ if(rows.some(r=>!r.s))return alert('Completá los pendientes de LUX.')
+ if(!el5('pass85').reportValidity())return
+ if(read73(day)&&!confirm('¿Reemplazar el pase y la dotación del '+fmt4(day)+'?'))return
+ const id=crypto.randomUUID()
+ db.days[day]={rows,sub,id}
+ const changes={[key85()]:db,['attendance73-'+day]:{base,abs,id},['privateTeam72-'+day]:base}
+ const old=Object.keys(changes).map(k=>[k,localStorage.getItem(k)])
+ try{
+ for(const [k,v] of Object.entries(changes))localStorage.setItem(k,JSON.stringify(v))
+ ;(state.team72??={})[day]=group72(base)
+ ;(state.attendance73??={})[day]={id,base:group72(base),abs:group72(abs)}
+ if(!saveState())throw Error()
+ }catch{for(const [k,v] of old)v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return alert('No se guardaron los cambios.')}
+ refresh6();showToast('Asistencia y dotación guardadas')
+}
+function backup85(){
+ if(!isAdmin())return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db85())],{type:'application/json'}));a.download='PRIVADO_LUX_'+staffDate6+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+async function import85(input){
+ if(!isAdmin()||!input.files[0])return
+ try{
+ const b=JSON.parse(await input.files[0].text()),old=db85()
+ if(b.lux85!==true||!Array.isArray(b.names)||!b.names.length||!b.names.every(n=>typeof n==='string'&&n.trim()&&n.length<=140)||new Set(b.names).size!==b.names.length||!b.days||Array.isArray(b.days)||typeof b.days!=='object')throw Error()
+ for(const [d,v] of Object.entries(b.days)){
+ if(!/^\d{4}-\d\d-\d\d$/.test(d)||!Array.isArray(v.rows)||!v.rows.length||!v.rows.every(r=>b.names.includes(r.n)&&[0,4,5,6,7].includes(r.k)&&['P','A','T','F'].includes(r.s)&&typeof r.p==='string')||!Array.isArray(v.sub)||v.sub.length!==3||!v.sub.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=9999)&&a[1]<=a[0]))throw Error()
+ }
+ if(old.names.length&&!confirm('Se conservarán las personas y fechas locales. Las fechas coincidentes se actualizarán con el respaldo. ¿Continuar?'))return
+ b.names=[...new Set([...old.names,...b.names])];b.days={...old.days,...b.days}
+ localStorage.setItem(key85(),JSON.stringify(b));staffRender6()
+ }catch{alert('No se pudo cargar la lista privada. Revisá el archivo y el espacio disponible.')}
+}
+function add85(){
+ if(!isAdmin())return
+ const n=prompt('Nombre completo')?.trim().toUpperCase(),db=db85()
+ if(!n)return
+ if(db.names.includes(n)||n.length>140)return alert('Nombre repetido o demasiado largo.')
+ db.names.push(n);localStorage.setItem(key85(),JSON.stringify(db))
+ const group=el5('pass85'),row=people85()[0].cloneNode(true)
+ row.querySelector('b').textContent=n
+ row.querySelector('select').value='0'
+ row.querySelector('select').setAttribute('aria-label','Cargo de '+n)
+ row.querySelector('input').value=''
+ set85(row,'');group.insertBefore(row,group.querySelector('h3'))
+ el5('find85').value='';el5('filter85').value='*';filter85();calc85();row.scrollIntoView({block:'center'})
+}
+function excel85(){
+ if(!isAdmin())return
+ const b=db85(),start=monday7(staffDate6),lines=[['Fecha','Nombre','Cargo','Estado','Destino']],sub=[['Fecha','Empresa','Asignados','Presentes','Ausentes']]
+ for(let i=0;i<7;i++){
+ const d=shift7(start,i),v=b.days[d];if(!v)continue
+ for(const r of v.rows)lines.push([d,r.n,labels72[r.k],{P:'Presente',A:'Ausente',T:'Otro proyecto',F:'Baja'}[r.s],r.p])
+ v.sub.forEach(([n,p],j)=>sub.push([d,labels72[j+1],n,p,n-p]))
+ }
+ if(lines.length===1)return alert('Sin registros nominales esta semana.')
+ book71([{name:'LUX',lines},{name:'Subcontratos',lines:sub}],'PRIVADO_LUX_'+start)
 }
