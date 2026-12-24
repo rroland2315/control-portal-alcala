@@ -2,7 +2,7 @@
 const root = self.registration.scope;
 const url = path => new URL(path,root).href;
 const prefix = 'portal-alcala:'+root;
-const shell = prefix+'ui-8.5.0';
+const shell = prefix+'ui-8.6.1';
 const data = prefix+'data';
 const html = url('index.html');
 const json = url('respaldo_avance_alcala.json');
@@ -10,7 +10,7 @@ const assets = ['manifest.json','icon.svg','slides.js','apartamentos_page-0001_2
 self.addEventListener('install', event => event.waitUntil((async()=>{
   const c=await caches.open(shell);
   const page=await fetch(html,{cache:'reload'});
-  if(!page.ok||!(await page.clone().text()).includes('alcala-ui-8.5.0'))throw Error('La nueva interfaz aún no está disponible');
+  if(!page.ok||!(await page.clone().text()).includes('alcala-ui-8.6.1'))throw Error('La nueva interfaz aún no está disponible');
   await c.put(html,page);
   await Promise.all(assets.map(async a=>{
     try{const r=await fetch(a,{cache:'reload'});if(r.ok)await c.put(a,r)}catch{}
@@ -43,7 +43,7 @@ self.addEventListener('fetch',event=>{
     if(r&&r.ok){
       try{
         const valid=isData?(await r.clone().json()).apartamentos?.length===168:
-          !isPage||(await r.clone().text()).includes('alcala-ui-8.5.0');
+          !isPage||(await r.clone().text()).includes('alcala-ui-8.6.1');
         if(valid)await c.put(key,r.clone());
       }catch{}
       return r;

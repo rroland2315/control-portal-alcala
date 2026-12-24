@@ -553,7 +553,7 @@ function panel85(){
  return `<style>
  #lux85{margin:16px 0}#lux85 summary{cursor:pointer;font-weight:700;padding:12px 0}
  #lux85 .bar85{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
- #lux85 .person85{display:grid;grid-template-columns:minmax(180px,1fr) 160px auto;gap:8px;align-items:center;border-bottom:1px solid #93a9bb50;padding:10px 0;font-size:13px}
+ #lux85 .person85{display:grid;grid-template-columns:minmax(160px,1fr) 145px minmax(200px,370px);gap:8px;align-items:center;border-bottom:1px solid #93a9bb50;padding:10px 0;font-size:13px}
  #lux85 .person85[hidden],#lux85 [hidden]{display:none!important}
  #lux85 .opts85{display:flex;gap:4px;flex-wrap:wrap}
  #lux85 button[data-s]{border:1px solid #b6c6d6;background:#f5f8fc;color:#274364;border-radius:9px;min-height:40px;padding:6px 10px;font-weight:600;cursor:pointer}
@@ -561,25 +561,38 @@ function panel85(){
  #lux85 button[data-s=A][aria-pressed=true]{background:#ae3434}
  #lux85 button[data-s=T][aria-pressed=true]{background:#225ccc}
  #lux85 button[data-s=F][aria-pressed=true]{background:#475569}
- #lux85 .dest85{grid-column:1/-1}
+ #lux85 .dest85,#lux85 .extra86{grid-column:1/-1}
+ #lux85 .extra86 summary{padding:3px;color:#3482c9}
+ #lux85 .extra86 input[type=checkbox],#lux85 #pay86 input[type=checkbox]{width:auto}
+ #lux85 .opts85{max-width:370px}
+ #lux85 button[data-s=L][aria-pressed=true]{background:#995608}
+ #pay86{padding:14px;border-radius:14px;border:1px solid #739bbb66;margin-bottom:20px}
+ #pay86>summary{font-size:18px}
+ #pay86 label{display:block;margin:5px 0;font-size:13px}
+ #pay86 .list86{max-height:280px;overflow:auto}
+ #pay86 .list86 label{padding:6px;border-bottom:1px solid #93a9bb40}
+ #pay86 output{display:block;font-weight:bold;padding:12px 0}
+ #lux85 .grid86{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+ #lux85 .extra86 label{display:block}
+ 
  #stats85{background:#102e51;color:white;border-radius:12px;padding:14px;font-weight:700;line-height:1.8}
  #lux85 .sub85{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
  #lux85 input,#lux85 select{min-width:0;max-width:100%;width:100%}
  @media(max-width:1050px){#lux85 .person85{grid-template-columns:1fr}#lux85 button[data-s]{flex:1;padding:5px;font-size:12px}}
- </style><section id="lux85"><h2 id="day74">Asistencia LUX · ${fmt4(day)}</h2>
+ </style><section id="lux85">${form86(db,day)}<h2 id="day74">Asistencia LUX · ${fmt4(day)}</h2>
  <details><summary>Administrar lista y respaldos · ${db.names.length} nombres</summary>${intro}
  <div class="bar85"><button class="btn btn-light" onclick="backup85()">Descargar respaldo de asistencia</button><button class="btn btn-light" onclick="add85()">Agregar persona</button></div></details>
  <details><summary>Historial de traslados · ${history.length} registros diarios</summary><div class="v6table"><table><tr><th>Fecha</th><th>Nombre</th><th>Proyecto</th></tr>${history.join('')}</table></div></details>
- <p>${current?'Asistencia guardada':read73(day)?'Ya existe un pase consolidado. Revisá antes de reemplazarlo.':'Pendiente de guardar'} · Revisá los cargos antes del primer pase. Los traslados y las bajas quedan fuera del cálculo de asistencia. Marcá Presente al regresar.</p>
+ <p>${current?'Asistencia guardada':read73(day)?'Ya existe un pase consolidado. Revisá antes de reemplazarlo.':'Pendiente de guardar'} · Revisá los cargos antes del primer pase. Los resúmenes generales cuentan como ausentes a quienes no están en obra. La planilla separa permisos, incapacidades, vacaciones y asuetos. Los traslados y las bajas quedan fuera del cálculo de asistencia. Marcá Presente al regresar.</p>
  <div id="stats85" aria-live="polite"></div>
  <div class="bar85"><button class="btn btn-light" onclick="all85()">Marcar pendientes visibles como presentes</button><button class="btn btn-light" onclick="excel85()">Excel privado semanal</button></div>
- <div class="bar85"><input type="search" placeholder="Buscar por nombre" oninput="filter85()" id="find85"><select id="filter85" onchange="filter85()"><option value="*">Toda la lista</option><option value="">Pendientes</option><option value="P">Presentes</option><option value="A">Ausentes</option><option value="T">Otro proyecto</option><option value="F">Fuera de plantilla</option></select></div>
- <form id="pass85" onsubmit="event.preventDefault();save85()" oninput="calc85()">
+ <div class="bar85"><input type="search" placeholder="Buscar por nombre" oninput="filter85()" id="find85"><select id="filter85" onchange="filter85()"><option value="*">Toda la lista</option><option value="">Pendientes</option><option value="P">Presentes</option><option value="A">Ausentes</option><option value="L">Permisos</option><option value="I">Incapacidades</option><option value="V">Vacaciones</option><option value="H">Asuetos</option><option value="T">Otro proyecto</option><option value="F">Fuera de plantilla</option></select></div>
+ <form id="pass85" onsubmit="event.preventDefault();save85()" oninput="this.dataset.dirty=1;calc85()">
  ${(current?current.rows.map(r=>r.n):db.names).map((n,i)=>{
  const last=prev?.rows.find(r=>r.n===n),r=current?.rows[i]||last,s=current?r.s:['T','F'].includes(r?.s)?r.s:''
  return `<div class="person85" data-status="${s}"><b>${e6(n)}</b><select aria-label="Cargo de ${e6(n)}">${[0,4,5,6,7].map(k=>`<option value="${k}" ${k===r?.k?'selected':''}>${k===0?'Operativo LUX':labels72[k]}</option>`).join('')}</select>
- <div class="opts85">${Object.entries({P:'Presente',A:'Ausente',T:'Otro proyecto',F:'Baja'}).map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${s===k}" onclick="mark85(this)">${t}</button>`).join('')}</div>
- <input class="dest85" placeholder="Proyecto destino (opcional)" maxlength="100" value="${e6(s==='T'?r.p:'')}" ${s==='T'?'':'hidden'}></div>`
+ <div class="opts85">${Object.entries({P:'Presente',A:'Ausente',L:'Permiso',I:'Incapacidad',V:'Vacaciones',H:'Asueto',T:'Otro proyecto',F:'Baja'}).map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${s===k}" onclick="mark85(this)">${t}</button>`).join('')}</div>
+ <input class="dest85" placeholder="Proyecto destino (opcional)" maxlength="100" value="${e6(s==='T'?r.p:'')}" ${s==='T'?'':'hidden'}>${extra86(current?.rows[i],s)}</div>`
  }).join('')}
  <h3>Subcontratos</h3><div class="sub85"><b>Empresa</b><b>Asignados</b><b>Presentes</b>
  ${sub.map((pair,i)=>'<b>'+labels72[i+1]+'</b>'+pair.map((v,j)=>`<input aria-label="${labels72[i+1]} ${j?'presentes':'asignados'}" type="number" required min="0" max="9999" inputmode="numeric" value="${v}">`).join('')).join('')}</div>
@@ -592,18 +605,20 @@ function set85(x,s){
  x.dataset.status=s
  x.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))
  x.querySelector('input').hidden=s!=='T'
+ x.querySelector('.proof86').hidden=s!=='L'
+ if(s==='L')x.querySelector('details').open=true
 }
-function mark85(b){let x=b.closest('.person85');set85(x,x.dataset.status===b.dataset.s?'':b.dataset.s);calc85();if(x.dataset.status==='T')x.querySelector('input').focus();else filter85()}
-function all85(){people85().filter(x=>!x.dataset.status&&!x.hidden).forEach(x=>set85(x,'P'));calc85();filter85()}
+function mark85(b){el5("pass85").dataset.dirty=1;let x=b.closest('.person85');set85(x,x.dataset.status===b.dataset.s?'':b.dataset.s);calc85();if(x.dataset.status==='T')x.querySelector('input').focus();else filter85()}
+function all85(){el5("pass85").dataset.dirty=1;people85().filter(x=>!x.dataset.status&&!x.hidden).forEach(x=>set85(x,'P'));calc85();filter85()}
 function calc85(){
  if(!el5('pass85'))return
- const rows=people85().map(x=>({n:x.querySelector('b').textContent,k:+x.querySelector('select').value,s:x.dataset.status,p:x.dataset.status==='T'?x.querySelector('input').value.trim():''}))
+ const rows=people85().map(x=>({...capture86(x),n:x.querySelector('b').textContent,k:+x.querySelector('select').value,s:x.dataset.status,p:x.dataset.status==='T'?x.querySelector('input').value.trim():''}))
  const count=s=>rows.filter(r=>r.s===s).length
  const base=Array(8).fill(0),abs=base.slice()
- for(const r of rows)if(['P','A'].includes(r.s)){base[r.k]++;if(r.s==='A')abs[r.k]++}
+ for(const r of rows)if(['P','A','L','I','V','H'].includes(r.s)){base[r.k]++;if(r.s!=='P')abs[r.k]++}
  const a=[...document.querySelectorAll('#pass85 .sub85 input')]
  const sub=[0,2,4].map((i,j)=>{a[i+1].max=a[i].value||9999;const n=+a[i].value,p=+a[i+1].value;base[j+1]=n;abs[j+1]=n-p;return [n,p]})
- el5('stats85').textContent=`LUX · ${rows.length} en lista · ${count('P')+count('A')} asignados a Alcalá · ${count('P')} presentes · ${count('A')} ausentes · ${count('T')} en otro proyecto · ${count('F')} bajas · ${count('')} pendientes`
+ el5('stats85').textContent=`LUX · ${rows.length} en lista · ${rows.length-count('T')-count('F')-count('')} asignados a Alcalá · ${count('P')} presentes · ${count('A')} faltas · ${count('L')} permisos · ${count('I')+count('V')+count('H')} incapacidades, vacaciones o asuetos · ${count('T')} en otro proyecto · ${count('F')} bajas · ${count('')} pendientes`
  el5('sum85').textContent=count('')?'Falta revisar a '+count('')+' personas.':a.every(x=>x.validity.valid)?'Total en obra · '+(sum73(base)-sum73(abs))+' de '+sum73(base)+' asignados, incluidos subcontratos.':'Revisá las cantidades de subcontratos. Indicá 0 si no hay personal.'
  return {rows,sub,base,abs}
 }
@@ -635,10 +650,10 @@ async function import85(input){
  const b=JSON.parse(await input.files[0].text()),old=db85()
  if(b.lux85!==true||!Array.isArray(b.names)||!b.names.length||!b.names.every(n=>typeof n==='string'&&n.trim()&&n.length<=140)||new Set(b.names).size!==b.names.length||!b.days||Array.isArray(b.days)||typeof b.days!=='object')throw Error()
  for(const [d,v] of Object.entries(b.days)){
- if(!/^\d{4}-\d\d-\d\d$/.test(d)||!Array.isArray(v.rows)||!v.rows.length||!v.rows.every(r=>b.names.includes(r.n)&&[0,4,5,6,7].includes(r.k)&&['P','A','T','F'].includes(r.s)&&typeof r.p==='string')||!Array.isArray(v.sub)||v.sub.length!==3||!v.sub.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=9999)&&a[1]<=a[0]))throw Error()
+ if(!/^\d{4}-\d\d-\d\d$/.test(d)||!Array.isArray(v.rows)||!v.rows.length||!v.rows.every(r=>b.names.includes(r.n)&&[0,4,5,6,7].includes(r.k)&&['P','A','T','F','L','I','V','H'].includes(r.s)&&typeof r.p==='string')||!Array.isArray(v.sub)||v.sub.length!==3||!v.sub.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=9999)&&a[1]<=a[0]))throw Error()
  }
  if(old.names.length&&!confirm('Se conservarán las personas y fechas locales. Las fechas coincidentes se actualizarán con el respaldo. ¿Continuar?'))return
- b.names=[...new Set([...old.names,...b.names])];b.days={...old.days,...b.days}
+ if(b.field86&&!Array.isArray(b.field86))throw Error();if(!b.field86&&old.field86)b.field86=old.field86;b.names=[...new Set([...old.names,...b.names])];b.days={...old.days,...b.days}
  localStorage.setItem(key85(),JSON.stringify(b));staffRender6()
  }catch{alert('No se pudo cargar la lista privada. Revisá el archivo y el espacio disponible.')}
 }
@@ -652,7 +667,7 @@ function add85(){
  row.querySelector('b').textContent=n
  row.querySelector('select').value='0'
  row.querySelector('select').setAttribute('aria-label','Cargo de '+n)
- row.querySelector('input').value=''
+ row.querySelector('input').value='';row.querySelectorAll('details input').forEach(a=>{a.value='';a.checked=false});row.querySelector('details').open=false
  set85(row,'');group.insertBefore(row,group.querySelector('h3'))
  el5('find85').value='';el5('filter85').value='*';filter85();calc85();row.scrollIntoView({block:'center'})
 }
@@ -661,9 +676,150 @@ function excel85(){
  const b=db85(),start=monday7(staffDate6),lines=[['Fecha','Nombre','Cargo','Estado','Destino']],sub=[['Fecha','Empresa','Asignados','Presentes','Ausentes']]
  for(let i=0;i<7;i++){
  const d=shift7(start,i),v=b.days[d];if(!v)continue
- for(const r of v.rows)lines.push([d,r.n,labels72[r.k],{P:'Presente',A:'Ausente',T:'Otro proyecto',F:'Baja'}[r.s],r.p])
+ for(const r of v.rows)lines.push([d,r.n,labels72[r.k],{P:'Presente',A:'Ausente',L:'Permiso',I:'Incapacidad',V:'Vacaciones',H:'Asueto',T:'Otro proyecto',F:'Baja'}[r.s],r.p])
  v.sub.forEach(([n,p],j)=>sub.push([d,labels72[j+1],n,p,n-p]))
  }
  if(lines.length===1)return alert('Sin registros nominales esta semana.')
  book71([{name:'LUX',lines},{name:'Subcontratos',lines:sub}],'PRIVADO_LUX_'+start)
+}
+function extra86(r={},s){
+ return `<details class="extra86"><summary>Observaciones y adicionales${r.note||r.he||r.vi||r.alt?' •':''}</summary>
+ <div class="proof86" ${s==='L'?'':'hidden'}><label><input type="checkbox" class="paper86" ${r.paper?'checked':''}> Permiso físico anexado</label>Oficina revisará si corresponde pago.</div>
+ <input class="note86" maxlength="220" placeholder="Observación para oficina" value="${e6(r.note)}">
+ <div class="grid86">${[['he','Horas extras'],['vi','Viáticos'],['alt','Trabajo en altura']].map(([k,t])=>`<label>${t}<input type="number" step="0.01" min="0" max="${k==='he'?24:99999}" class="${k}86" value="${e6(r[k]||'')}"></label>`).join('')}</div></details>`
+}
+function capture86(x){
+ const val=k=>x.querySelector('.'+k+'86').value
+ return {note:val('note').trim(),paper:x.dataset.status==='L'&&x.querySelector('.paper86').checked,he:+val('he')||0,vi:+val('vi')||0,alt:+val('alt')||0}
+}
+function form86(db,d){
+ const q=+d.slice(-2)>15,chosen=Array.isArray(db.field86)?db.field86:db.names
+ return `<details id="pay86" ontoggle="if(this.open)review86()" onchange="review86()"><summary>Planilla quincenal · Personal de campo</summary>
+ <p>Solo se incluyen trabajadores LUX seleccionados con al menos un día presente en la quincena. Se usan los pases guardados en este navegador. PR se aplica solo si la última marca disponible al corte es trabajo o asueto. Los pases reales sustituyen la proyección. Verificá el grupo de campo y los permisos antes de enviar a oficina.</p>
+ <div class="grid86"><label>Mes<input id="m86" type="month" value="${d.slice(0,7)}"></label>
+ <label>Quincena<select id="q86" onchange="el5('c86').value=this.value==='1'?10:25"><option value="1">Primera · 1 al 15</option><option value="2" ${q?'selected':''}>Segunda · 16 al cierre</option></select></label>
+ <label>Día de corte<input type="number" id="c86" min="1" max="31" value="${q?25:10}"></label>
+ <label>Cierre de segunda<select id="end86"><option value="30">30 o fin de febrero</option><option value="31">Último día del mes</option></select></label></div>
+ <label><input type="checkbox" id="adv86" checked> Proyectar los días sin registro posteriores al corte para personal activo</label>
+ <details><summary>Elegir trabajadores de campo</summary>
+ <button class="btn btn-light" onclick="pick86(true)">Todos</button> <button class="btn btn-light" onclick="pick86(false)">Ninguno</button>
+ <div class="list86">${db.names.map((n,i)=>`<label><input type="checkbox" value="${i}" ${chosen.includes(n)?'checked':''}> ${e6(n)}</label>`).join('')}</div>
+ <button class="btn btn-light" onclick="remember86()">Guardar selección</button></details>
+ <output id="review86"></output><button class="btn btn-primary" onclick="export86()">Descargar planilla Excel</button>
+ <p>El anticipo es una estimación. La hoja de ajuste muestra las incidencias del período anterior sin descontarlas automáticamente.</p></details>`
+}
+function pick86(v){document.querySelectorAll('.list86 input').forEach(x=>x.checked=v);review86()}
+function selected86(db){return [...document.querySelectorAll('.list86 input:checked')].map(x=>db.names[+x.value]).filter(Boolean)}
+function remember86(){
+ if(!isAdmin())return
+ const db=db85();db.field86=selected86(db)
+ if(!db.field86.length)return alert('Seleccioná al menos una persona.')
+ localStorage.setItem(key85(),JSON.stringify(db));showToast('Selección guardada')
+}
+function period86(m,q,c,end,adv){
+ if(!/^\d{4}-\d\d$/.test(m))throw Error('Elegí un mes.')
+ const last=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate()
+ const day=n=>m+'-'+String(n).padStart(2,'0'),a=q===1?1:16,b=q===1?15:Math.min(last,end)
+ if(!Number.isInteger(c)||c<a||c>b)throw Error('El corte debe estar entre el '+a+' y el '+b+'.')
+ const start=day(a),finish=day(b),adj=q===1?shift7(start,-1).slice(0,8)+'25':day(10)
+ const span=(x,y)=>{let out=[];for(let d=x;d<=y;d=shift7(d,1))out.push(d);return out}
+ return {m,q,cut:day(c),start,finish,dates:span(start,finish),prev:span(adj,shift7(start,-1)),adv}
+}
+function model86(db,names,t){
+ names=[...new Set(names)].filter(n=>db.names.includes(n));if(!names.length)throw Error('Elegí los trabajadores de campo LUX.')
+ const codes={P:'T',H:'A',A:'F',L:'P',I:'I',V:'V',T:'TR',F:'B'}
+ const staff=names.map(n=>{
+ let active=false
+ const records=dates=>dates.map(d=>{
+ const r=db.days[d]?.rows.find(x=>x.n===n)
+ if(!r&&d<=t.cut)active=false; if(r)active=['P','H'].includes(r.s)
+ return {d,r,code:r?codes[r.s]:d>t.cut?(t.adv&&active?'PR':'–'):'?'}
+ })
+ const days=records(t.dates),prev=records(t.prev)
+ return {n,days,prev}
+ }).filter(person=>person.days.some(day=>day.r?.s==='P'))
+ if(!staff.length)throw Error('Sin personal LUX de campo con presencia registrada en esta quincena.')
+ const all=staff.flatMap(x=>x.days),count=s=>all.filter(x=>x.code===s).length
+ const summary=`${staff.length} personas LUX · ${count('T')+count('A')} jornadas T/A · ${count('PR')} proyectadas · ${count('?')} sin registro hasta el corte · ${count('P')} permisos (${all.filter(x=>x.code==='P'&&!x.r.paper).length} sin físico)`
+ return {staff,t,summary}
+}
+function review86(){
+ if(!isAdmin()||!el5('review86'))return
+ try{
+ const db=db85(),v=id=>el5(id+'86').value,model=model86(db,selected86(db),period86(v('m'),+v('q'),+v('c'),+v('end'),el5('adv86').checked))
+ el5('review86').textContent=model.summary;return model
+ }catch(e){el5('review86').textContent=e.message}
+}
+async function export86(){
+ if(!isAdmin())return
+ if(el5('pass85').dataset.dirty)return alert('Guardá la asistencia del día antes de exportar.')
+ const model=review86();if(!model)return
+ if(model.staff.some(x=>x.days.some(y=>y.code==='?'))&&!confirm('Hay jornadas sin registro hasta el corte. ¿Descargar como borrador para revisión?'))return
+ remember86()
+ try{download5(await workbook86(model),'PRIVADO_Planilla_PA_'+model.t.m+'_Q'+model.t.q+'.xlsx')}catch(e){console.error(e);alert('No se pudo generar el Excel.')}
+}
+async function workbook86({staff,t,summary}){
+ const zip=new SheetZip(),ns='http://schemas.openxmlformats.org/',main=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',pack=ns+'package/2006/relationships'
+ const put=(file,x)=>zip.file(file,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+x)
+ const esc=x=>e6(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')
+ const colors=['FFFFFF','102D4E','106A70','EBF2F9','DDF4E9','FFF0C8','FCE2DD','DFEAFF','F1F4F7','D9ECEC']
+ const fonts=[['193752',10,0],['FFFFFF',15,1],['FFFFFF',10,1],['0B6463',10,1],['925000',10,1],['9D362B',10,1],['194F99',10,1],['415D74',9,0]]
+ const styles=[[0,0,0],[1,1,0],[2,2,1],[0,3,0],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[3,9,1],[0,0,1],[7,3,0],[2,1,1],[0,8,0]]
+ put('xl/styles.xml',`<styleSheet xmlns="${main}"><fonts count="${fonts.length}">${fonts.map(([c,h,b])=>`<font>${b?'<b/>':''}<sz val="${h}"/><color rgb="FF${c}"/><name val="Calibri"/></font>`).join('')}</fonts><fills count="${colors.length+2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${colors.map(c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${styles.length}">${styles.map(([f,b,c])=>`<xf numFmtId="0" fontId="${f}" fillId="${b+2}" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="${c?'center':'left'}" vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`)
+ const tabs=[],col=n=>n>26?col(Math.floor((n-1)/26))+String.fromCharCode(65+(n-1)%26):String.fromCharCode(64+n)
+ const C=(v,s=10,f='')=>({v,s,f}),date=d=>d.split('-').reverse().join('/'),title=`Portal Alcalá   /   LUX Ingenieros     •     ${date(t.start)} – ${date(t.finish)}     •     Corte ${date(t.cut)}     •     ${t.q}ª quincena`
+ function sheet(name,widths,heading,info,headers,data,notes=[],freeze=2){
+ const last=col(widths.length),rows=[],merges=[]
+ function row(items,h=23){
+ const i=rows.length+1
+ rows.push(`<row r="${i}" ht="${h}" customHeight="1">${items.map(({v,s,f},j)=>`<c r="${col(j+1)}${i}" s="${s}"${typeof v==='number'?`>${f?'<f>'+esc(f)+'</f>':''}<v>${v}</v>`:` t="inlineStr"><is><t>${esc(v)}</t></is>`}</c>`).join('')}</row>`)
+ }
+ function band(txt,s,h){row([C(txt,s)],h);merges.push('A'+rows.length+':'+last+rows.length)}
+ band(heading,1,32);band(title,3,25);band(info,11,32)
+ row(headers.map(x=>C(x,2)),36)
+ data.forEach(a=>row(a,name==='Incidencias'?Math.max(42,18*Math.ceil((a[5]?.v?.length||0)/48)):30))
+ notes.forEach((x,i)=>band(x,i===notes.length-1?3:11,29))
+ const id=tabs.push({name,last,len:rows.length})
+ put('xl/worksheets/sheet'+id+'.xml',`<worksheet xmlns="${main}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${last}${rows.length}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0" zoomScale="85"><pane xSplit="${freeze}" ySplit="4" topLeftCell="${col(freeze+1)}5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData>${data.length?`<autoFilter ref="A4:${last}${data.length+(name==='Planilla'?3:4)}"/>`:''}<mergeCells count="${merges.length}">${merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.22" right="0.22" top="0.35" bottom="0.5" header="0.15" footer="0.2"/><pageSetup paperSize="5" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;LPrivado · Personal de campo&amp;RPágina &amp;P de &amp;N</oddFooter></headerFooter></worksheet>`)
+ }
+ const day=d=>['Do','Lu','Ma','Mi','Ju','Vi','Sá'][new Date(d).getUTCDay()]+String.fromCharCode(10)+d.slice(-2)
+ const mark=x=>C(x.code,({T:4,A:4,F:6,P:7,I:7,V:7,TR:8,B:8,PR:5,'?':6})[x.code]||8)
+ const legend='T trabajado  ·  A asueto  ·  F falta  ·  P permiso  ·  I incapacidad  ·  V vacaciones  ·  TR traslado  ·  B baja  ·  PR proyección  ·  ? sin registro  ·  – sin proyectar'
+ const incidents=[],extras=[],adjust=[],matrix=[]
+ const hasExtras=x=>x.r&&(x.r.he||x.r.vi||x.r.alt)
+ const lastExtra=4+Math.max(1,staff.reduce((num,z)=>num+[...z.prev,...z.days].filter(hasExtras).length,0))
+ const labels={T:'Trabajado',A:'Asueto',F:'Falta',P:'Permiso',I:'Incapacidad',V:'Vacaciones',TR:'Traslado',B:'Baja'}
+ staff.forEach(({n,days,prev},i)=>{
+ const name=C(n,i%2?3:0),row=i+5,range='C'+row+':'+col(days.length+2)+row
+ const count=(codes,style)=>C(days.filter(x=>codes.includes(x.code)).length,style,codes.map(s=>'COUNTIF('+range+',"'+s+'")').join('+'))
+ const ref=col(days.length+3)+row,pr=col(days.length+4)+row
+ const total=days.filter(x=>['T','A','PR'].includes(x.code)).length
+ const sums=['he','vi','alt'].map((k,j)=>{
+ const vals=[...prev,...days].map(x=>Number(x.r?.[k])||0)
+ return C(vals.reduce((a,b)=>a+b,0),i%2?8:10,'SUMIF(Adicionales!$B$5:$B$'+lastExtra+',B'+row+',Adicionales!$'+col(j+4)+'$5:$'+col(j+4)+'$'+lastExtra+')')
+ })
+ matrix.push([C(i+1,8),name,...days.map(mark),count(['T','A'],9),count(['PR'],5),C(total,12,ref+'+'+pr),count(['F'],6),count(['P'],7),...sums])
+ adjust.push([C(i+1,8),name,...prev.map(mark),C(prev.filter(x=>x.code==='F').length,6,'COUNTIF(C'+row+':'+col(prev.length+2)+row+',"F")'),C(prev.filter(x=>x.code==='?').length,5,'COUNTIF(C'+row+':'+col(prev.length+2)+row+',"~?")')])
+ for(const x of [...prev,...days]){
+ const r=x.r||{},phase=x.d<t.start?'Ajuste':x.d>t.cut?'Tras corte':'Quincena'
+ if(r.s&&(!['T','A','PR'].includes(x.code)||r.note))incidents.push([C(r.periodNote?'Sin fecha':date(x.d)),name,C(r.periodNote?'Quincena':phase),C(r.periodNote?'Nota general':labels[x.code],mark(x).s),C(x.code==='P'?r.paper?'Anexado':'Pendiente':'—',x.code==='P'&&!r.paper?5:8),C([r.p,r.note].filter(Boolean).join(' · '),0)])
+ if(hasExtras(x))extras.push([C(date(x.d)),name,C(phase),...['he','vi','alt'].map(k=>C(Number(r[k])||0,r[k]?9:8))])
+ }
+ })
+ if(!extras.length)extras.push([C('—'),C('Sin adicionales registrados',3),C('—'),C(0),C(0),C(0)])
+ const totals=[C('',12),C('TOTAL · por día solo T',12),...t.dates.map((d,j)=>{const r=col(j+3)+'5:'+col(j+3)+(staff.length+4);return C(staff.filter(z=>z.days[j].code==='T').length,9,'COUNTIF('+r+',"T")')})]
+ for(let j=2+t.dates.length;j<matrix[0].length;j++)totals.push(C(matrix.reduce((a,b)=>a+b[j].v,0),12,'SUM('+col(j+1)+'5:'+col(j+1)+(staff.length+4)+')'))
+ matrix.push(totals)
+ const missing=staff.some(x=>x.days.some(y=>y.code==='?'))
+ sheet('Planilla',[5,38,...t.dates.map(()=>5.5),8,8,11,7,8,9,10,9],(missing?'BORRADOR   /   ':'')+'Planilla de campo   ·   Jornada diurna',summary,['N.º','Apellidos y nombres',...t.dates.map(day),'T + A','PR','Días estim.','Faltas','Perm.','H. extra','Viáticos','Altura'],matrix,[legend,'Días estimados = T + A + PR. Oficina revisa permisos e incidencias. Los adicionales abarcan ajuste y quincena. Verificar los ya reconocidos antes del pago.','Elaborado por   Ing. Rolando Alvarado      ____________________                           Autorizado por   Ing. Héctor Orellana      ____________________'])
+ sheet('Incidencias',[16,42,16,20,18,62],'Incidencias y permisos','Anexar los permisos físicos a las hojas de asistencia. El estado del respaldo no determina el pago.',['Fecha','Personal','Período','Registro','Físico','Proyecto u observación'],incidents.length?incidents:[ [C('—'),C('Sin incidencias registradas',3)] ],['Las jornadas sin registro aparecen con ? en Planilla y Ajuste.'])
+ sheet('Ajuste',[7,42,...t.prev.map(()=>10),12,14],'Revisión del anticipo anterior',date(t.prev[0])+' al '+date(t.prev.at(-1))+' · Comparar con la planilla presentada. No se aplican descuentos automáticos.',['N.º','Personal',...t.prev.map(day),'Faltas','Sin registro'],adjust,[legend])
+ sheet('Adicionales',[16,44,19,16,16,18],'Adicionales diarios','Los totales incluyen el ajuste y la quincena. Los ceros indican que no hay adicionales registrados.',['Fecha','Personal','Período','Horas extras','Viáticos','Trabajo en altura'],extras)
+ const refs=arr=>`<Relationships xmlns="${pack}">${arr.map(([type,path],i)=>`<Relationship Id="rId${i+1}" Type="${rel}/${type}" Target="${path}"/>`).join('')}</Relationships>`
+ put('_rels/.rels',refs([['officeDocument','xl/workbook.xml']]))
+ put('xl/_rels/workbook.xml.rels',refs([...tabs.map((a,i)=>['worksheet','worksheets/sheet'+(i+1)+'.xml']),['styles','styles.xml']]))
+ put('xl/workbook.xml',`<workbook xmlns="${main}" xmlns:r="${rel}"><sheets>${tabs.map(({name},i)=>`<sheet name="${name}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${tabs.map(({name},i)=>`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${name}'!$1:$4</definedName>`).join('')}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`)
+ const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ put('[Content_Types].xml',`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${[['workbook','sheet.main'],['styles','styles'],...tabs.map((a,i)=>['worksheets/sheet'+(i+1),'worksheet'])].map(([path,type])=>`<Override PartName="/xl/${path}.xml" ContentType="${mime}${type}+xml"/>`).join('')}</Types>`)
+ return zip.generateAsync()
 }
