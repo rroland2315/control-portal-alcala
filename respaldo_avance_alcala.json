@@ -4598,32 +4598,40 @@
       "apto": "APT 2",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "PACHECO",
+        "est": "En Ejecución",
+        "ini": "2026-12-30",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -4674,32 +4682,45 @@
       "apto": "APT 8",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "PACHECO",
+        "est": "Completado",
+        "ini": "2026-12-28",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -4865,12 +4886,17 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "SEMATS",
-        "est": "En Ejecución",
-        "ini": "2026-12-21",
-        "fin": "",
+        "est": "Completado",
+        "ini": "2026-12-28",
+        "fin": "2026-12-29",
         "dias": 0,
         "due5": "",
-        "review5": false
+        "review5": false,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        }
       },
       "ac": {
         "ejec": "-",
@@ -4948,32 +4974,45 @@
       "apto": "APT 7",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "En Ejecución",
+        "ini": "2026-12-29",
+        "fin": "2026-12-30",
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -4986,32 +5025,45 @@
       "apto": "APT 8",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
-        "fin": "",
-        "dias": 0
+        "ejec": "SEMATS",
+        "est": "Completado",
+        "ini": "2026-12-29",
+        "fin": "2026-12-29",
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 100
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -5227,32 +5279,45 @@
       "apto": "APT 2",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-24",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 0,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -5354,32 +5419,45 @@
       "apto": "APT 3",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-29",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false,
+        "procesos": {
+          "luces": 100,
+          "tomas": 0,
+          "telefonia": 0
+        }
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -5392,32 +5470,45 @@
       "apto": "APT 4",
       "baseCont": "Sin Asignar",
       "losa": {
-        "ejec": "-",
-        "est": "Pendiente",
-        "ini": "",
+        "ejec": "ENG. ELECTRIC",
+        "est": "En Ejecución",
+        "ini": "2026-12-29",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "procesos": {
+          "luces": 100,
+          "tomas": 100,
+          "telefonia": 0
+        },
+        "due5": "",
+        "review5": false
       },
       "ac": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divApt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "divInt": {
         "ejec": "-",
         "est": "Pendiente",
         "ini": "",
         "fin": "",
-        "dias": 0
+        "dias": 0,
+        "due5": "",
+        "review5": false
       },
       "estimacion": "",
       "alerta": ""
@@ -5431,14 +5522,14 @@
       "baseCont": "Sin Asignar",
       "losa": {
         "ejec": "ENG. ELECTRIC",
-        "est": "En Ejecución",
+        "est": "Completado",
         "ini": "2026-12-23",
-        "fin": "",
-        "dias": 0,
+        "fin": "2026-12-28",
+        "dias": 2,
         "procesos": {
           "luces": 100,
-          "tomas": 0,
-          "telefonia": 0
+          "tomas": 100,
+          "telefonia": 100
         },
         "due5": "",
         "review5": false
@@ -7354,7 +7445,7 @@
         "est": "En Ejecución",
         "ini": "2026-12-16",
         "fin": "",
-        "pct": 20
+        "pct": 50
       },
       "iluminacion": {
         "ejec": "-",
@@ -8349,20 +8440,44 @@
           "pct": 0
         },
         "aires": {
-          "ejec": "-",
-          "est": "Pendiente",
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
           "ini": "",
           "fin": "",
-          "pct": 0
+          "pct": 89
         }
       }
     },
     "12": {
       "norte": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente",
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
         "ducto": {
           "est": "Pendiente",
           "pct": 0,
@@ -8384,10 +8499,34 @@
         "aires": "Pendiente"
       },
       "sur": {
-        "luces": "Pendiente",
-        "emergencia": "Pendiente",
-        "tomas": "Pendiente",
-        "aires": "Pendiente"
+        "luces": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "emergencia": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "tomas": {
+          "ejec": "-",
+          "est": "Pendiente",
+          "ini": "",
+          "fin": "",
+          "pct": 0
+        },
+        "aires": {
+          "ejec": "LUX INGENIEROS",
+          "est": "En Ejecución",
+          "ini": "",
+          "fin": "",
+          "pct": 50
+        }
       }
     },
     "13": {
